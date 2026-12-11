@@ -85,7 +85,7 @@ const personagensData = [
     nome: 'AMARANTHA',
     apelidoMarcante: '✦ A Rainha Tirana • Senhora de Under-the-Mountain ✦',
     corteLocal: 'Under-the-Mountain • Trono Escarlate',
-    biografia: 'Uma criatura de crueldade requintada e poder implacável que subjugou os Sete Cortes e manteve Prythian sob um julgo de terror. Com a sua coroa de rubis e jogos sádicos, Amarantha personifica a tirania e a astúcia mais sombria.',
+    biografia: 'Uma criatura de crueldade requintada e poder implacável que subjugou as Sete Cortes e manteve Prythian sob um julgo de terror. Com a sua coroa de rubis e jogos sádicos, Amarantha personifica a tirania e a astúcia mais sombria.',
     corPrimaria: '#ef4444', 
     corSecundaria: '#b91c1c', 
     fundoImagem: fundoAmarantha,
@@ -100,9 +100,13 @@ const personagensData = [
         titulo: 'Coroa de Rubis & Sádica Magia',
         descricao: 'Um poder ancestral corrompido pela ânsia de controlo, capaz de dobrar vontades, lançar maldições e manipular a magia dos Grão-Senhores.',
       },
+       {
+        titulo: 'Comandante mais cruel do Rei de Hybern',
+        descricao: 'Amarantha ficou marcada por torturar o guerreiro humano Jurian por semanas até a morte e prender a alma dele em um anel e um osso, vingando o assassinato de sua irmã Clythia.',
+      },
       {
-        titulo: 'Tirano de Under-the-Mountain',
-        descricao: 'O império subterrâneo onde imperou através do medo, forçando Feyre a superar provates mortais para salvar os que amava.',
+        titulo: 'Tirana de Under-the-Mountain',
+        descricao: 'O império subterrâneo onde governou através do medo, forçando Feyre a superar provas mortais para salvar aquele que ama e libertar Prythian de suas garras.',
       },
       {
         titulo: 'Astúcia Implacável',
@@ -1297,26 +1301,30 @@ export function PersonagensPrythian({ onNavigate }) {
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.2, duration: 0.5 }}
                 style={{ 
-                  width: '340px', 
+                  width: '420px',
+                  maxWidth: '30vw',
+                  maxHeight: '76vh',
+                  overflowY: 'auto',
+                  boxSizing: 'border-box',
                   zIndex: 15, 
                   background: 'rgba(15, 3, 10, 0.75)',
-                  padding: '20px',
+                  padding: '26px 28px',
                   borderRadius: '14px',
                   backdropFilter: 'blur(12px)',
                   border: `1px solid ${personagemAtivo.corPrimaria}44`,
                   boxShadow: '0 15px 35px rgba(0,0,0,0.8)',
                 }}
               >
-                <div style={{ fontSize: '12px', letterSpacing: '3px', color: personagemAtivo.corPrimaria, fontFamily: "'Cinzel', serif", marginBottom: '8px', fontWeight: '600' }}>
+                <div style={{ fontSize: '14px', letterSpacing: '3px', color: personagemAtivo.corPrimaria, fontFamily: "'Cinzel', serif", marginBottom: '10px', fontWeight: '700' }}>
                   CARACTER SELECIONADO
                 </div>
-                <h2 style={{ fontSize: '30px', fontFamily: "'Cinzel Decorative', 'Cinzel', serif", margin: '0 0 14px 0', color: '#ffffff', letterSpacing: '2px', textShadow: `0 0 25px ${personagemAtivo.corPrimaria}88`, lineHeight: '1.2' }}>
+                <h2 style={{ fontSize: '34px', fontFamily: "'Cinzel Decorative', 'Cinzel', serif", margin: '0 0 16px 0', color: '#ffffff', letterSpacing: '2px', textShadow: `0 0 25px ${personagemAtivo.corPrimaria}88`, lineHeight: '1.2' }}>
                   {personagemAtivo.corteLocal}
                 </h2>
-                <p style={{ fontSize: '14px', lineHeight: '1.65', color: 'rgba(253, 230, 240, 0.92)', marginBottom: '16px', fontFamily: 'Cinzel' }}>
+                <p style={{ fontSize: '20px', lineHeight: '1.6', fontWeight: 600, color: '#ffffff', textShadow: '0 1px 3px rgba(0, 0, 0, 0.7)', marginBottom: '18px', fontFamily: "'Cormorant Garamond', Georgia, serif" }}>
                   {personagemAtivo.biografia}
                 </p>
-                <div style={{ display: 'inline-block', fontSize: '12px', letterSpacing: '2px', textTransform: 'uppercase', color: personagemAtivo.corPrimaria, borderBottom: `1px solid ${personagemAtivo.corPrimaria}`, paddingBottom: '3px', fontFamily: "'Cinzel', serif" }}>
+                <div style={{ display: 'inline-block', fontSize: '14px', fontWeight: '700', letterSpacing: '2px', textTransform: 'uppercase', color: personagemAtivo.corPrimaria, borderBottom: `1px solid ${personagemAtivo.corPrimaria}`, paddingBottom: '3px', fontFamily: "'Cinzel', serif" }}>
                   ✦ Poder Primordial ✦ 
                 </div>
               </motion.div>
@@ -1456,7 +1464,7 @@ export function PersonagensPrythian({ onNavigate }) {
                 initial={{ opacity: 0, x: 30 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.2, duration: 0.5 }}
-                style={{ width: '380px', display: 'flex', flexDirection: 'column', gap: '16px', zIndex: 15 }}
+                style={{ width: '420px', maxWidth: '30vw', maxHeight: '78vh', overflowY: 'auto', boxSizing: 'border-box', padding: '4px 6px 4px 10px', display: 'flex', flexDirection: 'column', gap: '14px', zIndex: 15 }}
               >
                 {personagemAtivo.referencias.map((ref, idx) => (
                   <div key={idx} style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
@@ -1481,15 +1489,15 @@ export function PersonagensPrythian({ onNavigate }) {
                         background: 'rgba(15, 3, 10, 0.8)',
                         border: `1.5px solid ${personagemAtivo.corPrimaria}77`,
                         borderRadius: '14px',
-                        padding: '16px 18px',
+                        padding: '16px 20px',
                         backdropFilter: 'blur(16px)',
                         boxShadow: '0 10px 25px rgba(0, 0, 0, 0.6)',
                       }}
                     >
-                      <h4 style={{ margin: '0 0 6px 0', fontSize: '15px', fontFamily: "'Cinzel', serif", color: personagemAtivo.corPrimaria, letterSpacing: '1.5px', fontWeight: '700' }}>
+                      <h4 style={{ margin: '0 0 8px 0', fontSize: '17px', fontFamily: "'Cinzel', serif", color: personagemAtivo.corPrimaria, letterSpacing: '1.5px', fontWeight: '700' }}>
                         {ref.titulo}
                       </h4>
-                      <p style={{ margin: 0, fontSize: '16px', lineHeight: '1.6', color: 'rgba(255, 255, 255, 0.95)', fontFamily: "'Cormorant Garamond', serif" }}>
+                      <p style={{ margin: 0, fontSize: '19px', lineHeight: '1.5', fontWeight: 600, color: '#ffffff', textShadow: '0 1px 3px rgba(0, 0, 0, 0.7)', fontFamily: "'Cormorant Garamond', Georgia, serif" }}>
                         {ref.descricao}
                       </p>
                     </div>

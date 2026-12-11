@@ -1300,8 +1300,8 @@ export function PerfilUsuario({ usuario, onNavigate }) {
           }}
         >
           {dadosPerfil?.temCorte && dadosPerfil?.temParceria
-            ? '“O destino selou a tua ligação. A tua corte e o teu parceiro estão eternizados sob as estrelas de Velaris.”'
-            : '“O teu destino ainda está a ser tecido pelas estrelas. Completa os rituais do Caldeirão para selar a tua identidade.”'}
+            ? '“O destino selou a sua ligação. A sua corte e o seu parceiro estão eternizados sob as estrelas de Velaris.”'
+            : '“O esu destino ainda está a ser tecido pelas estrelas. Completa os rituais do Caldeirão para selar a sua identidade.”'}
         </p>
       </div>
 
@@ -1450,7 +1450,7 @@ export function PerfilUsuario({ usuario, onNavigate }) {
         }}
       >
         <h3 style={{ fontSize: '26px', fontFamily: "'Cinzel', serif", color: '#c084fc', marginBottom: '16px', letterSpacing: '2px', textShadow: '0 0 10px rgba(192,132,252,0.6)' }}>
-          {dadosPerfil?.temCorte ? `✦ A Essência da ${dadosPerfil?.corte}` : '✦ A Essência da Tua Corte'}
+          {dadosPerfil?.temCorte ? `✦ A Essência da ${dadosPerfil?.corte}` : '✦ A Essência da sua Corte'}
         </h3>
         <p style={{ fontSize: '18px', lineHeight: '1.8', color: '#f3e8ff', marginBottom: '16px' }}>
           {dadosPerfil?.loreCorte.descricao}
@@ -1479,7 +1479,7 @@ export function PerfilUsuario({ usuario, onNavigate }) {
         }}
       >
         <h3 style={{ fontSize: '26px', fontFamily: "'Cinzel', serif", color: '#c084fc', marginBottom: '16px', letterSpacing: '2px', textShadow: '0 0 10px rgba(192,132,252,0.6)' }}>
-          {dadosPerfil?.temParceria ? `✦ O Vínculo Eterno: ${dadosPerfil?.parceiro}` : '✦ O Teu Vínculo Ancestral'}
+          {dadosPerfil?.temParceria ? `✦ O Vínculo Eterno: ${dadosPerfil?.parceiro}` : '✦ O seu Vínculo Ancestral'}
         </h3>
         <p style={{ fontSize: '18px', lineHeight: '1.8', color: '#f3e8ff', marginBottom: '16px' }}>
           {dadosPerfil?.loreParceiro.detalhe}
