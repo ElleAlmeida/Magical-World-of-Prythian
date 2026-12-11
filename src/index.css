@@ -1,0 +1,21 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap');
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: #030107;
+  color: #f3e8ff;
+  font-family: 'Cormorant Garamond', serif;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* Utilitário personalizado para o fundo do mapa se precisares */
+.bg-prythian-map {
+  background-image: linear-gradient(to bottom, rgba(10, 5, 25, 0.85), rgba(20, 10, 40, 0.95)), url('/assets/mapa-prythian.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}

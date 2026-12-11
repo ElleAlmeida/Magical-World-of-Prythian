@@ -1,0 +1,257 @@
+import React, { useState, useEffect, useRef } from 'react';
+import { motion } from 'framer-motion';
+import { CartaBoasVindasModal } from '../components/CartaBoasVindasModal';
+
+// Componente que remove o fundo branco da imagem e aplica brilho violeta nas bordas
+function SurielTransparente({ src }) {
+  const canvasRef = useRef(null);
+
+  useEffect(() => {
+    const img = new Image();
+    img.crossOrigin = 'Anonymous';
+    img.src = src;
+
+    img.onload = () => {
+      const canvas = canvasRef.current;
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      canvas.width = img.width;
+      canvas.height = img.height;
+
+      ctx.drawImage(img, 0, 0);
+      const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const data = imageData.data;
+
+      for (let i = 0; i < data.length; i += 4) {
+        const r = data[i];
+        const g = data[i + 1];
+        const b = data[i + 2];
+
+        // Detecta pixels brancos / muito claros do fundo recortado
+        const brilho = (r + g + b) / 3;
+        if (brilho > 235 && Math.abs(r - g) < 15 && Math.abs(g - b) < 15) {
+          data[i + 3] = 0; // Transparente total
+        } else if (brilho > 195 && Math.abs(r - g) < 20) {
+          // Suaviza a borda (anti-aliasing) com um leve tom violeta
+          const alphaFactor = 1 - (brilho - 195) / 40;
+          data[i] = Math.min(255, r * 0.75 + 65);
+          data[i + 1] = Math.min(255, g * 0.65 + 25);
+          data[i + 2] = Math.min(255, b * 0.9 + 115);
+          data[i + 3] = Math.max(0, Math.floor(255 * alphaFactor));
+        } else {
+          // Dá um reflexo violeta sutil nas dobras escuras do manto
+          data[i] = Math.min(255, r + 14);
+          data[i + 2] = Math.min(255, b + 28);
+        }
+      }
+
+      ctx.putImageData(imageData, 0, 0);
+    };
+  }, [src]);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      style={{
+        width: '100%',
+        height: '100%',
+        objectFit: 'contain',
+        display: 'block',
+        // Dissolve suavemente a borda inferior para fundir com o manto mágico
+        WebkitMaskImage: 'linear-gradient(to bottom, rgba(0,0,0,1) 68%, rgba(0,0,0,0.4) 88%, rgba(0,0,0,0) 100%)',
+        maskImage: 'linear-gradient(to bottom, rgba(0,0,0,1) 68%, rgba(0,0,0,0.4) 88%, rgba(0,0,0,0) 100%)',
+      }}
+    />
+  );
+}
+
+export function WelcomePrythian({ usuario, onNavigate }) {
+  const [estrelas, setEstrelas] = useState([]);
+  
+  const emailUsuario = usuario?.email;
+  
+  // Verifica no localStorage se esta conta já viu a carta anteriormente
+  const jaViuCartaAntes = emailUsuario ? localStorage.getItem(`carta_vista_${emailUsuario}`) === 'true' : false;
+
+  // REGRAS DE OURO:
+  // 1. Se o Login mandou abrir (mostrarCartaBoasVindas === true) E ela AINDA NÃO foi vista antes -> ABRE!
+  // 2. Se for um acesso normal posterior (já vista antes) -> NÃO ABRE.
+  const deveMostrarCarta = (usuario?.mostrarCartaBoasVindas || false) && !jaViuCartaAntes;
+
+  const [usuarioAtual, setUsuarioAtual] = useState({
+    ...usuario,
+    mostrarCartaBoasVindas: deveMostrarCarta
+  });
+
+  useEffect(() => {
+    const geradas = Array.from({ length: 110 }).map((_, i) => ({
+      id: i,
+      top: `${Math.random() * 100}%`,
+      left: `${Math.random() * 100}%`,
+      size: Math.random() * 2.4 + 0.7,
+      duration: Math.random() * 3 + 1.8,
+      delay: Math.random() * 3,
+      cor: i % 4 === 0 ? '#c4b5fd' : i % 5 === 0 ? '#818cf8' : '#ffffff',
+    }));
+    setEstrelas(geradas);
+
+    const emailAtual = usuario?.email;
+    const jaViu = emailAtual ? localStorage.getItem(`carta_vista_${emailAtual}`) === 'true' : false;
+    const deveAbrir = (usuario?.mostrarCartaBoasVindas || false) && !jaViu;
+
+    setUsuarioAtual({
+      ...usuario,
+      mostrarCartaBoasVindas: deveAbrir
+    });
+  }, [usuario]);
+  return (
+    <div style={{ position: 'fixed', inset: 0, width: '100vw', height: '100vh', overflow: 'hidden' }}>
+      
+      {/* DIV DE FUNDO QUE ABRAÇA TODO O CONTEÚDO E APLICA O BLUR NO PRIMEIRO LOGIN */}
+      <div
+        style={{
+          position: 'absolute',
+          inset: 0,
+          background: 'radial-gradient(circle at 68% 48%, #210e42 0%, #0b041a 55%, #020106 100%)',
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'space-between',
+          color: '#f3e8ff',
+          fontFamily: 'serif',
+          boxSizing: 'border-box',
+          padding: '32px 64px',
+          filter: usuarioAtual?.mostrarCartaBoasVindas ? 'blur(8px)' : 'none',
+          transition: 'filter 0.4s ease',
+          pointerEvents: usuarioAtual?.mostrarCartaBoasVindas ? 'none' : 'auto',
+          overflow: 'hidden'
+        }}
+      >
+        {/* CÉU ESTELAR */}
+        <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none', overflow: 'hidden', zIndex: 0 }}>
+          {estrelas.map((s) => (
+            <div
+              key={s.id}
+              style={{
+                position: 'absolute',
+                top: s.top,
+                left: s.left,
+                width: `${s.size}px`,
+                height: `${s.size}px`,
+                backgroundColor: s.cor,
+                borderRadius: '50%',
+                boxShadow: `0 0 ${s.size * 4}px ${s.cor}`,
+                animation: `cintilarEstrela ${s.duration}s infinite ease-in-out`,
+                animationDelay: `${s.delay}s`,
+              }}
+            />
+          ))}
+        </div>
+
+        {/* LUZ VIOLETA CÓSMICA */}
+        <div
+          style={{
+            position: 'absolute',
+            right: '10%',
+            top: '14%',
+            width: '480px',
+            height: '520px',
+            borderRadius: '50%',
+            background: 'radial-gradient(circle, rgba(168, 85, 247, 0.32) 0%, rgba(99, 102, 241, 0.16) 45%, transparent 72%)',
+            filter: 'blur(45px)',
+            pointerEvents: 'none',
+            zIndex: 1,
+            animation: 'pulsarAuraSuriel 5s infinite ease-in-out',
+          }}
+        />
+
+        <style>{`
+          @keyframes cintilarEstrela {
+            0%, 100% { transform: scale(0.8); opacity: 0.25; }
+            50% { transform: scale(1.6); opacity: 1; }
+          }
+          @keyframes pulsarAuraSuriel {
+            0%, 100% { transform: scale(0.95); opacity: 0.7; }
+            50% { transform: scale(1.08); opacity: 1; }
+          }
+        `}</style>
+        {/* MENU SUPERIOR */}
+        <header style={{ position: 'relative', zIndex: 30, display: 'flex', justifyContent: 'flex-end', alignItems: 'center', width: '100%', minHeight: '30px' }}>
+          <nav style={{ position: 'absolute', left: '50%', transform: 'translateX(-50%)', display: 'flex', gap: '26px', fontSize: '12px', letterSpacing: '2.5px', textTransform: 'uppercase', color: 'rgba(216, 180, 254, 0.8)', fontFamily: "'Cinzel', serif", fontWeight: '600' }}>
+            <span style={{ cursor: 'pointer' }} onClick={() => onNavigate?.('cortes')}>Cortes</span>
+            <span style={{ cursor: 'pointer' }} onClick={() => onNavigate?.('personagens')}>Personagens</span>
+            <span style={{ cursor: 'pointer' }} onClick={() => onNavigate?.('universo')}>Universo</span>
+            <span style={{ cursor: 'pointer' }} onClick={() => onNavigate?.('cartas')}>Cartas</span>
+            <span style={{ cursor: 'pointer' }} onClick={() => onNavigate?.('perfil')}>Perfil</span>
+            <span style={{ cursor: 'pointer' }} onClick={() => onNavigate?.('tesouros')}>Tesouros</span>
+            <span style={{ cursor: 'pointer' }} onClick={() => onNavigate?.('leitura')}>Leitura</span>
+          </nav>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '28px' }}>
+            <span
+              onClick={() => onNavigate?.('welcome')}
+              style={{ fontSize: '13px', letterSpacing: '2px', color: 'rgba(216, 180, 254, 0.85)', cursor: 'pointer', fontFamily: "'Cinzel', serif", textTransform: 'uppercase', fontWeight: '600' }}
+            >
+              Início
+            </span>
+            
+            <div
+              onClick={() => onNavigate?.('login')}
+              style={{ fontSize: '13px', letterSpacing: '2px', color: '#e9d5ff', borderBottom: '1px solid rgba(196, 181, 253, 0.45)', paddingBottom: '3px', cursor: 'pointer', fontFamily: "'Cinzel', serif" }}
+            >
+              Sair
+            </div>
+          </div>
+        </header>
+
+        {/* CONTEÚDO CENTRAL */}
+        <main style={{ position: 'relative', zIndex: 15, display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%', flex: 1 }}>
+          <motion.div initial={{ opacity: 0, x: -35 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.85 }} style={{ maxWidth: '540px', zIndex: 20 }}>
+            <div style={{ fontSize: '15px', letterSpacing: '6px', textTransform: 'uppercase', color: '#d8b4fe', marginBottom: '18px', fontWeight: '600', textShadow: '0 0 15px rgba(168, 85, 247, 0.4)' }}>— Bem-vindo —</div>
+            <h1 style={{ fontSize: '72px', fontWeight: '700', letterSpacing: '10px', margin: '0 0 22px 0', lineHeight: '1.05', color: '#ffffff', fontFamily: "'Cinzel Decorative', 'Cinzel', serif", textShadow: '0 0 35px rgba(168, 85, 247, 0.6)' }}>PRYTHIAN</h1>
+            <p style={{ fontSize: '18px', lineHeight: '1.7', color: 'rgba(233, 213, 255, 0.9)', letterSpacing: '0.8px', marginBottom: '36px', maxWidth: '500px', fontFamily: "'Cormorant Garamond', serif" }}>
+              Entrou na fenda da Muralha. O Suriel o aguarda nas sombras para revelar a sua Corte, o seu nível de poder Feérico e o seu verdadeiro Parceiro através das cartas ancestrais.
+            </p>
+            <button onClick={() => onNavigate?.('quiz')} style={{ background: 'rgba(22, 10, 44, 0.75)', backdropFilter: 'blur(10px)', color: '#f3e8ff', border: '1px solid rgba(196, 181, 253, 0.65)', padding: '16px 36px', borderRadius: '6px', fontSize: '13px', letterSpacing: '3px', textTransform: 'uppercase', cursor: 'pointer', fontFamily: "'Cinzel', serif", fontWeight: '600' }}>
+              Iniciar Jornada
+            </button>
+          </motion.div>
+
+          <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1 }} style={{ position: 'absolute', right: '-110px', bottom: '-140px', width: '640px', height: '670px', zIndex: 15, pointerEvents: 'none' }}>
+            <img src="/assets/suriel.png" alt="Suriel" style={{ width: '100%', height: '100%', objectFit: 'contain', mixBlendMode: 'lighten', filter: 'drop-shadow(-25px 0px 40px rgba(138, 43, 226, 0.65))' }} />
+          </motion.div>
+        </main>
+
+        {/* RODAPÉ */}
+        <footer style={{ position: 'relative', zIndex: 20, display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', width: '100%' }}>
+          <div style={{ display: 'flex', alignItems: 'stretch' }}>
+            <div style={{ background: 'rgba(18, 8, 38, 0.72)', backdropFilter: 'blur(16px)', border: '1px solid rgba(196, 181, 253, 0.25)', padding: '20px 36px', display: 'flex', gap: '48px' }}>
+              <div>
+                <div style={{ fontSize: '13px', letterSpacing: '2.5px', color: '#c4b5fd', marginBottom: '6px', fontFamily: "'Cinzel', serif", fontWeight: '600' }}>Oráculo de Prythian</div>
+                <div style={{ fontSize: '15px', color: 'rgba(221, 214, 254, 0.75)', fontFamily: "'Cormorant Garamond', serif" }}>Laço de Parceiria</div>
+              </div>
+              <div>
+              </div>
+            </div>
+
+            <button onClick={() => onNavigate?.('parceria-lobby')} title="Iniciar Teste de Parceria" style={{ width: '110px', background: 'linear-gradient(135deg, rgba(124, 58, 237, 0.55), rgba(49, 46, 129, 0.75))', backdropFilter: 'blur(16px)', border: '1px solid rgba(196, 181, 253, 0.35)', borderLeft: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}>
+              <div style={{ width: '40px', height: '40px', borderRadius: '50%', backgroundColor: '#f3e8ff', color: '#1e1b4b', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '16px', fontWeight: 'bold', boxShadow: '0 0 18px rgba(233, 213, 255, 0.8)' }}>▶</div>
+            </button>
+          </div>
+        </footer>
+      </div> {/* <--- A DIV DE FUNDO SÓ SE FECHA AQUI NO FIM DE TUDO! */}
+
+      {/* CARTA DE BOAS-VINDAS FLUTUANDO POR CIMA */}
+      {usuarioAtual?.mostrarCartaBoasVindas && (
+        <CartaBoasVindasModal 
+          nomeUtilizador={usuarioAtual.nome} 
+          onClose={() => {
+            if (usuarioAtual?.email) {
+              localStorage.setItem(`carta_vista_${usuarioAtual.email}`, 'true');
+            }
+            setUsuarioAtual({ ...usuarioAtual, mostrarCartaBoasVindas: false });
+          }} 
+        />
+      )}
+    </div>
+  );
+}
+
