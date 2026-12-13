@@ -20,6 +20,68 @@ import fundoReideHybern from '/assets/FundoReideHybern.png';
 
 const personagensData = [
   {
+    id: 'rhysand',
+    nome: 'RHYSAND',
+    apelidoMarcante: '✦ MORTE ENCARNADA • O ROSTO DE SONHOS E PESADELOS ✦',
+    corteLocal: 'Corte Noturna • A Cidade Starlight - Velaris',
+    biografia: 'O mais poderoso Grão-Senhor da história de Prythian. Por trás da fachada fria e calculista que manteve perante o mundo para proteger o seu povo e Velaris, Rhysand esconde um coração compassivo, uma mente brilhante e uma devoção inabalável à sua Grã-Senhora e a Velaris.',
+    corPrimaria: '#c084fc', // Roxo estelar elegante
+    corSecundaria: '#38bdf8', 
+    fundoImagem: fundoRhysand, // <--- Fundo claro e estrelado de Velaris
+    // AURA DE LUZ ESTELAR EM TONS DE ROXO E AZUL CLARO QUE COMBINAM COM A ROUPA
+    brilhoAura: 'radial-gradient(circle, rgba(192, 132, 252, 0.85) 0%, rgba(56, 189, 248, 0.4) 45%, transparent 75%)',
+    imagemPng: '/assets/HighLordRhysand.png', // <--- Retrato do Rhysand
+    alturaImg: '140%',
+    posicaoBottom: '-60px',
+    topTitulo: '-80px',
+    tipoEfeito: 'estrelas_rhys', // <--- Ativa as estrelas brilhantes
+    referencias: [
+      {
+        titulo: 'Magia Estelar & Ilusões',
+        descricao: 'Domínio absoluto sobre as sombras, manipulação da luz das estrelas e criação de ilusões mentais impenetráveis.',
+      },
+      {
+        titulo: 'DAEMATI',
+        descricao: 'Capacidades telepáticas e genéticas formidáveis que lhe permitem dobrar vontades e proteger os seus aliados.',
+      },
+      {
+        titulo: 'Arquiteto da Paz',
+        descricao: 'Liderança estratégica brilhante que garantiu a união de Prythian contra as trevas de Hybern.',
+      },
+    ],
+  },
+  {
+    id: 'feyre',
+    nome: 'FEYRE ARCHERON',
+    apelidoMarcante: '✦ QUEBRADORA DA MALDIÇÃO • PRINCESA DA PUTREFAÇÃO ✦',
+    corteLocal: 'Corte Noturna • A Casa do Vento & Velaris',
+    biografia: 'De caçadora humana a Grã-Senhora da poderosa Corte Noturna. Com o poder de todas as cortes a correr nas suas veias e uma alma de artista, Feyre transformou a dor em fúria criativa e lidera o seu povo ao lado de Rhysand com coragem, empatia e uma força inabalável.',
+    corPrimaria: '#e2e8f0', // Prateado lunar brilhante
+    corSecundaria: '#93c5fd', // Azul estelar suave
+    fundoImagem: '/assets/FundoFeyre.png', // <--- O fundo da varanda com luar e montanhas
+    // AURA DE LUZ DE LUAR PRATEADA E RADIANTE
+    brilhoAura: 'radial-gradient(circle, rgba(226, 232, 240, 0.9) 0%, rgba(147, 197, 253, 0.45) 45%, transparent 75%)',
+    imagemPng: '/assets/Feyre.png', // <--- O retrato deslumbrante da Feyre
+    alturaImg: '130%',       // Altura generosa para destacar o vestido e os detalhes
+    posicaoBottom: '-60px',  // Alinhado perfeitamente ao fundo
+    topTitulo: '-80px',
+    tipoEfeito: 'estrelas_rhys', // <--- Estrelas mágicas a cintilar pela tela
+    referencias: [
+      {
+        titulo: 'Magia de Todas as Cortes',
+        descricao: 'A capacidade única de canalizar os dons ancestrais de Prythian, desde o fogo até à água e à luz estelar.',
+      },
+      {
+        titulo: 'Dom da Metamorfose',
+        descricao: 'A habilidade de assumir a forma alada illyriana e manipular a matéria através da sua arte e poder feérico.',
+      },
+      {
+        titulo: 'Grã-Senhora de Velaris',
+        descricao: 'Liderança justa, feroz e compassiva que protege a cidade estelar e une as cortes contra as maiores ameaças.',
+      },
+    ],
+  },
+  {
     id: 'nestha',
     nome: 'NESTHA ARCHERON',
     apelidoMarcante: '✦ SENHORA DA MORTE • RAINHA DAS RAINHAS ✦',
@@ -29,12 +91,12 @@ const personagensData = [
     corSecundaria: '#c084fc', 
     fundoImagem: fundoCasaVento,
     brilhoAura: 'rgba(125, 211, 252, 0.65)',
-    imagemPng: '/assets/SenhoradaMorte.png',
-    imagemPoder: '/assets/PoderdaNestha.png',
+    imagemPng: '/assets/PersonagemLadyofDeath.png',
     // PROPORÇÕES INDIVIDUAIS DA NESTHA
-    alturaImg: '135%',       // <--- Podes aumentar livremente aqui
-    posicaoBottom: '-60px',  // <--- Toca o fundo
-    topTitulo: '-50px',        // <--- Posição individual do nome no topo
+    alturaImg: '150%',       // <--- Podes aumentar livremente aqui
+    posicaoBottom: '-120px', 
+    escalaPainel: 1, // <--- Toca o fundo
+    topTitulo: '-80px',        // <--- Posição individual do nome no topo
     referencias: [
       {
         titulo: 'CHAMAS PRATEADAS',
@@ -60,11 +122,11 @@ const personagensData = [
     corSecundaria: '#fb7185', 
     fundoImagem: fundoElain,
     brilhoAura: 'radial-gradient(circle, rgba(244, 114, 182, 0.8) 0%, rgba(251, 113, 133, 0.35) 45%, transparent 75%)',
-    imagemPng: '/assets/ElainArcheron_Clarevidencia.png',
+    imagemPng: '/assets/ElainArcheron.png',
     // PROPORÇÕES INDIVIDUAIS DA ELAIN
-    alturaImg: '120%',       // <--- Podes aumentar livremente aqui
-    posicaoBottom: '-60px',  // <--- Toca o fundo
-    topTitulo: '-50px',        // <--- Posição individual do nome no topo
+    alturaImg: '145%',       // <--- Podes aumentar livremente aqui
+    posicaoBottom: '-80px',  // <--- Toca o fundo
+    topTitulo: '-80px',        // <--- Posição individual do nome no topo
     referencias: [
       {
         titulo: 'Dom da Vidência',
@@ -73,6 +135,592 @@ const personagensData = [
       {
         titulo: 'Espírito Sensível e Letal',
         descricao: 'Sob a sua aparente delicadeza reside a coragem silenciosa de uma vidente que surpreende até os Grão-Senhores.',
+      },
+    ],
+  },
+  {
+    id: 'azriel',
+    nome: 'AZRIEL',
+    apelidoMarcante: '✦ ENCANTADOR DE SOMBRAS ✦',
+    corteLocal: 'Corte Noturna • Casa do Vento & Espionagem',
+    biografia: 'Silencioso, letal e envolto em sombras, Azriel é o mestre dos espiões da Corte Noturna. Com asas formidáveis e as suas adagas sussurrantes, ele caminha nos recantos mais sombrios de Prythian para proteger Velaris de qualquer ameaça.',
+    corPrimaria: '#38bdf8', // Azul cristalino / gelo brilhante
+    corSecundaria: '#818cf8', // Tom etéreo que combina com o cenário noturno
+    fundoImagem: '/assets/FundoCorteNoturnaAzriel.png', // <--- O fundo estelar e arquitetónico que escolheste
+    // AURA DE LUZ AZULADA E CRISTALINA QUE COMBINA COM O FUNDO E A ARMADURA
+   brilhoAura: 'radial-gradient(circle, rgba(56, 189, 248, 0.85) 0%, rgba(14, 165, 233, 0.45) 50%, rgba(2, 132, 199, 0.15) 75%, transparent 90%)',
+    imagemPng: '/assets/PersonagemAzriel.png', // <--- O retrato incrível do Azriel
+    alturaImg: '200%',       // <--- tamanho na página dele (pode aumentar: 170%, 190%...)
+    posicaoBottom: '0px',
+    descerImg: 25,           // <--- desce a imagem até tocar o fundo da tela (% da altura dela)
+    escalaPainel: 1.5,       // <--- tamanho só no painel da seleção
+    descerPainel: 19,        // <--- desce a imagem até tocar a base do painel (%)
+    topTitulo: '-50px',
+    tipoEfeito: 'estrelas_rhys', // Reutilizamos as estrelas/partículas brilhantes para combinar com a noite
+    referencias: [
+      {
+        titulo: 'Manipulação de Sombras & Furtividade',
+        descricao: 'Capacidade milenar de se fundir com a escuridão, mover-se sem ser visto e usar as sombras como extensões letais.',
+      },
+      {
+        titulo: 'As Adagas Silenciosas',
+        descricao: 'Especialista incomparável no combate corpo a corpo, armado com lâminas encantadas que encontram sempre o alvo.',
+      },
+      {
+        titulo: 'Coração Leal & Protetor',
+        descricao: 'Sob o seu exterior frio e implacável, carrega uma devoção feroz aos seus irmãos de armas e à paz de Velaris.',
+      },
+    ],
+  },
+   {
+    id: 'cassian',
+    nome: 'CASSIAN',
+    apelidoMarcante: '✦ O Senhor da Guerra • General dos Exércitos Illyrianos ✦',
+    corteLocal: 'Corte Noturna • Montanhas de Illyria & Velaris',
+    biografia: 'O guerreiro mais letal da história de Illyria. Com sete sifões escarlates como sangue e um coração ferozmente leal, Cassian lidera os exércitos da Corte Noturna com uma força indomável, paixão ardente e uma coragem lendária em qualquer campo de batalha.',
+    corPrimaria: '#f97316', // Laranja fogo / Âmbar guerreiro
+    corSecundaria: '#fbbf24', // Dourado solar das montanhas
+    fundoImagem: '/assets/FundoCassian.png', // <--- O fundo épico das montanhas nevadas ao entardecer
+    // AURA DE LUZ QUENTE E ÁMBAR A COMBINAR COM O SOL NAS MONTANHAS
+    brilhoAura: 'radial-gradient(circle, rgba(249, 115, 22, 0.85) 0%, rgba(251, 191, 36, 0.4) 45%, transparent 75%)',
+    imagemPng: '/assets/Cassian.png', // <--- O retrato imponente do Cassian
+    alturaImg: '138%',       // Altura generosa para destacar o porte físico e as asas
+    posicaoBottom: '-70px',  // Alinhado perfeitamente ao fundo
+    topTitulo: '-50px',
+    tipoEfeito: 'fagulhas_cassian', // <--- Ativa partículas de brasas/fagulhas quentes
+    referencias: [
+      {
+        titulo: 'Sete Sifões Escarlates',
+        descricao: 'Canalizam o seu poder bruto e devastador de batalha em rajadas de energia pura e escudos impenetráveis.',
+      },
+      {
+        titulo: 'Mestre da Lâmina & Sifões',
+        descricao: 'Estrategista nato, general implacável e o lutador mais temido de todo o continente feérico.',
+      },
+      {
+        titulo: 'Espírito Indomável & Protetor',
+        descricao: 'Sob a sua força colossal reside uma lealdade inabalável e uma alma apaixonada que defende Velaris até ao fim.',
+      },
+    ],
+  },
+  {
+    id: 'morringa',
+    nome: 'MORRIGAN',
+    apelidoMarcante: '✦ A Morrigán • A Alma da Verdade e da Liberdade ✦',
+    corteLocal: 'Corte Noturna • O Coração de Velaris',
+    biografia: 'Prima de Rhysand e uma das guerreiras mais formidáveis de Prythian. Conhecida como a Morrigan, ela é a personificação da verdade, possuindo um poder devastador oculto sob um sorriso cativante e uma paixão indomável pela liberdade.',
+    corPrimaria: '#f59e0b', // Dourado radiante do entardecer
+    corSecundaria: '#fbbf24', // Tom solar brilhante
+    fundoImagem: '/assets/FundoMorringa.png', // <--- O fundo do salão dourado ao entardecer
+    // AURA DE LUZ DOURADA DO ENTRARDECER ENVOLVENTE
+    brilhoAura: 'radial-gradient(circle, rgba(245, 158, 11, 0.85) 0%, rgba(217, 119, 6, 0.45) 45%, transparent 75%)',
+    imagemPng: '/assets/Morrigan_Mor.png', // <--- O retrato elegante da Morrigan
+    alturaImg: '130%',       // Altura generosa para destacar o retrato
+    posicaoBottom: '-70px',  // Alinhado perfeitamente ao fundo
+    topTitulo: '-70px',
+    tipoEfeito: 'estrelas_rhys', // <--- Estrelas mágicas a cintilar pela tela
+    referencias: [
+      {
+        titulo: 'Poder de Verdade & Destruição',
+        descricao: 'Uma força ancestral devastadora capaz de estilhaçar qualquer oponente quando a sua ira é desperta.',
+      },
+      {
+        titulo: 'Guardiã da Liberdade',
+        descricao: 'Espírito livre que rejeitou as amarras das cortes tradicionais para lutar pela paz ao lado de Rhysand e Feyre.',
+      },
+      {
+        titulo: 'Símbolo de Esperança',
+        descricao: 'A alegria e a lealdade feroz que sustentam o núcleo mais íntimo da Corte Noturna de Velaris.',
+      },
+    ],
+  },
+   {
+    id: 'amren',
+    nome: 'AMREN',
+    apelidoMarcante: '✦ ANJO DA MORTE • O TERROR DAS LENDAS ANTIGAS ✦',
+    corteLocal: 'Corte Noturna • A Cidade Estelar',
+    biografia: 'Uma criatura de maldade primordial e fogo antigo enclausurada numa forma feérica. Vice-comandante da Corte Noturna, Amren possui uma ferocidade aterrorizante, um apetite voraz por joias e sangue, e uma lealdade inabalável a Rhysand e Velaris.',
+    corPrimaria: '#c084fc', // Roxo místico e profundo
+    corSecundaria: '#e879f9', // Tom prateado/violeta brilhante
+    fundoImagem: '/assets/FundoAmren.png', // <--- O fundo místico roxo
+    // AURA DE LUZ PRATEADA E VIOLETA PENETRANTE
+    brilhoAura: 'radial-gradient(circle, rgba(192, 132, 252, 0.85) 0%, rgba(147, 51, 234, 0.45) 45%, transparent 75%)',
+    imagemPng: '/assets/PersonagemAmren.png', // <--- O retrato marcante da Amren
+    alturaImg: '135%',       // Altura generosa para destacar o retrato
+    posicaoBottom: '-70px',  // Alinhado perfeitamente ao fundo
+    topTitulo: '-30px',
+    tipoEfeito: 'estrelas_rhys', // <--- Estrelas mágicas a cintilar pela tela
+    referencias: [
+      {
+        titulo: 'Poder Primordial Oculto',
+        descricao: 'Uma entidade de fogo e destruição contida numa forma feérica, capaz de estilhaçar exércitos.',
+      },
+      {
+        titulo: 'Mente Estratégica & Antiga',
+        descricao: 'Conhecedora de segredos milenares e línguas esquecidas que antecedem a própria criação do mundo.',
+      },
+      {
+        titulo: 'Vice-Comandante de Velaris',
+        descricao: 'A força implacável e o intelecto frio que protegem o núcleo da Corte Noturna com punho de ferro.',
+      },
+    ],
+  },
+   {
+    id: 'nualaecreweedin',
+    nome: 'NUALA & CERRIDWEN',
+    apelidoMarcante: '✦ As Feiticeiras Sombrias • Mensageiras de Velaris ✦',
+    corteLocal: 'Corte Noturna • A Casa do Vento & Segredos',
+    biografia: 'As gémeas meio-wraiths que servem na Casa do Vento. Mestras na arte da discrição, de caminhar invisíveis pelas sombras e de escutar os sussurros de todo o continente, Nuala e Cerridwen guardam os segredos mais profundos da Corte Noturna com lealdade inabalável.',
+    corPrimaria: '#c084fc', // Roxo mágico e místico
+    corSecundaria: '#e879f9', // Tom rosado/púrpura suave
+    fundoImagem: '/assets/FundodaNuala.png', // <--- O fundo místico das cartas roxas
+    // AURA DE LUZ ROXA PROFUNDA E ENVOLVENTE
+    brilhoAura: 'radial-gradient(circle, rgba(192, 132, 252, 0.85) 0%, rgba(147, 51, 234, 0.45) 45%, transparent 75%)',
+    imagemPng: '/assets/NualaeCreweedin.png', // <--- O retrato das gémeas
+    alturaImg: '130%',       // Altura generosa para destacar o retrato duplo
+    posicaoBottom: '-70px',  // Alinhado perfeitamente ao fundo
+    topTitulo: '-50px',
+    tipoEfeito: 'estrelas_rhys', // <--- Reutiliza as estrelas brilhantes do Rhysand
+    referencias: [
+      {
+        titulo: 'Arte das Sombras & Invisibilidade',
+        descricao: 'A capacidade congénita de se tornarem intangíveis e invisíveis, movendo-se sem que ninguém perceba a sua presença.',
+      },
+      {
+        titulo: 'Espionagem & Sussurros',
+        descricao: 'Recolha impecável de informações vitais por todo o reino, servindo como os olhos e ouvidos discretos de Rhysand e Feyre.',
+      },
+      {
+        titulo: 'Acolhimento e Empatia',
+        descricao: 'Apesar de serem espiãs letais nas sombras, possuem um lado caloroso e protetor — sendo essenciais para ajudar Elain Archeron a se adaptar à vida feérica por meio da amizade e da rotina tranquila na cozinha.',
+      },
+    ],
+  },
+   {
+    id: 'lucien',
+    nome: 'LUCIEN VANSAYRE',
+    apelidoMarcante: '✦ O Embaixador • Olho de Fogo e Outono ✦',
+    corteLocal: 'Corte Outonal • A Mansão e Bosques Dourados',
+    biografia: 'Embaixador da Corte Outonal e mestre em diplomacia, Lucien carrega o poder do fogo, folhas outonais e um olho mecânico encantado. Entre lealdades divididas e um passado complexo, ele destaca-se pela sua astúcia, elegância e um coração resiliente.',
+    corPrimaria: '#f97316', // Laranja outono / Âmbar solar
+    corSecundaria: '#fbbf24', // Dourado brilhante
+    fundoImagem: fundoLucien,
+    brilhoAura: 'radial-gradient(circle, rgba(249, 115, 22, 0.85) 0%, rgba(251, 191, 36, 0.45) 45%, transparent 75%)',
+    imagemPng: '/assets/LucienVanserra.png',
+    alturaImg: '135%',
+    posicaoBottom: '-70px',
+    topTitulo: '-80px',
+    tipoEfeito: 'fagulhas_cassian', // Reutiliza as fagulhas/partículas quentes que combinam perfeitamente com o outono
+    referencias: [
+      {
+        titulo: 'Magia de Fogo e Ilusão',
+        descricao: 'Capacidade de manipular chamas, calor e criar projeções ilusórias refinadas.',
+      },
+      {
+        titulo: 'O Olho Mecânico Místico',
+        descricao: 'Um presente mágico que lhe permite enxergar além da matéria, feitiços e energias ocultas.',
+      },
+      {
+        titulo: 'Mente Diplomática',
+        descricao: 'Uma astúcia política incomparável para navegar entre as intrigas das Cortes de Prythian.',
+      },
+    ],
+  },
+    {
+    id: 'vassa',
+    nome: 'VASSA',
+    apelidoMarcante: '✦ RAINHA MORTAL • O PÁSSARO DE FOGO ✦',
+    corteLocal: 'Terras Mortais • O Lago de Koschei',
+    biografia: 'Rainha mortal amaldiçoada por Koschei, um dos Deuses Antigos. De dia, arde como um Pássaro de Fogo; à noite, volta a ser mulher. Presa ao lago do seu algoz por uma maldição que corre no sangue, Vassa transforma o fogo que a consome em luz e coragem.',
+    corPrimaria: '#fb923c',
+    corSecundaria: '#fbbf24',
+    fundoImagem: '/assets/FundoVassa.jpeg',
+    brilhoAura: 'radial-gradient(circle, rgba(251, 146, 60, 0.9) 0%, rgba(251, 191, 36, 0.45) 45%, transparent 75%)',
+    imagemPng: '/assets/Vassa.png',
+    alturaImg: '135%',
+    posicaoBottom: '-80px',
+    topTitulo: '-50px',
+    tipoEfeito: 'fagulhas_cassian',
+    referencias: [
+      {
+        titulo: 'O Pássaro de Fogo',
+        descricao: 'Por obra da maldição, Vassa arde em chamas como uma ave de fogo durante o dia, e volta à forma de mulher à noite.',
+      },
+      {
+        titulo: 'A Maldição de Koschei',
+        descricao: 'Tecida no seu sangue, a maldição a liga ao lago do Deus Antigo. Nem Helion nem Feyre conseguiram quebrá-la.',
+      },
+      {
+        titulo: 'Tempo Emprestado',
+        descricao: 'Koschei lhe concedeu uma trégua temporária, que a deixa viver nas Terras Mortais, até o dia de voltar ao lago.',
+      },
+    ],
+  },
+   {
+    id: 'eris',
+    nome: 'ERIS VANSAYRE',
+    apelidoMarcante: '✦ O Herdeiro de Fogo • Astúcia nas Sombras ✦',
+    corteLocal: 'Corte Outonal • Salões de Poder e Intriga',
+    biografia: 'O astuto e enigmático herdeiro da Corte Outonal. Por trás de uma fachada de frieza e cálculo político, Eris esconde uma mente brilhante, uma força letal com o fogo e segredos profundos que podem mudar o destino de Prythian.',
+    corPrimaria: '#ea580c', // Laranja fogo intenso / Âmbar abrasador
+    corSecundaria: '#fbbf24', // Dourado faiscante
+    fundoImagem: fundoEris,
+    brilhoAura: 'radial-gradient(circle, rgba(234, 88, 12, 0.9) 0%, rgba(251, 191, 36, 0.45) 45%, transparent 75%)',
+    imagemPng: '/assets/Eris_1.png',
+    alturaImg: '135%',
+    posicaoBottom: '-70px',
+    topTitulo: '-75px',
+    tipoEfeito: 'fagulhas_cassian', // Partículas de brasas e fagulhas de outono a envolvê-lo
+    referencias: [
+      {
+        titulo: 'Chamas Douradas & Poder',
+        descricao: 'Controle magistral sobre o fogo e rajadas de calor devastadoras em combate.',
+      },
+      {
+        titulo: 'Mente Político-Estratégica',
+        descricao: 'Um jogador mestre nas intrigas e nos jogos de poder entre as cortes.',
+      },
+      {
+        titulo: 'Alianças Ocultas',
+        descricao: 'Um intelecto afiado que joga em vários tabuleiros para proteger os seus próprios desígnios.',
+      },
+    ],
+  },
+    {
+    id: 'jurian',
+    nome: 'JURIAN',
+    apelidoMarcante: '✦ COMANDANTE DOS HOMENS • O ESPIÃO DE HYBERN ✦',
+    corteLocal: 'Terras Mortais • Exércitos Humanos',
+    biografia: 'Comandante humano da guerra de há quinhentos anos, aprisionado por Amarantha e trazido de volta pelo Caldeirão. Aparentemente a serviço de Hybern, Jurian jogou um jogo duplo, e foi ele quem trouxe um exército mortal para lutar ao lado de Rhysand.',
+    corPrimaria: '#f59e0b', // Âmbar de outono
+    corSecundaria: '#fde68a', // Dourado claro
+    fundoImagem: '/assets/FundoJurian.jpg', // <--- A floresta dourada de outono
+    brilhoAura: 'radial-gradient(circle, rgba(245, 158, 11, 0.85) 0%, rgba(253, 230, 138, 0.4) 45%, transparent 75%)',
+    imagemPng: '/assets/ReiJurian.png',
+    alturaImg: '140%',       // <--- tamanho na página dele
+    posicaoBottom: '-80px',
+    // descerImg: 0,         // <--- se sobrar espaço embaixo
+    // escalaPainel: 1,      // <--- tamanho só no painel da seleção
+    topTitulo: '-75px',
+    tipoEfeito: 'polen',     // <--- partículas douradas, como os vaga-lumes da floresta
+    referencias: [
+      {
+        titulo: 'Comandante de Guerra',
+        descricao: 'Liderou forças humanas na guerra de há cinco séculos, e carrega a experiência de quem viu o mundo mudar.',
+      },
+      {
+        titulo: 'O Jogo Duplo',
+        descricao: 'Fingiu lealdade a Hybern enquanto trabalhava em segredo ao lado da aliança entre feéricos e mortais.',
+      },
+      {
+        titulo: 'O Exército Mortal',
+        descricao: 'Na batalha final, trouxe um exército humano para apoiar Rhysand contra Hybern.',
+      },
+    ],
+  },
+    {
+    id: 'miryam',
+    nome: 'MIRYAM',
+    apelidoMarcante: '✦ A CURANDEIRA REBELDE • ESPOSA DE DRAKON ✦',
+    corteLocal: 'Terras Mortais • Legiões de Drakon',
+    biografia: 'Nascida escrava, meio-humana e meio-feérica, Miryam fez da cura a sua arma na guerra de há quinhentos anos. Curandeira dos rebeldes mortais e esposa de Drakon, voltou para lutar contra Hybern ao lado das legiões de Serafins.',
+    corPrimaria: '#fcd34d', // Dourado de trigo
+    corSecundaria: '#f9a8d4', // Rosa dos lírios do corpete
+    fundoImagem: '/assets/FundoMiriam.jpg', // <--- O vale dourado com cristais
+    brilhoAura: 'radial-gradient(circle, rgba(252, 211, 77, 0.85) 0%, rgba(249, 168, 212, 0.4) 45%, transparent 75%)',
+    imagemPng: '/assets/PrincesaMiriam.png',
+    alturaImg: '140%',       // <--- tamanho na página dela
+    posicaoBottom: '-80px',
+    // descerImg: 0,         // <--- se sobrar espaço embaixo
+    // escalaPainel: 1,      // <--- tamanho só no painel da seleção
+    topTitulo: '-80px',
+    tipoEfeito: 'polen',     // <--- partículas douradas, como as do fundo
+    referencias: [
+      {
+        titulo: 'A Mão que Cura',
+        descricao: 'Curandeira habilidosa, serviu o exército rebelde humano e salvou vidas nos piores dias da guerra.',
+      },
+      {
+        titulo: 'Libertadora',
+        descricao: 'Nascida escrava, ajudou a libertar milhares de humanos escravizados da Terra Negra.',
+      },
+      {
+        titulo: 'Esposa de Drakon',
+        descricao: 'Ao lado do marido e das legiões de Serafins, voltou para lutar contra Hybern.',
+      },
+    ],
+  },
+    {
+    id: 'drakon',
+    nome: 'DRAKON',
+    apelidoMarcante: '✦ PRÍNCIPE DOS SERAFINS • SENHOR DE CRETEA ✦',
+    corteLocal: 'Cretea • Os Serafins',
+    biografia: 'Príncipe dos Serafins, os feéricos alados, Drakon abandonou um noivado com uma rainha cruel para libertar Miryam e lutar ao lado dos rebeldes humanos. Hoje governa Cretea, um refúgio escondido onde humanos e feéricos vivem em paz, e voltou à guerra para enfrentar Hybern.',
+    corPrimaria: '#e9c46a', // Ouro antigo
+    corSecundaria: '#fef3c7', // Marfim dourado
+    fundoImagem: '/assets/FundoDrakon.jpg', // <--- O portal dourado com os anjos
+    brilhoAura: 'radial-gradient(circle, rgba(233, 196, 106, 0.85) 0%, rgba(254, 243, 199, 0.4) 45%, transparent 75%)',
+    imagemPng: '/assets/Drakon.png',
+    alturaImg: '145%',       // <--- tamanho na página dele (a imagem é larga: veja o passo 4)
+    posicaoBottom: '-80px',
+    // descerImg: 0,         // <--- se sobrar espaço embaixo
+    escalaPainel: 1.1,      // <--- tamanho só no painel da seleção (as asas são largas)
+    topTitulo: '-80px',
+    tipoEfeito: 'estrelas_rhys', // <--- brilhos dourados, como a poeira do portal
+    referencias: [
+      {
+        titulo: 'Príncipe dos Serafins',
+        descricao: 'Feérico alado de magia antiga, capaz de feitos como abrir o mar para salvar os seus.',
+      },
+      {
+        titulo: 'Aliado dos Rebeldes',
+        descricao: 'Rompeu um noivado cruel e uniu o seu exército aos humanos na guerra de há cinco séculos.',
+      },
+      {
+        titulo: 'Senhor de Cretea',
+        descricao: 'Governa, ao lado de Miryam, um refúgio escondido onde mortais e feéricos vivem juntos.',
+      },
+    ],
+  },
+  {
+    id: 'gwyn',
+    nome: 'GWYN BERTHIA',
+    apelidoMarcante: '✦ A Sacerdotisa Valquíria • Luz nas Trevas ✦',
+    corteLocal: 'Corte Noturna • A Biblioteca da Casa do Vento',
+    biografia: 'Uma sacerdotisa da Biblioteca de Windhaven que encontrou na amizade com Nestha e Emerie a força para sarar as suas feridas e despertar o seu potencial como Valquíria. Doce, resiliente e dotada de uma agilidade impressionante.',
+    corPrimaria: '#f59e0b', // Dourado do entardecer
+    corSecundaria: '#fbbf24',
+    fundoImagem: fundoGwyn,
+    brilhoAura: 'radial-gradient(circle, rgba(245, 158, 11, 0.85) 0%, rgba(217, 119, 6, 0.45) 45%, transparent 75%)',
+    imagemPng: '/assets/GwySacerdotisa.png',
+    alturaImg: '135%',
+    posicaoBottom: '-70px',
+    topTitulo: '-75px',
+    tipoEfeito: 'polen', // Luz de entardecer / partículas quentes
+    referencias: [
+      {
+        titulo: 'Sacerdotisa da Biblioteca',
+        descricao: 'Conhecedora profunda de textos antigos, segredos e lendas ancestrais guardadas na Casa do Vento.',
+      },
+      {
+        titulo: 'Treino de Valquíria',
+        descricao: 'Superação pessoal e agilidade letal nos treinos de combate ao lado das suas irmãs de armas.',
+      },
+      {
+        titulo: 'Espírito Luminoso',
+        descricao: 'Uma força interior inabalável que brilha mesmo após enfrentar os seus maiores medos e sombras.',
+      },
+    ],
+  
+  },
+  {
+    id: 'emerie',
+    nome: 'EMERIE',
+    apelidoMarcante: '✦ A Valquíria Illyriana • Coragem de Aço ✦',
+    corteLocal: 'Corte Noturna • As Montanhas de Illyria & A Casa do Vento',
+    biografia: 'Uma illyriana de espírito inquebrável que superou o confinamento e as limitações impostas às fêmeas de sua raça. Ao lado de Nestha e Gwyn, Emerie forjou-se como uma verdadeira Valquíria, encontrando na irmandade a força para erguer suas asas e lutar.',
+    corPrimaria: '#f59e0b', // Dourado solar / Âmbar acolhedor
+    corSecundaria: '#fbbf24', // Dourado brilhante
+    fundoImagem: fundoEmerie,
+    brilhoAura: 'radial-gradient(circle, rgba(245, 158, 11, 0.85) 0%, rgba(217, 119, 6, 0.45) 45%, transparent 75%)',
+    imagemPng: '/assets/EmerieValquiria.png',
+    alturaImg: '160%',
+    posicaoBottom: '-120px',
+    topTitulo: '-60px',
+    escalaPainel: 1.5,       // <--- tamanho só no painel da seleção
+    descerPainel: 19,        // <--- desce a imagem até tocar a base do painel (%)
+    tipoEfeito: 'polen', // Partículas de luz de sol / pólen a lembrar a floresta dourada
+    referencias: [
+      {
+        titulo: 'Espírito Valquíria',
+        descricao: 'Coragem indomável e treino rigoroso nas artes de combate com espada e escudo.',
+      },
+      {
+        titulo: 'Asas Illyrianas',
+        descricao: 'A herança de voo e força das montanhas, agora usadas com orgulho e liberdade.',
+      },
+      {
+        titulo: 'Irmandade Inquebrável',
+        descricao: 'O laço profundo com Nestha e Gwyn que transformou sua dor em uma força imparável.',
+      },
+    ],
+  },
+  {
+    id: 'tarquin',
+    nome: 'TARQUIN',
+    apelidoMarcante: '✦ Grão-Senhor da Corte Veranesca • Senhor das Marés ✦',
+    corteLocal: 'Corte Veranesca • O Palácio de Água e Sol',
+    biografia: 'O carismático e progressista Grão-Senhor da Corte Veranesca. Com um encanto natural, olhos magnéticos e total domínio sobre a água e as marés, Tarquin valoriza a liberdade, a justiça e a beleza vibrante do seu reino costeiro.',
+    corPrimaria: '#0ea5e9', // Azul oceano profundo e cristalino
+    corSecundaria: '#38bdf8', // Azul celeste brilhante
+    fundoImagem: fundoTarquin,
+    brilhoAura: 'radial-gradient(circle, rgba(14, 165, 233, 0.85) 0%, rgba(56, 189, 248, 0.45) 45%, transparent 75%)',
+    imagemPng: '/assets/Tarquinzinho.png',
+    alturaImg: '140%',
+    posicaoBottom: '-80px',
+    topTitulo: '-75px',
+    tipoEfeito: 'estrelas_rhys', // Partículas brilhantes e fluidas que combinam com a água e o clima sereno
+    referencias: [
+      {
+        titulo: 'Magia de Água & Marés',
+        descricao: 'Domínio absoluto sobre correntes marítimas, hidrokinesis e rajadas de energia líquida.',
+      },
+      {
+        titulo: 'Liderança Progressista',
+        descricao: 'Um governante jovem, justo e determinado a construir um futuro melhor para o seu povo.',
+      },
+      {
+        titulo: 'Carisma Magnético',
+        descricao: 'Uma presença contagiante e calorosa que inspira lealdade em aliados e admiradores.',
+      },
+    ],
+  },
+  {
+    id: 'tamlin',
+    nome: 'TAMLIN',
+    apelidoMarcante: '✦ Grão-Senhor da Corte Primaveril • O Protetor da Terra ✦',
+    corteLocal: 'Corte Primaveril • Mansão e Campos Verdes',
+    biografia: 'Governante feroz e protetor da Corte Primaveril, Tamlin possui uma força bruta devastadora ligada à terra e a capacidade de se transformar numa fera letal. Sob a sua tutela, a corte guarda as fronteiras com rigor contra as ameaças de Hybern.',
+    corPrimaria: '#facc15', 
+    corSecundaria: '#fde047', 
+    fundoImagem: fundoTamlin, // <--- Fundo da floresta com raios de sol
+    brilhoAura: 'radial-gradient(circle, rgba(250, 204, 21, 0.9) 0%, rgba(234, 179, 8, 0.5) 40%, transparent 75%)',
+    imagemPng: '/assets/Tamlin-CortePrimaveril.png', // <--- Retrato do Tamlin
+    alturaImg: '145%',
+    posicaoBottom: '-60px',
+    topTitulo: '-50px',
+    tipoEfeito: 'polen',
+    referencias: [
+      {
+        titulo: 'Magia da Terra & Metamorfose',
+        descricao: 'Poder absoluto sobre a natureza, com a habilidade de assumir a forma de uma criatura monstruosa e letal em combate.',
+      },
+      {
+        titulo: 'Guardião das Fronteiras',
+        descricao: 'Liderança firme e inabalável na defesa dos territórios primaveris e das mansões ancestrais contra inimigos externos.',
+      },
+      {
+        titulo: 'Poder Bruto Letal',
+        descricao: 'Rajadas de energia e força física descomunal capazes de destruir barreiras e subjugar oponentes.',
+      },
+    ],
+  },
+  {
+    id: 'helion',
+    nome: 'HELION',
+    apelidoMarcante: '✦ Grão-Senhor da Corte Diurna • O Senhor dos Céus ✦',
+    corteLocal: 'Corte Diurna • O Palácio de Sol e Luz',
+    biografia: 'O carismático e poderoso Grão-Senhor da Corte Diurna. Mestre da luz pura, do voo e guardião de conhecimentos ancestrais e feitiços há muito esquecidos. Sob o seu sorriso encantador reside uma força indomável capaz de iluminar todo o continente.',
+    corPrimaria: '#eab308', // Dourado solar intenso
+    corSecundaria: '#fde047', // Brilho de sol puro
+    fundoImagem: fundoHelion,
+    brilhoAura: 'radial-gradient(circle, rgba(234, 179, 8, 0.85) 0%, rgba(250, 204, 21, 0.45) 45%, transparent 75%)',
+    imagemPng: '/assets/Helion.png',
+    alturaImg: '140%',
+    posicaoBottom: '-70px',
+    topTitulo: '-60px',
+    tipoEfeito: 'polen', // Partículas de luz de sol brilhantes
+    referencias: [
+      {
+        titulo: 'Magia de Luz Solar Pura',
+        descricao: 'Controle absoluto sobre raios, claridade solar e energias radiantes de cura e destruição.',
+      },
+      {
+        titulo: 'Voo e Domínio dos Céus',
+        descricao: 'Capacidade de planar e voar livremente pelos céus com majestade incomparável.',
+      },
+      {
+        titulo: 'Guardião de Segredos Ancestrais',
+        descricao: 'Detentor de bibliotecas e pergaminhos milenares com feitiços que moldaram o mundo.',
+      },
+    ],
+  },
+  {
+    id: 'thesan',
+    nome: 'THESAN',
+    apelidoMarcante: '✦ Grão-Senhor da Corte Diurna • O Curandeiro de Luz ✦',
+    corteLocal: 'Corte Diurna • O Templo de Dawn',
+    biografia: 'O bondoso e brilhante Grão-Senhor da Corte Diurna. Conhecido por sua sabedoria, empatia e pelo poder incomparável da luz solar curativa, Thesan governa com compaixão e uma graça magnética que inspira todo o seu povo.',
+    corPrimaria: '#f59e0b', // Dourado solar suave e acolhedor
+    corSecundaria: '#fde047', // Brilho de sol radiante
+    fundoImagem: fundoThesan,
+    brilhoAura: 'radial-gradient(circle, rgba(245, 158, 11, 0.85) 0%, rgba(253, 224, 71, 0.45) 45%, transparent 75%)',
+    imagemPng: '/assets/Thesan.png',
+    alturaImg: '135%',
+    posicaoBottom: '-70px',
+    topTitulo: '-60px',
+    tipoEfeito: 'polen', // Partículas de luz de sol dourada
+    referencias: [
+      {
+        titulo: 'Magia de Cura Solar',
+        descricao: 'O dom supremo de restaurar a vida, fechar feridas graves e purificar energias com luz solar.',
+      },
+      {
+        titulo: 'Sabedoria e Compaixão',
+        descricao: 'Uma liderança pacífica e justa, sempre pronta a estender a mão aos necessitados.',
+      },
+      {
+        titulo: 'Afinidade com a Aurora',
+        descricao: 'Conexão profunda com os primeiros raios de sol e a renovação de todas as manhãs.',
+      },
+    ],
+  },{
+    id: 'beron',
+    nome: 'BERON VANSAYRE',
+    apelidoMarcante: '✦ Grão-Senhor da Corte Outonal • O Senhor das Chamas ✦',
+    corteLocal: 'Corte Outonal • O Trono de Fogo e Folhas',
+    biografia: 'O implacável e severo Grão-Senhor da Corte Outonal. Pai de Eris, Lucien e dos demais herdeiros, Beron comanda o seu reino com punho de ferro, astúcia política implacável e um poder ancestral ligado às chamas e ao outono.',
+    corPrimaria: '#d97706', // Dourado escuro / Âmbar solar intenso
+    corSecundaria: '#fbbf24', // Dourado brilhante de entardecer
+    fundoImagem: fundoBeron,
+    brilhoAura: 'radial-gradient(circle, rgba(217, 119, 6, 0.9) 0%, rgba(251, 191, 36, 0.45) 45%, transparent 75%)',
+    imagemPng: '/assets/Beron.png',
+    alturaImg: '135%',
+    posicaoBottom: '-70px',
+    topTitulo: '-60px',
+    tipoEfeito: 'fagulhas_cassian', // Fagulhas e partículas quentes de entardecer
+    referencias: [
+      {
+        titulo: 'Poder das Chamas Ancestrais',
+        descricao: 'Controle implacável sobre o fogo, calor abrasador e rajadas de energia destrutiva.',
+      },
+      {
+        titulo: 'Liderança Severa',
+        descricao: 'Um governante durão e calculista que prioriza a sobrevivência e o poder da sua corte a todo o custo.',
+      },
+      {
+        titulo: 'Dinastia Vansayre',
+        descricao: 'Cabeça de uma das famílias mais influentes e complexas de todo o continente de Prythian.',
+      },
+    ],
+  },
+   {
+    id: 'kallias',
+    nome: 'KALLIAS',
+    apelidoMarcante: '✦ Grão-Senhor da Corte Invernal • O Soberano do Gelo ✦',
+    corteLocal: 'Corte Invernal • O Palácio de Cristal e Neve',
+    biografia: 'O nobre e protetor Grão-Senhor da Corte Invernal. Com o domínio absoluto sobre o gelo, as nevascas e o frio cortante, Kallias governa com honra inabalável e lealdade profunda ao seu povo e à sua família.',
+    corPrimaria: '#38bdf8', // Azul claro glacial
+    corSecundaria: '#bae6fd', // Azul gelo luminoso / Branco neve
+    fundoImagem: fundoKallias,
+    brilhoAura: 'radial-gradient(circle, rgba(56, 189, 248, 0.9) 0%, rgba(186, 230, 253, 0.5) 45%, transparent 75%)',
+    imagemPng: '/assets/KalliasGrãoSenhor.png',
+    alturaImg: '132%',
+    posicaoBottom: '-70px',
+    topTitulo: '-70px',
+    tipoEfeito: 'neve_kallias', // Efeito exclusivo de flocos de neve caindo!
+    referencias: [
+      {
+        titulo: 'Magia Glacial & Nevascas',
+        descricao: 'Controle supremo sobre o gelo, tempestades de neve e temperaturas abaixo de zero.',
+      },
+      {
+        titulo: 'Escudo de Cristal',
+        descricao: 'Capacidade de erguer barreiras impenetráveis de gelo puro para defender os seus aliados.',
+      },
+      {
+        titulo: 'Honra Inabalável',
+        descricao: 'Um líder justo, resiliente e profundamente devoto à proteção das terras invernais.',
       },
     ],
   },
@@ -105,161 +753,7 @@ const personagensData = [
         descricao: 'Uma mente brilhante e manipuladora que transformou a política de Prythian num jogo mortal de show de horror e de sobrevivência.',
       },
     ],
-  },
-  {
-    id: 'tamlin',
-    nome: 'TAMLIN',
-    apelidoMarcante: '✦ Grão-Senhor da Corte Primaveril • O Protetor da Terra ✦',
-    corteLocal: 'Corte Primaveril • Mansão e Campos Verdes',
-    biografia: 'Governante feroz e protetor da Corte Primaveril, Tamlin possui uma força bruta devastadora ligada à terra e a capacidade de se transformar numa fera letal. Sob a sua tutela, a corte guarda as fronteiras com rigor contra as ameaças de Hybern.',
-    corPrimaria: '#facc15', 
-    corSecundaria: '#fde047', 
-    fundoImagem: fundoTamlin, // <--- Fundo da floresta com raios de sol
-    brilhoAura: 'radial-gradient(circle, rgba(250, 204, 21, 0.9) 0%, rgba(234, 179, 8, 0.5) 40%, transparent 75%)',
-    imagemPng: '/assets/Tamlin-CortePrimaveril.png', // <--- Retrato do Tamlin
-    alturaImg: '135%',
-    posicaoBottom: '-60px',
-    topTitulo: '-50px',
-    tipoEfeito: 'polen',
-    referencias: [
-      {
-        titulo: 'Magia da Terra & Metamorfose',
-        descricao: 'Poder absoluto sobre a natureza, com a habilidade de assumir a forma de uma criatura monstruosa e letal em combate.',
-      },
-      {
-        titulo: 'Guardião das Fronteiras',
-        descricao: 'Liderança firme e inabalável na defesa dos territórios primaveris e das mansões ancestrais contra inimigos externos.',
-      },
-      {
-        titulo: 'Poder Bruto Letal',
-        descricao: 'Rajadas de energia e força física descomunal capazes de destruir barreiras e subjugar oponentes.',
-      },
-    ],
-  },
-  {
-    id: 'rhysand',
-    nome: 'RHYSAND',
-    apelidoMarcante: '✦ MORTE ENCARNADA • O ROSTO DE SONHOS E PESADELOS ✦',
-    corteLocal: 'Corte Noturna • A Cidade Starlight - Velaris',
-    biografia: 'O mais poderoso Grão-Senhor da história de Prythian. Por trás da fachada fria e calculista que manteve perante o mundo para proteger o seu povo e Velaris, Rhysand esconde um coração compassivo, uma mente brilhante e uma devoção inabalável à sua Grã-Senhora e a Velaris.',
-    corPrimaria: '#c084fc', // Roxo estelar elegante
-    corSecundaria: '#38bdf8', 
-    fundoImagem: fundoRhysand, // <--- Fundo claro e estrelado de Velaris
-    // AURA DE LUZ ESTELAR EM TONS DE ROXO E AZUL CLARO QUE COMBINAM COM A ROUPA
-    brilhoAura: 'radial-gradient(circle, rgba(192, 132, 252, 0.85) 0%, rgba(56, 189, 248, 0.4) 45%, transparent 75%)',
-    imagemPng: '/assets/Rhysinho_Valeris.png', // <--- Retrato do Rhysand
-    alturaImg: '135%',
-    posicaoBottom: '-60px',
-    topTitulo: '-80px',
-    tipoEfeito: 'estrelas_rhys', // <--- Ativa as estrelas brilhantes
-    referencias: [
-      {
-        titulo: 'Magia Estelar & Ilusões',
-        descricao: 'Domínio absoluto sobre as sombras, manipulação da luz das estrelas e criação de ilusões mentais impenetráveis.',
-      },
-      {
-        titulo: 'DAEMATI',
-        descricao: 'Capacidades telepáticas e genéticas formidáveis que lhe permitem dobrar vontades e proteger os seus aliados.',
-      },
-      {
-        titulo: 'Arquiteto da Paz',
-        descricao: 'Liderança estratégica brilhante que garantiu a união de Prythian contra as trevas de Hybern.',
-      },
-    ],
-  },
-  {
-    id: 'azriel',
-    nome: 'AZRIEL',
-    apelidoMarcante: '✦ ENCANTADOR DE SOMBRAS ✦',
-    corteLocal: 'Corte Noturna • Casa do Vento & Espionagem',
-    biografia: 'Silencioso, letal e envolto em sombras, Azriel é o mestre dos espiões da Corte Noturna. Com asas formidáveis e as suas adagas sussurrantes, ele caminha nos recantos mais sombrios de Prythian para proteger Velaris de qualquer ameaça.',
-    corPrimaria: '#38bdf8', // Azul cristalino / gelo brilhante
-    corSecundaria: '#818cf8', // Tom etéreo que combina com o cenário noturno
-    fundoImagem: '/assets/FundoCorteNoturnaAzriel.png', // <--- O fundo estelar e arquitetónico que escolheste
-    // AURA DE LUZ AZULADA E CRISTALINA QUE COMBINA COM O FUNDO E A ARMADURA
-   brilhoAura: 'radial-gradient(circle, rgba(56, 189, 248, 0.85) 0%, rgba(14, 165, 233, 0.45) 50%, rgba(2, 132, 199, 0.15) 75%, transparent 90%)',
-    imagemPng: '/assets/Azriel.png', // <--- O retrato incrível do Azriel
-    alturaImg: '150%',
-    posicaoBottom: '-60px',
-    topTitulo: '-50px',
-    tipoEfeito: 'estrelas_rhys', // Reutilizamos as estrelas/partículas brilhantes para combinar com a noite
-    referencias: [
-      {
-        titulo: 'Manipulação de Sombras & Furtividade',
-        descricao: 'Capacidade milenar de se fundir com a escuridão, mover-se sem ser visto e usar as sombras como extensões letais.',
-      },
-      {
-        titulo: 'As Adagas Silenciosas',
-        descricao: 'Especialista incomparável no combate corpo a corpo, armado com lâminas encantadas que encontram sempre o alvo.',
-      },
-      {
-        titulo: 'Coração Leal & Protetor',
-        descricao: 'Sob o seu exterior frio e implacável, carrega uma devoção feroz aos seus irmãos de armas e à paz de Velaris.',
-      },
-    ],
-  },
-  {
-    id: 'cassian',
-    nome: 'CASSIAN',
-    apelidoMarcante: '✦ O Senhor da Guerra • General dos Exércitos Illyrianos ✦',
-    corteLocal: 'Corte Noturna • Montanhas de Illyria & Velaris',
-    biografia: 'O guerreiro mais letal da história de Illyria. Com sete sifões escarlates como sangue e um coração ferozmente leal, Cassian lidera os exércitos da Corte Noturna com uma força indomável, paixão ardente e uma coragem lendária em qualquer campo de batalha.',
-    corPrimaria: '#f97316', // Laranja fogo / Âmbar guerreiro
-    corSecundaria: '#fbbf24', // Dourado solar das montanhas
-    fundoImagem: '/assets/FundoCassian.png', // <--- O fundo épico das montanhas nevadas ao entardecer
-    // AURA DE LUZ QUENTE E ÁMBAR A COMBINAR COM O SOL NAS MONTANHAS
-    brilhoAura: 'radial-gradient(circle, rgba(249, 115, 22, 0.85) 0%, rgba(251, 191, 36, 0.4) 45%, transparent 75%)',
-    imagemPng: '/assets/Cassian.png', // <--- O retrato imponente do Cassian
-    alturaImg: '138%',       // Altura generosa para destacar o porte físico e as asas
-    posicaoBottom: '-70px',  // Alinhado perfeitamente ao fundo
-    topTitulo: '-50px',
-    tipoEfeito: 'fagulhas_cassian', // <--- Ativa partículas de brasas/fagulhas quentes
-    referencias: [
-      {
-        titulo: 'Sete Sifões Escarlates',
-        descricao: 'Canalizam o seu poder bruto e devastador de batalha em rajadas de energia pura e escudos impenetráveis.',
-      },
-      {
-        titulo: 'Mestre da Lâmina & Sifões',
-        descricao: 'Estrategista nato, general implacável e o lutador mais temido de todo o continente feérico.',
-      },
-      {
-        titulo: 'Espírito Indomável & Protetor',
-        descricao: 'Sob a sua força colossal reside uma lealdade inabalável e uma alma apaixonada que defende Velaris até ao fim.',
-      },
-    ],
-  },
-  {
-    id: 'nualaecreweedin',
-    nome: 'NUALA & CERRIDWEN',
-    apelidoMarcante: '✦ As Feiticeiras Sombrias • Mensageiras de Velaris ✦',
-    corteLocal: 'Corte Noturna • A Casa do Vento & Segredos',
-    biografia: 'As gémeas meio-wraiths que servem na Casa do Vento. Mestras na arte da discrição, de caminhar invisíveis pelas sombras e de escutar os sussurros de todo o continente, Nuala e Cerridwen guardam os segredos mais profundos da Corte Noturna com lealdade inabalável.',
-    corPrimaria: '#c084fc', // Roxo mágico e místico
-    corSecundaria: '#e879f9', // Tom rosado/púrpura suave
-    fundoImagem: '/assets/FundodaNuala.png', // <--- O fundo místico das cartas roxas
-    // AURA DE LUZ ROXA PROFUNDA E ENVOLVENTE
-    brilhoAura: 'radial-gradient(circle, rgba(192, 132, 252, 0.85) 0%, rgba(147, 51, 234, 0.45) 45%, transparent 75%)',
-    imagemPng: '/assets/NualaeCreweedin.png', // <--- O retrato das gémeas
-    alturaImg: '130%',       // Altura generosa para destacar o retrato duplo
-    posicaoBottom: '-70px',  // Alinhado perfeitamente ao fundo
-    topTitulo: '-50px',
-    tipoEfeito: 'estrelas_rhys', // <--- Reutiliza as estrelas brilhantes do Rhysand
-    referencias: [
-      {
-        titulo: 'Arte das Sombras & Invisibilidade',
-        descricao: 'A capacidade congénita de se tornarem intangíveis e invisíveis, movendo-se sem que ninguém perceba a sua presença.',
-      },
-      {
-        titulo: 'Espionagem & Sussurros',
-        descricao: 'Recolha impecável de informações vitais por todo o reino, servindo como os olhos e ouvidos discretos de Rhysand e Feyre.',
-      },
-      {
-        titulo: 'Magia de Ilusão e Vidência',
-        descricao: 'Conexão profunda com feitiços arcanos, leitura de destinos e proteção mística dos recintos da Casa do Vento.',
-      },
-    ],
-  },
+  },  
   {
     id: 'stryga',
     nome: 'STRYGA',
@@ -288,68 +782,6 @@ const personagensData = [
       {
         titulo: 'Surgida das Ilhas Prisioneiras',
         descricao: 'Guardadora de segredos esquecidos pelo tempo e de uma sabedoria letal que antecede a própria história das cortes.',
-      },
-    ],
-  },
-  {
-    id: 'morringa',
-    nome: 'MORRIGAN',
-    apelidoMarcante: '✦ A Morrigán • A Alma da Verdade e da Liberdade ✦',
-    corteLocal: 'Corte Noturna • O Coração de Velaris',
-    biografia: 'Prima de Rhysand e uma das guerreiras mais formidáveis de Prythian. Conhecida como a Morrigan, ela é a personificação da verdade, possuindo um poder devastador oculto sob um sorriso cativante e uma paixão indomável pela liberdade.',
-    corPrimaria: '#f59e0b', // Dourado radiante do entardecer
-    corSecundaria: '#fbbf24', // Tom solar brilhante
-    fundoImagem: '/assets/FundoMorringa.png', // <--- O fundo do salão dourado ao entardecer
-    // AURA DE LUZ DOURADA DO ENTRARDECER ENVOLVENTE
-    brilhoAura: 'radial-gradient(circle, rgba(245, 158, 11, 0.85) 0%, rgba(217, 119, 6, 0.45) 45%, transparent 75%)',
-    imagemPng: '/assets/Morringa.png', // <--- O retrato elegante da Morrigan
-    alturaImg: '130%',       // Altura generosa para destacar o retrato
-    posicaoBottom: '-70px',  // Alinhado perfeitamente ao fundo
-    topTitulo: '-30px',
-    tipoEfeito: 'estrelas_rhys', // <--- Estrelas mágicas a cintilar pela tela
-    referencias: [
-      {
-        titulo: 'Poder de Verdade & Destruição',
-        descricao: 'Uma força ancestral devastadora capaz de estilhaçar qualquer oponente quando a sua ira é desperta.',
-      },
-      {
-        titulo: 'Guardiã da Liberdade',
-        descricao: 'Espírito livre que rejeitou as amarras das cortes tradicionais para lutar pela paz ao lado de Rhysand e Feyre.',
-      },
-      {
-        titulo: 'Símbolo de Esperança',
-        descricao: 'A alegria e a lealdade feroz que sustentam o núcleo mais íntimo da Corte Noturna de Velaris.',
-      },
-    ],
-  },
-  {
-    id: 'feyre',
-    nome: 'FEYRE ARCHERON',
-    apelidoMarcante: '✦ QUEBRADORA DA MALDIÇÃO • PRINCESA DA PUTREFAÇÃO ✦',
-    corteLocal: 'Corte Noturna • A Casa do Vento & Velaris',
-    biografia: 'De caçadora humana a Grã-Senhora da poderosa Corte Noturna. Com o poder de todas as cortes a correr nas suas veias e uma alma de artista, Feyre transformou a dor em fúria criativa e lidera o seu povo ao lado de Rhysand com coragem, empatia e uma força inabalável.',
-    corPrimaria: '#e2e8f0', // Prateado lunar brilhante
-    corSecundaria: '#93c5fd', // Azul estelar suave
-    fundoImagem: '/assets/FundoFeyre.png', // <--- O fundo da varanda com luar e montanhas
-    // AURA DE LUZ DE LUAR PRATEADA E RADIANTE
-    brilhoAura: 'radial-gradient(circle, rgba(226, 232, 240, 0.9) 0%, rgba(147, 197, 253, 0.45) 45%, transparent 75%)',
-    imagemPng: '/assets/FeyreGrãSenhora.png', // <--- O retrato deslumbrante da Feyre
-    alturaImg: '150%',       // Altura generosa para destacar o vestido e os detalhes
-    posicaoBottom: '-70px',  // Alinhado perfeitamente ao fundo
-    topTitulo: '-50px',
-    tipoEfeito: 'estrelas_rhys', // <--- Estrelas mágicas a cintilar pela tela
-    referencias: [
-      {
-        titulo: 'Magia de Todas as Cortes',
-        descricao: 'A capacidade única de canalizar os dons ancestrais de Prythian, desde o fogo até à água e à luz estelar.',
-      },
-      {
-        titulo: 'Dom da Metamorfose',
-        descricao: 'A habilidade de assumir a forma alada illyriana e manipular a matéria através da sua arte e poder feérico.',
-      },
-      {
-        titulo: 'Grã-Senhora de Velaris',
-        descricao: 'Liderança justa, feroz e compassiva que protege a cidade estelar e une as cortes contra as maiores ameaças.',
       },
     ],
   },
@@ -384,37 +816,7 @@ const personagensData = [
       },
     ],
   },
-  {
-    id: 'amren',
-    nome: 'AMREN',
-    apelidoMarcante: '✦ ANJO DA MORTE • O TERROR DAS LENDAS ANTIGAS ✦',
-    corteLocal: 'Corte Noturna • A Cidade Estelar',
-    biografia: 'Uma criatura de maldade primordial e fogo antigo enclausurada numa forma feérica. Vice-comandante da Corte Noturna, Amren possui uma ferocidade aterrorizante, um apetite voraz por joias e sangue, e uma lealdade inabalável a Rhysand e Velaris.',
-    corPrimaria: '#c084fc', // Roxo místico e profundo
-    corSecundaria: '#e879f9', // Tom prateado/violeta brilhante
-    fundoImagem: '/assets/FundoAmren.png', // <--- O fundo místico roxo
-    // AURA DE LUZ PRATEADA E VIOLETA PENETRANTE
-    brilhoAura: 'radial-gradient(circle, rgba(192, 132, 252, 0.85) 0%, rgba(147, 51, 234, 0.45) 45%, transparent 75%)',
-    imagemPng: '/assets/Amren.png', // <--- O retrato marcante da Amren
-    alturaImg: '135%',       // Altura generosa para destacar o retrato
-    posicaoBottom: '-70px',  // Alinhado perfeitamente ao fundo
-    topTitulo: '-30px',
-    tipoEfeito: 'estrelas_rhys', // <--- Estrelas mágicas a cintilar pela tela
-    referencias: [
-      {
-        titulo: 'Poder Primordial Oculto',
-        descricao: 'Uma entidade de fogo e destruição contida numa forma feérica, capaz de estilhaçar exércitos.',
-      },
-      {
-        titulo: 'Mente Estratégica & Antiga',
-        descricao: 'Conhecedora de segredos milenares e línguas esquecidas que antecedem a própria criação do mundo.',
-      },
-      {
-        titulo: 'Vice-Comandante de Velaris',
-        descricao: 'A força implacável e o intelecto frio que protegem o núcleo da Corte Noturna com punho de ferro.',
-      },
-    ],
-  },
+ 
   {
     id: 'dagdanebraghannag',
     nome: 'DAGDAN & BRAGHANNAG',
@@ -468,216 +870,6 @@ const personagensData = [
     ],
   },
   {
-    id: 'emerie',
-    nome: 'EMERIE',
-    apelidoMarcante: '✦ A Valquíria Illyriana • Coragem de Aço ✦',
-    corteLocal: 'Corte Noturna • As Montanhas de Illyria & A Casa do Vento',
-    biografia: 'Uma illyriana de espírito inquebrável que superou o confinamento e as limitações impostas às fêmeas de sua raça. Ao lado de Nestha e Gwyn, Emerie forjou-se como uma verdadeira Valquíria, encontrando na irmandade a força para erguer suas asas e lutar.',
-    corPrimaria: '#f59e0b', // Dourado solar / Âmbar acolhedor
-    corSecundaria: '#fbbf24', // Dourado brilhante
-    fundoImagem: fundoEmerie,
-    brilhoAura: 'radial-gradient(circle, rgba(245, 158, 11, 0.85) 0%, rgba(217, 119, 6, 0.45) 45%, transparent 75%)',
-    imagemPng: '/assets/Emerie.png',
-    alturaImg: '145%',
-    posicaoBottom: '-70px',
-    topTitulo: '-60px',
-    tipoEfeito: 'polen', // Partículas de luz de sol / pólen a lembrar a floresta dourada
-    referencias: [
-      {
-        titulo: 'Espírito Valquíria',
-        descricao: 'Coragem indomável e treino rigoroso nas artes de combate com espada e escudo.',
-      },
-      {
-        titulo: 'Asas Illyrianas',
-        descricao: 'A herança de voo e força das montanhas, agora usadas com orgulho e liberdade.',
-      },
-      {
-        titulo: 'Irmandade Inquebrável',
-        descricao: 'O laço profundo com Nestha e Gwyn que transformou sua dor em uma força imparável.',
-      },
-    ],
-  },
-  {
-    id: 'gwyn',
-    nome: 'GWYN BERTHIA',
-    apelidoMarcante: '✦ A Sacerdotisa Valquíria • Luz nas Trevas ✦',
-    corteLocal: 'Corte Noturna • A Biblioteca da Casa do Vento',
-    biografia: 'Uma sacerdotisa da Biblioteca de Windhaven que encontrou na amizade com Nestha e Emerie a força para sarar as suas feridas e despertar o seu potencial como Valquíria. Doce, resiliente e dotada de uma agilidade impressionante.',
-    corPrimaria: '#f59e0b', // Dourado do entardecer
-    corSecundaria: '#fbbf24',
-    fundoImagem: fundoGwyn,
-    brilhoAura: 'radial-gradient(circle, rgba(245, 158, 11, 0.85) 0%, rgba(217, 119, 6, 0.45) 45%, transparent 75%)',
-    imagemPng: '/assets/Gwyn.png',
-    alturaImg: '135%',
-    posicaoBottom: '-70px',
-    topTitulo: '-30px',
-    tipoEfeito: 'polen', // Luz de entardecer / partículas quentes
-    referencias: [
-      {
-        titulo: 'Sacerdotisa da Biblioteca',
-        descricao: 'Conhecedora profunda de textos antigos, segredos e lendas ancestrais guardadas na Casa do Vento.',
-      },
-      {
-        titulo: 'Treino de Valquíria',
-        descricao: 'Superação pessoal e agilidade letal nos treinos de combate ao lado das suas irmãs de armas.',
-      },
-      {
-        titulo: 'Espírito Luminoso',
-        descricao: 'Uma força interior inabalável que brilha mesmo após enfrentar os seus maiores medos e sombras.',
-      },
-    ],
-  },
-  {
-    id: 'lucien',
-    nome: 'LUCIEN VANSAYRE',
-    apelidoMarcante: '✦ O Embaixador • Olho de Fogo e Outono ✦',
-    corteLocal: 'Corte Outonal • A Mansão e Bosques Dourados',
-    biografia: 'Embaixador da Corte Outonal e mestre em diplomacia, Lucien carrega o poder do fogo, folhas outonais e um olho mecânico encantado. Entre lealdades divididas e um passado complexo, ele destaca-se pela sua astúcia, elegância e um coração resiliente.',
-    corPrimaria: '#f97316', // Laranja outono / Âmbar solar
-    corSecundaria: '#fbbf24', // Dourado brilhante
-    fundoImagem: fundoLucien,
-    brilhoAura: 'radial-gradient(circle, rgba(249, 115, 22, 0.85) 0%, rgba(251, 191, 36, 0.45) 45%, transparent 75%)',
-    imagemPng: '/assets/Lucien.png',
-    alturaImg: '135%',
-    posicaoBottom: '-70px',
-    topTitulo: '-30px',
-    tipoEfeito: 'fagulhas_cassian', // Reutiliza as fagulhas/partículas quentes que combinam perfeitamente com o outono
-    referencias: [
-      {
-        titulo: 'Magia de Fogo e Ilusão',
-        descricao: 'Capacidade de manipular chamas, calor e criar projeções ilusórias refinadas.',
-      },
-      {
-        titulo: 'O Olho Mecânico Místico',
-        descricao: 'Um presente mágico que lhe permite enxergar além da matéria, feitiços e energias ocultas.',
-      },
-      {
-        titulo: 'Mente Diplomática',
-        descricao: 'Uma astúcia política incomparável para navegar entre as intrigas das Cortes de Prythian.',
-      },
-    ],
-  },
-  {
-    id: 'helion',
-    nome: 'HELION',
-    apelidoMarcante: '✦ Grão-Senhor da Corte Diurna • O Senhor dos Céus ✦',
-    corteLocal: 'Corte Diurna • O Palácio de Sol e Luz',
-    biografia: 'O carismático e poderoso Grão-Senhor da Corte Diurna. Mestre da luz pura, do voo e guardião de conhecimentos ancestrais e feitiços há muito esquecidos. Sob o seu sorriso encantador reside uma força indomável capaz de iluminar todo o continente.',
-    corPrimaria: '#eab308', // Dourado solar intenso
-    corSecundaria: '#fde047', // Brilho de sol puro
-    fundoImagem: fundoHelion,
-    brilhoAura: 'radial-gradient(circle, rgba(234, 179, 8, 0.85) 0%, rgba(250, 204, 21, 0.45) 45%, transparent 75%)',
-    imagemPng: '/assets/Helion.png',
-    alturaImg: '140%',
-    posicaoBottom: '-70px',
-    topTitulo: '-60px',
-    tipoEfeito: 'polen', // Partículas de luz de sol brilhantes
-    referencias: [
-      {
-        titulo: 'Magia de Luz Solar Pura',
-        descricao: 'Controle absoluto sobre raios, claridade solar e energias radiantes de cura e destruição.',
-      },
-      {
-        titulo: 'Voo e Domínio dos Céus',
-        descricao: 'Capacidade de planar e voar livremente pelos céus com majestade incomparável.',
-      },
-      {
-        titulo: 'Guardião de Segredos Ancestrais',
-        descricao: 'Detentor de bibliotecas e pergaminhos milenares com feitiços que moldaram o mundo.',
-      },
-    ],
-  },
-  {
-    id: 'eris',
-    nome: 'ERIS VANSAYRE',
-    apelidoMarcante: '✦ O Herdeiro de Fogo • Astúcia nas Sombras ✦',
-    corteLocal: 'Corte Outonal • Salões de Poder e Intriga',
-    biografia: 'O astuto e enigmático herdeiro da Corte Outonal. Por trás de uma fachada de frieza e cálculo político, Eris esconde uma mente brilhante, uma força letal com o fogo e segredos profundos que podem mudar o destino de Prythian.',
-    corPrimaria: '#ea580c', // Laranja fogo intenso / Âmbar abrasador
-    corSecundaria: '#fbbf24', // Dourado faiscante
-    fundoImagem: fundoEris,
-    brilhoAura: 'radial-gradient(circle, rgba(234, 88, 12, 0.9) 0%, rgba(251, 191, 36, 0.45) 45%, transparent 75%)',
-    imagemPng: '/assets/Eris.png',
-    alturaImg: '125%',
-    posicaoBottom: '-70px',
-    topTitulo: '-30px',
-    tipoEfeito: 'fagulhas_cassian', // Partículas de brasas e fagulhas de outono a envolvê-lo
-    referencias: [
-      {
-        titulo: 'Chamas Douradas & Poder',
-        descricao: 'Controle magistral sobre o fogo e rajadas de calor devastadoras em combate.',
-      },
-      {
-        titulo: 'Mente Político-Estratégica',
-        descricao: 'Um jogador mestre nas intrigas e nos jogos de poder entre as cortes.',
-      },
-      {
-        titulo: 'Alianças Ocultas',
-        descricao: 'Um intelecto afiado que joga em vários tabuleiros para proteger os seus próprios desígnios.',
-      },
-    ],
-  },
-  {
-    id: 'thesan',
-    nome: 'THESAN',
-    apelidoMarcante: '✦ Grão-Senhor da Corte Diurna • O Curandeiro de Luz ✦',
-    corteLocal: 'Corte Diurna • O Templo de Dawn',
-    biografia: 'O bondoso e brilhante Grão-Senhor da Corte Diurna. Conhecido por sua sabedoria, empatia e pelo poder incomparável da luz solar curativa, Thesan governa com compaixão e uma graça magnética que inspira todo o seu povo.',
-    corPrimaria: '#f59e0b', // Dourado solar suave e acolhedor
-    corSecundaria: '#fde047', // Brilho de sol radiante
-    fundoImagem: fundoThesan,
-    brilhoAura: 'radial-gradient(circle, rgba(245, 158, 11, 0.85) 0%, rgba(253, 224, 71, 0.45) 45%, transparent 75%)',
-    imagemPng: '/assets/Thesan.png',
-    alturaImg: '135%',
-    posicaoBottom: '-70px',
-    topTitulo: '-60px',
-    tipoEfeito: 'polen', // Partículas de luz de sol dourada
-    referencias: [
-      {
-        titulo: 'Magia de Cura Solar',
-        descricao: 'O dom supremo de restaurar a vida, fechar feridas graves e purificar energias com luz solar.',
-      },
-      {
-        titulo: 'Sabedoria e Compaixão',
-        descricao: 'Uma liderança pacífica e justa, sempre pronta a estender a mão aos necessitados.',
-      },
-      {
-        titulo: 'Afinidade com a Aurora',
-        descricao: 'Conexão profunda com os primeiros raios de sol e a renovação de todas as manhãs.',
-      },
-    ],
-  },
-  {
-    id: 'tarquin',
-    nome: 'TARQUIN',
-    apelidoMarcante: '✦ Grão-Senhor da Corte Veranesca • Senhor das Marés ✦',
-    corteLocal: 'Corte Veranesca • O Palácio de Água e Sol',
-    biografia: 'O carismático e progressista Grão-Senhor da Corte Veranesca. Com um encanto natural, olhos magnéticos e total domínio sobre a água e as marés, Tarquin valoriza a liberdade, a justiça e a beleza vibrante do seu reino costeiro.',
-    corPrimaria: '#0ea5e9', // Azul oceano profundo e cristalino
-    corSecundaria: '#38bdf8', // Azul celeste brilhante
-    fundoImagem: fundoTarquin,
-    brilhoAura: 'radial-gradient(circle, rgba(14, 165, 233, 0.85) 0%, rgba(56, 189, 248, 0.45) 45%, transparent 75%)',
-    imagemPng: '/assets/Tarquin.png',
-    alturaImg: '135%',
-    posicaoBottom: '-70px',
-    topTitulo: '-60px',
-    tipoEfeito: 'estrelas_rhys', // Partículas brilhantes e fluidas que combinam com a água e o clima sereno
-    referencias: [
-      {
-        titulo: 'Magia de Água & Marés',
-        descricao: 'Domínio absoluto sobre correntes marítimas, hidrokinesis e rajadas de energia líquida.',
-      },
-      {
-        titulo: 'Liderança Progressista',
-        descricao: 'Um governante jovem, justo e determinado a construir um futuro melhor para o seu povo.',
-      },
-      {
-        titulo: 'Carisma Magnético',
-        descricao: 'Uma presença contagiante e calorosa que inspira lealdade em aliados e admiradores.',
-      },
-    ],
-  },
-  {
     id: 'suriel',
     nome: 'SURIEL',
     apelidoMarcante: '✦ O Sábio das Sombras • Guardião de Verdades ✦',
@@ -687,10 +879,10 @@ const personagensData = [
     corSecundaria: '#e2e8f0', // Branco luar brilhante
     fundoImagem: fundoSuriel,
     brilhoAura: 'radial-gradient(circle, rgba(148, 163, 184, 0.85) 0%, rgba(56, 189, 248, 0.35) 45%, transparent 75%)',
-    imagemPng: '/assets/Suriel_Acotar.png',
+    imagemPng: '/assets/Surieloconselheiro.png',
     alturaImg: '135%',
     posicaoBottom: '-70px',
-    topTitulo: '-50px',
+    topTitulo: '-70px',
     tipoEfeito: 'estrelas_rhys', // Partículas e estrelas prateadas que combinam com a noite e o luar
     referencias: [
       {
@@ -704,66 +896,6 @@ const personagensData = [
       {
         titulo: 'Protetor de Enigmas',
         descricao: 'Aparece nas sombras para guiar aqueles que o procuram com coragem e astúcia.',
-      },
-    ],
-  },
-  {
-    id: 'kallias',
-    nome: 'KALLIAS',
-    apelidoMarcante: '✦ Grão-Senhor da Corte Invernal • O Soberano do Gelo ✦',
-    corteLocal: 'Corte Invernal • O Palácio de Cristal e Neve',
-    biografia: 'O nobre e protetor Grão-Senhor da Corte Invernal. Com o domínio absoluto sobre o gelo, as nevascas e o frio cortante, Kallias governa com honra inabalável e lealdade profunda ao seu povo e à sua família.',
-    corPrimaria: '#38bdf8', // Azul claro glacial
-    corSecundaria: '#bae6fd', // Azul gelo luminoso / Branco neve
-    fundoImagem: fundoKallias,
-    brilhoAura: 'radial-gradient(circle, rgba(56, 189, 248, 0.9) 0%, rgba(186, 230, 253, 0.5) 45%, transparent 75%)',
-    imagemPng: '/assets/Kallias.png',
-    alturaImg: '132%',
-    posicaoBottom: '-70px',
-    topTitulo: '-70px',
-    tipoEfeito: 'neve_kallias', // Efeito exclusivo de flocos de neve caindo!
-    referencias: [
-      {
-        titulo: 'Magia Glacial & Nevascas',
-        descricao: 'Controle supremo sobre o gelo, tempestades de neve e temperaturas abaixo de zero.',
-      },
-      {
-        titulo: 'Escudo de Cristal',
-        descricao: 'Capacidade de erguer barreiras impenetráveis de gelo puro para defender os seus aliados.',
-      },
-      {
-        titulo: 'Honra Inabalável',
-        descricao: 'Um líder justo, resiliente e profundamente devoto à proteção das terras invernais.',
-      },
-    ],
-  },
-  {
-    id: 'beron',
-    nome: 'BERON VANSAYRE',
-    apelidoMarcante: '✦ Grão-Senhor da Corte Outonal • O Senhor das Chamas ✦',
-    corteLocal: 'Corte Outonal • O Trono de Fogo e Folhas',
-    biografia: 'O implacável e severo Grão-Senhor da Corte Outonal. Pai de Eris, Lucien e dos demais herdeiros, Beron comanda o seu reino com punho de ferro, astúcia política implacável e um poder ancestral ligado às chamas e ao outono.',
-    corPrimaria: '#d97706', // Dourado escuro / Âmbar solar intenso
-    corSecundaria: '#fbbf24', // Dourado brilhante de entardecer
-    fundoImagem: fundoBeron,
-    brilhoAura: 'radial-gradient(circle, rgba(217, 119, 6, 0.9) 0%, rgba(251, 191, 36, 0.45) 45%, transparent 75%)',
-    imagemPng: '/assets/Beron.png',
-    alturaImg: '135%',
-    posicaoBottom: '-70px',
-    topTitulo: '-60px',
-    tipoEfeito: 'fagulhas_cassian', // Fagulhas e partículas quentes de entardecer
-    referencias: [
-      {
-        titulo: 'Poder das Chamas Ancestrais',
-        descricao: 'Controle implacável sobre o fogo, calor abrasador e rajadas de energia destrutiva.',
-      },
-      {
-        titulo: 'Liderança Severa',
-        descricao: 'Um governante durão e calculista que prioriza a sobrevivência e o poder da sua corte a todo o custo.',
-      },
-      {
-        titulo: 'Dinastia Vansayre',
-        descricao: 'Cabeça de uma das famílias mais influentes e complexas de todo o continente de Prythian.',
       },
     ],
   },
@@ -870,6 +1002,7 @@ const paragrafoBio = {
 export function PersonagensPrythian({ onNavigate }) {
   const [personagemAtivo, setPersonagemAtivo] = useState(null);
   const scrollRef = useRef(null);
+  const [hoverId, setHoverId] = useState(null); // painel sob o rato na tela dividida
   const [saberMaisId, setSaberMaisId] = useState(null); // id do personagem cuja página "Saber mais" está aberta
   const textoSaberMais = personagemAtivo
     ? SABER_MAIS[personagemAtivo.id] || { resumo: personagemAtivo.biografia, destaque: '' }
@@ -935,125 +1068,192 @@ export function PersonagensPrythian({ onNavigate }) {
         </div>
       </header>
 
-      {/* SEÇÃO CENTRAL: GRADE DE CARDS DOS PERSONAGENS (LARGURA TOTAL) */}
-      <main style={{ position: 'relative', zIndex: 25, flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', width: '100%', boxSizing: 'border-box' }}>
-        <div style={{ fontSize: '12px', letterSpacing: '4px', textTransform: 'uppercase', color: 'rgba(216, 180, 254, 0.8)', marginBottom: '24px', fontFamily: "'Cinzel', serif" }}>
-          — SELECIONA UM GUERREIRO DE PRYTHIAN —
-        </div>
-      
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '20px', width: '100%', maxWidth: '1300px' }}>
-          
-          {/* BOTÃO / BOLINHA BRILHANTE ESQUERDA */}
-          <motion.button
-            whileHover={{ scale: 1.15, boxShadow: '0 0 25px #c084fc' }}
-            whileTap={{ scale: 0.95 }}
-            onClick={() => {
-              if (scrollRef.current) scrollRef.current.scrollBy({ left: -350, behavior: 'smooth' });
-            }}
-            style={{
-              width: '50px',
-              height: '50px',
-              borderRadius: '50%',
-              background: 'radial-gradient(circle, rgba(192, 132, 252, 0.45) 0%, rgba(15, 23, 42, 0.9) 80%)',
-              border: '2px solid #c084fc',
-              color: '#ffffff',
-              fontSize: '18px',
-              cursor: 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              boxShadow: '0 0 15px rgba(192, 132, 252, 0.6), inset 0 0 10px rgba(192, 132, 252, 0.5)',
-              zIndex: 30,
-              flexShrink: 0,
-            }}
-          >
-            ◀
-          </motion.button>
+      {/* SEÇÃO CENTRAL: TELA DIVIDIDA (ESTILO TESOUROS NEFASTOS) */}
+      <main
+        style={{
+          position: 'relative',
+          zIndex: 25,
+          flex: 1,
+          minHeight: 0,
+          width: 'calc(100% + 112px)',
+          margin: '12px -56px 0 -56px',
+          boxSizing: 'border-box',
+          borderTop: '1px solid rgba(196, 181, 253, 0.18)',
+        }}
+      >
+        <div
+          ref={scrollRef}
+          onWheel={(e) => {
+            // roda do rato na vertical passa a rolar na horizontal
+            if (scrollRef.current && Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+              scrollRef.current.scrollLeft += e.deltaY;
+            }
+          }}
+          style={{
+            display: 'flex',
+            height: '100%',
+            overflowX: 'auto',
+            overflowY: 'hidden',
+            scrollbarWidth: 'none',
+            msOverflowStyle: 'none',
+          }}
+        >
+          <style>{`
+            div::-webkit-scrollbar {
+              display: none;
+            }
+          `}</style>
 
-          {/* CONTENTOR DE CARDS COM SCROLL PROGRAMÁTICO E REF */}
-          <div 
-            ref={scrollRef}
-            style={{ 
-              display: 'flex', 
-              gap: '24px', 
-              justifyContent: 'flex-start', 
-              alignItems: 'center',
-              padding: '15px 10px',
-              width: '100%',
-              overflowX: 'auto',
-              scrollBehavior: 'smooth',
-              scrollbarWidth: 'none',
-              msOverflowStyle: 'none',
-            }}
-          >
-            <style>{`
-              div::-webkit-scrollbar {
-                display: none;
-              }
-            `}</style>
-
-            {personagensData.map((p) => (
-              <motion.div
+          {personagensData.map((p) => {
+            const hover = hoverId === p.id;
+            return (
+              <div
                 key={p.id}
+                onMouseEnter={() => setHoverId(p.id)}
+                onMouseLeave={() => setHoverId(null)}
                 onClick={() => setPersonagemAtivo(p)}
-                whileHover={{ y: -8, scale: 1.06 }}
-                whileTap={{ scale: 0.96 }}
                 style={{
                   position: 'relative',
-                  width: '120px',
-                  height: '160px',
-                  borderRadius: '16px',
-                  background: `linear-gradient(180deg, rgba(15, 23, 42, 0.7) 0%, ${p.corPrimaria}44 100%)`,
-                  border: `2px solid ${p.corPrimaria}`,
-                  boxShadow: `0 0 30px ${p.brilhoAura}, inset 0 0 15px ${p.corPrimaria}55`,
+                  flex: '0 0 auto',
+                  width: hover ? '380px' : '200px',
+                  height: '100%',
                   overflow: 'hidden',
                   cursor: 'pointer',
                   display: 'flex',
-                  flexDirection: 'column',
-                  justifyContent: 'flex-end',
-                  alignItems: 'center',
-                  flexShrink: 0,
+                  alignItems: 'flex-end',
+                  justifyContent: 'center',
+                  borderRight: '1px solid rgba(196, 181, 253, 0.18)',
+                  transition: 'width 0.5s ease',
                 }}
               >
+                {/* FUNDO DO PERSONAGEM, BORRADO (dá a ideia de profundidade 3D) */}
+                <img
+                  src={p.fundoImagem}
+                  alt=""
+                  style={{
+                    position: 'absolute',
+                    inset: 0,
+                    width: '100%',
+                    height: '100%',
+                    objectFit: 'cover',
+                    objectPosition: 'center',
+                    filter: `blur(${hover ? 5 : 9}px) saturate(1.2) brightness(${hover ? 0.95 : 0.65})`,
+                    transform: 'scale(1.2)',
+                    transition: 'filter 0.5s ease',
+                    pointerEvents: 'none',
+                  }}
+                />
+
+                {/* VÉU DE COR DO PERSONAGEM */}
+                <div
+                  style={{
+                    position: 'absolute',
+                    inset: 0,
+                    background: `radial-gradient(circle at 50% 55%, ${p.corPrimaria}${hover ? '55' : '33'} 0%, transparent 70%), linear-gradient(180deg, rgba(3, 1, 8, 0.15) 0%, rgba(3, 1, 8, 0.55) 100%)`,
+                    transition: 'background 0.5s ease',
+                    pointerEvents: 'none',
+                  }}
+                />
+
+                {/* AURA PULSANTE ATRÁS DO PERSONAGEM */}
+                <motion.div
+                  animate={{ scale: [1, 1.12, 1], opacity: hover ? [0.6, 0.95, 0.6] : [0.3, 0.55, 0.3] }}
+                  transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
+                  style={{
+                    position: 'absolute',
+                    left: '50%',
+                    top: '50%',
+                    width: '300px',
+                    height: '300px',
+                    marginLeft: '-150px',
+                    marginTop: '-150px',
+                    borderRadius: '50%',
+                    background: p.brilhoAura,
+                    filter: 'blur(55px)',
+                    pointerEvents: 'none',
+                  }}
+                />
+
+                {/* PERSONAGEM CENTRALIZADO, ASSENTE NO CHÃO DO PAINEL */}
                 <img
                   src={p.imagemPng}
                   alt={p.nome}
                   style={{
-                    width: '100%',
-                    height: '100%',
-                    objectFit: 'cover',
-                    objectPosition: 'top center',
+                    position: 'relative',
+                    display: 'block',
+                    // TAMANHO SÓ NESTE PAINEL: base 90%/98% da altura x "escalaPainel" do personagem (1 = padrão)
+                    height: `${(hover ? 98 : 90) * (p.escalaPainel || 1)}%`,
+                    maxWidth: 'none',
+                    objectFit: 'contain',
+                    objectPosition: 'bottom center',
+                    transform: `translateY(${p.descerPainel || 0}%)`, // desce a imagem só neste painel (% da altura dela)
+                    filter: `drop-shadow(0 0 ${hover ? 28 : 16}px ${p.corPrimaria}aa)`,
+                    transition: 'height 0.5s ease, filter 0.5s ease',
+                    userSelect: 'none',
+                    pointerEvents: 'none',
                   }}
                 />
+
+                {/* NOME POR CIMA DA IMAGEM */}
                 <div
                   style={{
                     position: 'absolute',
+                    left: 0,
+                    right: 0,
                     bottom: 0,
-                    width: '100%',
-                    background: 'linear-gradient(to top, rgba(2, 6, 23, 0.95), transparent)',
-                    padding: '8px 4px',
+                    padding: '60px 12px 26px',
                     textAlign: 'center',
-                    fontSize: '11px',
-                    fontFamily: "'Cinzel', serif",
-                    fontWeight: '600',
-                    letterSpacing: '1.5px',
-                    color: '#ffffff',
+                    background: 'linear-gradient(to top, rgba(3, 1, 8, 0.92) 0%, rgba(3, 1, 8, 0.55) 50%, transparent 100%)',
                   }}
                 >
-                  {p.nome.split(' ')[0]}
+                  <div
+                    style={{
+                      fontFamily: "'Cinzel', serif",
+                      fontWeight: 700,
+                      fontSize: '17px',
+                      letterSpacing: '3px',
+                      color: '#ffffff',
+                      textShadow: `0 0 20px ${p.corPrimaria}, 0 2px 10px #000`,
+                    }}
+                  >
+                    {p.nome.split(' ')[0]}
+                  </div>
+                  <div
+                    style={{
+                      marginTop: '6px',
+                      fontFamily: "'Cinzel', serif",
+                      fontSize: '12px',
+                      letterSpacing: '2px',
+                      color: p.corSecundaria,
+                      opacity: hover ? 1 : 0,
+                      transition: 'opacity 0.4s ease',
+                    }}
+                  >
+                    REVELAR ▸
+                  </div>
                 </div>
-              </motion.div>
-            ))}
-          </div>
+              </div>
+            );
+          })}
+        </div>
 
-          {/* BOTÃO / BOLINHA BRILHANTE DIREITA */}
+        {/* SETAS PARA ROLAR A LISTA */}
+        {[
+          { lado: 'left', delta: -600, simbolo: '◀' },
+          { lado: 'right', delta: 600, simbolo: '▶' },
+        ].map(({ lado, delta, simbolo }) => (
           <motion.button
+            key={lado}
             whileHover={{ scale: 1.15, boxShadow: '0 0 25px #c084fc' }}
             whileTap={{ scale: 0.95 }}
             onClick={() => {
-              if (scrollRef.current) scrollRef.current.scrollBy({ left: 350, behavior: 'smooth' });
+              if (scrollRef.current) scrollRef.current.scrollBy({ left: delta, behavior: 'smooth' });
             }}
             style={{
+              position: 'absolute',
+              [lado]: '18px',
+              top: '50%',
+              marginTop: '-25px',
               width: '50px',
               height: '50px',
               borderRadius: '50%',
@@ -1067,13 +1267,11 @@ export function PersonagensPrythian({ onNavigate }) {
               justifyContent: 'center',
               boxShadow: '0 0 15px rgba(192, 132, 252, 0.6), inset 0 0 10px rgba(192, 132, 252, 0.5)',
               zIndex: 30,
-              flexShrink: 0,
             }}
           >
-            ▶
+            {simbolo}
           </motion.button>
-
-        </div>
+        ))}
       </main>
   
 
@@ -1461,14 +1659,15 @@ export function PersonagensPrythian({ onNavigate }) {
                     style={{
                       height: personagemAtivo.alturaImg,
                       maxHeight: 
-                        personagemAtivo.id === 'feyre' || personagemAtivo.id === 'rhysand' || personagemAtivo.id === 'reidehybern' || personagemAtivo.id === 'kallias' || personagemAtivo.id === 'suriel' || personagemAtivo.id === 'lucien' || personagemAtivo.id === 'beron' || personagemAtivo.id === 'tarquin' || personagemAtivo.id === 'thesan'|| personagemAtivo.id === 'helion' || personagemAtivo.id === 'eris' || personagemAtivo.id === 'azriel' || personagemAtivo.id === 'gwyn' || personagemAtivo.id === 'emerie' || personagemAtivo.id === 'entalhador' || personagemAtivo.id === 'stryga' || personagemAtivo.id === 'nestha' || personagemAtivo.id === 'cassian' || personagemAtivo.id === 'tamlin' || personagemAtivo.id === 'elain' || personagemAtivo.id === 'amarantha'
-                          ? '790px' // <--- Altura generosa para a Feyre, Nestha, Elain e Azriel ficarem bem grandes
-                          : '650px',
+                        personagemAtivo.id === 'feyre' || personagemAtivo.id === 'rhysand' || personagemAtivo.id === 'miriam' || personagemAtivo.id === 'jurian' || personagemAtivo.id === 'vassa' || personagemAtivo.id === 'reidehybern' || personagemAtivo.id === 'kallias' || personagemAtivo.id === 'suriel' || personagemAtivo.id === 'lucien' || personagemAtivo.id === 'beron' || personagemAtivo.id === 'tarquin' || personagemAtivo.id === 'thesan'|| personagemAtivo.id === 'helion' || personagemAtivo.id === 'eris' || personagemAtivo.id === 'azriel' || personagemAtivo.id === 'gwyn' || personagemAtivo.id === 'emerie' || personagemAtivo.id === 'entalhador' || personagemAtivo.id === 'stryga' || personagemAtivo.id === 'nestha' || personagemAtivo.id === 'cassian' || personagemAtivo.id === 'tamlin' || personagemAtivo.id === 'elain' || personagemAtivo.id === 'amarantha'
+                          ? '1350px' // <--- Altura generosa para a Feyre, Nestha, Elain e Azriel ficarem bem grandes
+                          : '1350px',
                       width: 'auto',
                       objectFit: 'contain',
                       objectPosition: 'bottom center',
-                      position: 'relative',
+                      position: 'relative', // <--- sem isto o "bottom" abaixo não faz nada
                       bottom: personagemAtivo.posicaoBottom,
+                      transform: `translateY(${personagemAtivo.descerImg || 0}%)`, // desce a imagem proporcionalmente ao tamanho dela
                       filter: `drop-shadow(0 25px 45px rgba(0,0,0,0.95)) drop-shadow(0 0 35px ${personagemAtivo.corPrimaria}88)`,
                     }}
                   />

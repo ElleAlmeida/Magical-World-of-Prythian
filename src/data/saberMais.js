@@ -34,22 +34,33 @@ export const SABER_MAIS = {
   },
 
   elain: {
+    
     historia: [
-      'A irmã mais gentil dos Archeron cresceu entre flores, receitas e sonhos de uma vida simples. Foi transformada em feérica pelo Caldeirão e, com a nova vida, veio o dom da vidência: visões involuntárias que lhe mostram fragmentos do futuro.',
-      'Muitos a viram como a mais delicada das irmãs, mas Elain carrega uma coragem silenciosa. Em Velaris, cultiva jardins e, ao mesmo tempo, guarda visões que podem mudar o rumo de Prythian.',
+      'Irmã do meio das Archeron, Elain sempre foi sinônimo de beleza clássica, doçura e gentileza. Mesmo nos tempos mais sombrios da pobreza humana, manteve o coração nobre e o olhar esperançoso, sendo a mais atenciosa com o pai e encontrando na jardinagem e no cultivo de flores seu refúgio favorito no mundo.',
+      'Seu futuro parecia traçado ao lado de seu noivo mortal, Graysen, mas tudo ruiu quando foi sequestrada e lançada à força no Caldeirão pelo Rei de Hybern. Arrancada de sua humanidade, emergiu como Grã-Feérica — marcada tanto por um inesperado laço de parceria com Lucien Vanserra quanto por um dom raro e misterioso concedido pelo próprio Caldeirão: o poder da clarividência, que lhe permite enxergar visões do passado, do presente e de futuros possíveis.',
+      'A perda de sua vida mortal, a rejeição dolorosa de Graysen e o peso de suas novas visões a mergulharam em um profundo abismo de silêncio e tristeza. Foi com o apoio paciente de sua família e a compreensão silenciosa de Azriel — o primeiro a perceber que ela não havia enlouquecido, mas sim se tornado uma Vidente — que Elain começou a se reerguer, encontrando força na delicadeza e florindo novamente em Velaris.',
     ],
+   
     pontosfortes: [
-      'Foi transformada pelo Caldeirão junto com Nestha, sobrevivendo ao cativeiro em Hybern.',
-      'Despertou o dom da vidência, que lhe revela segredos e acontecimentos por vir.',
-      'Tornou-se a alma dos jardins de Velaris, onde encontra paz e força.',
-      'Mostrou, nos momentos decisivos, que a sua serenidade não é fraqueza.',
+      'O Dom da Clarividência (Vidente): Presenteada pelo próprio Caldeirão, Elain possui o dom raro de enxergar visões do passado, do presente e de futuros possíveis — prevendo ameaças, localizações ocultas (como o paradeiro da rainha mortal Vassa) e movimentos inimigos antes que aconteçam.',
+      'Coragem Silenciosa e Inesperada: Embora todos a vejam como delicada e frágil, Elain não hesita em agir de forma letal e decisiva quando aqueles que ama correm perigo mortal — provando que gentileza não é sinônimo de fraqueza.',
+      'Empatia e Compaixão Genuínas: Mantém um coração acolhedor e livre de amargura mesmo após perdas devastadoras, oferecendo conforto, esperança e leveza ao Círculo Íntimo e aos cidadãos de Velaris.',
+      'Capacidade de Perdoar e Recomeçar: Diferente de muitos ao seu redor, tem uma habilidade rara de deixar ressentimentos para trás (como ao perdoar o pai pela ruína da família) e reconstruir sua felicidade a partir das coisas simples.',
     ],
-     vulnerabilidades: [
+     
+    vulnerabilidades: [
+      'Luto profundo pela perda de sua vida mortal, conflito emocional diante do laço de parceria com Lucien e falta de treinamento em combate direto. Além disso, seu dom de Vidente manifesta-se por meio de visões imprevisíveis e enigmáticas que exigem tempo e clareza para serem compreendidas.',
+    ],
+    
+    atosmarcantes: [
+      'O Golpe Mortal no Rei de Hybern: No momento mais crítico da guerra final, quando o Rei de Hybern estava prestes a matar Nestha e Cassian, Elain surgiu das sombras em completo silêncio e cravou a adaga Reveladora da Verdade diretamente na garganta do tirano — permitindo que Nestha o decapitasse logo em seguida.',
+      '• A Descoberta de Vassa e o Despertar como Vidente: Ao superar o torpor pós-Caldeirão com a ajuda de Azriel, usou suas visões para revelar o paradeiro da rainha mortal amaldiçoada Vassa — uma descoberta decisiva que permitiu a Lucien encontrá-la e trazer reforços cruciais para a guerra.',
       '',
+
     ],
     falas: [
-      'Acredita que enxergar a verdade exige coragem, mesmo quando ela dói.',
-      'Mostra, sem alarde, que ser gentil também é uma forma de resistir.',
+      'Espero que todas queimem no inferno.',
+      'Não pertence a ninguém. Eu pertenço a mim mesma.',
     ],
 
   },
@@ -82,21 +93,22 @@ export const SABER_MAIS = {
 
   tamlin: {
     historia: [
-      'Grão-Senhor da Corte Primaveril, Tamlin é um metamorfo de força devastadora, ligado à terra e às suas fronteiras. Preso por uma máscara durante a maldição de Amarantha, viu em Feyre uma esperança que ia além da liberdade.',
-      'Depois de Under-the-Mountain, o medo de perdê-la tornou-se controle. A sua proteção virou prisão, e Feyre acabou partindo. É a história de um protetor que precisou aprender onde o cuidado termina e a posse começa.',
+      'À frente da Corte Primaveril, Tamlin nunca foi moldado para usar uma coroa. Caçula de três irmãos em uma casa marcada pela violência de um pai tirano, aprendeu a sobreviver com espada e garras enquanto desejava apenas ficar longe do trono. Essa recusa terminou em tragédia: pressionado pela própria família, acabou entregando onde estavam a mãe e a irmã de Rhysand e viu as duas serem assassinadas. Na vingança que veio logo depois, perdeu o pai e os irmãos, tirou a vida do pai do antigo amigo e herdou, contra a própria vontade, o fardo de governar.',
+      'Anos mais tarde, rejeitar Amarantha lhe custou quase cinco décadas de maldição, com máscaras cravadas no rosto de todo o seu povo. A saída surgiu quando trouxe a mortal Feyre Archeron para suas terras depois de ela abater um sentinela transformado em lobo. O vínculo entre os dois quebrou o feitiço Sob a Montanha, mas o medo de reviver aquela perda endureceu o cuidado de Tamlin até sufocar a própria mulher que tentava manter a salvo.',
+      'Quando Feyre partiu, ele escolheu um jogo perigoso ao fingir lealdade a Hybern para espionar o inimigo por dentro — uma aposta que custou a confiança de sua corte quando ela voltou disfarçada para ruí-la. Ainda assim, no momento mais duro da guerra, deixou o orgulho de lado para salvar Feyre no acampamento rival e entregar parte de sua magia para trazer Rhysand de volta à vida.',
     ],
     pontosfortes: [
-      'Governou a Corte Primaveril e protegeu as suas fronteiras contra ameaças externas.',
-      'Foi amaldiçoado por Amarantha e preso a uma máscara por décadas.',
-      'Apaixonou-se por Feyre durante a maldição e lutou para libertá-la de Under-the-Mountain.',
-      'Deixou que o medo e as manipulações de aliados perigosos o afastassem de quem amava.',
+      'Metamorfose Avançada. Transforma-se com facilidade em uma fera colossal de pelos dourados, garras negras, presas e chifres, além de alterar a própria forma e a de outros seres.',
+      'Força Física e Combate Instintivo. Treinado desde a juventude em bandos de guerra, possui força bruta, velocidade e resistência excepcionais em combate direto.',
+      'Magia da Corte Primaveril. Controla rajadas de vento, glamour, teletransporte (winnowing), cura rápida e energia ligada ao crescimento da terra e das plantas.',
     ],
-    falas: [
-      'Dizia agir por proteção, mas não via que estava sufocando quem queria proteger.',
-      'Sua história mostra que o amor não pode ser uma jaula.',
+    atosmarcantes: [
+      'Acolhimento de Lucien Vanserra. Protegeu Lucien quando ele fugiu jurado de morte da Corte Outonal, enfrentando os perseguidores na fronteira e nomeando-o seu emissário.',
+      'Espionagem Dentro de Hybern. Fingiu aliança com o Rei de Hybern para coletar informações estratégicas contra o invasor durante a guerra.',
+      'Resgate de Feyre e Retorno de Rhysand. Salvou Feyre, Azriel, Elain e Briar no acampamento inimigo e doou parte de sua centelha mágica para ressuscitar Rhysand no final da guerra.',
     ],
-     vulnerabilidades: [
-      '',
+    vulnerabilidades: [
+      'A maior fragilidade de Tamlin nasce dos traumas acumulados ao longo de séculos, especialmente a perda violenta da família e o pavor de assistir novamente à morte de quem ama. Esse medo transformou seu instinto protetor em rigidez e controle, enquanto sua raiva e desespero frequentemente escapam ao freio em explosões destrutivas de magia. No campo político, governa preso a tradições antigas e age mais por impulso do que por sutileza estratégica — o que abriu espaço para que sua corte fosse sabotada por dentro e o deixou isolado, consumido pela culpa e pelo remorso nas terras da Primavera.',
     ],
   },
 
@@ -188,194 +200,355 @@ export const SABER_MAIS = {
 
   nualaecreweedin: {
     historia: [
-      'Gêmeas meio-wraith que servem na Casa do Vento, Nuala e Cerridwen são as guardiãs silenciosas da Corte Noturna. Caminham sem ser notadas, escutam o que ninguém ouve e guardam segredos com lealdade absoluta.',
-      'Por trás da discrição, há duas irmãs inseparáveis, sempre atentas às necessidades de quem protegem. O seu cuidado, embora discreto, é uma peça essencial do lar de Rhysand e Feyre.',
+      'Sempre lado a lado e envoltas em mistério, Nuala e Cerridwen carregam em seu sangue uma herança rara em Prythian: nascidas da união entre um Grão-Feérico e uma Espectro, as gêmeas possuem o dom sobrenatural de desfazer seus corpos físicos em pura névoa e escuridão sempre que desejam.',
+      'Para quem observa de fora, elas parecem apenas damas de companhia discretas e funcionárias dedicadas da residência de Rhysand, cuidando da rotina e das vestes de Feyre. Na realidade, porém, essa aparência gentil esconde uma segunda identidade: lapidadas pessoalmente por Azriel nas artes da espionagem, as duas atuam como agentes secretas de confiança absoluta, infiltrando-se nos cantos mais sombrios da Corte Noturna para coletar informações sem jamais serem notadas.',
+      'A relação delas com a Grã-Senhora nasceu ainda nos dias sombrios Sob a Montanha, quando preparavam Feyre para os desafios e festas de Amarantha. Já em Velaris, revelaram um lado caloroso e acolhedor, tornando-se grandes amigas e confidentes de Elain Archeron — com quem compartilham horas tranquilas entre panelas, receitas e conversas na cozinha da Casa da Cidade.',
     ],
     pontosfortes: [
-      'Servem na Casa do Vento e cuidam dos moradores com dedicação.',
-      'Recolhem e guardam informações vitais, tornando-se os olhos e ouvidos discretos da corte.',
-      'Mostram lealdade inabalável a Rhysand, Feyre e à Corte Noturna.',
-      'Provam que o cuidado silencioso também sustenta uma corte inteira.',
+      'Dissolução em Sombra e Fumaça: Por serem metade Espectros, conseguem desfazer a solidez de seus corpos físicos, transformando-se em névoa e escuridão para atravessar frestas, deslizar sem som e desaparecer diante dos olhos de qualquer inimigo.',
+      'Treinamento de Elite com Azriel: Lapidadas diretamente pelo Mestre-Espião da Corte Noturna, dominam técnicas avançadas de infiltração, rastreamento silencioso, coleta de segredos e combate furtivo.',
+      'Conexão de Gêmeas: Trabalham em sintonia quase telepática, coordenando movimentos, distrações e emboscadas com precisão absoluta.',
+      'Disfarce Social Perfeito: Sabem usar com maestria o papel de simples criadas e damas de companhia, fazendo com que nobres e inimigos baixem a guarda e falem segredos valiosos na presença delas sem imaginar que estão sendo espionados.',
     ],
-    falas: [
-      'Acreditam que quem sabe ouvir descobre mais do que quem sabe falar.',
-      'Mostram que ser invisível aos outros não torna ninguém menos importante.',
+
+    vulnerabilidades: [
+      'Especialistas em espionagem e furtividade, não possuem magia elemental ofensiva para combates diretos em campo aberto e ficam expostas a ferimentos comuns quando assumem forma física. Além disso, o vínculo inseparável entre as duas faz com que o risco de uma seja sempre o ponto fraco da outra.',
+
     ],
-     vulnerabilidades: [
-      '',
+    atosmarcantes:[
+      'O Cuidado Silencioso Sob a Montanha: Durante o cativeiro de Feyre nas entranhas de Sob a Montanha, foram elas que prepararam, vestiram e pintaram o corpo da humana antes das festas de Amarantha — servindo como olhos e ouvidos discretos de Rhysand sem jamais levantar suspeitas da tirana.',
     ],
   },
 
   stryga: {
     historia: [
-      'Figura ancestral ligada ao sangue, à morte e ao destino, a Stryga é uma das criaturas mais antigas e temidas do mundo, cercada de lendas que poucos ousam repetir. A sua força é primordial e as suas magias vêm de uma época anterior às cortes.',
-      'Conhecida como a Tecelã, associa-se aos fios que ligam vida e destino. Cruzar o seu caminho é aceitar que as regras comuns deixam de valer.',
+     'Conhecida nas lendas sombrias de Prythian como a Tecelã, Stryga chegou de outro plano muito antes de o Caldeirão existir. Junto do irmão gêmeo — o Entalhador de Ossos — e de Koschei, seu irmão mais velho, foi temida e cultuada pelos antigos feéricos como uma divindade ligada à morte.',
+     'Sua liberdade acabou quando uma guerreira feérica do passado a atraiu para uma armadilha e a confinou em uma pequena morada isolada no Meio. Por fora, o lugar parece apenas uma casa simples coberta de palha; por dentro, mistura ossos, gordura humana e tranças de cabelo enquanto ela entoa cantigas baixas junto ao tear e guarda relíquias antigas. Eras depois, aceitou a proposta de Rhysand para romper o isolamento e entrar no confronto contra Hybern.',
     ],
     pontosfortes: [
-      'Detém conhecimentos anteriores à história das cortes de Prythian.',
-      'É lembrada como Tecelã, ligada aos fios de sangue, morte e destino.',
-      'Habita lugares esquecidos, longe do alcance de reis e Grão-Senhores.',
-      'Faz de cada encontro com ela um teste de coragem e respeito.',
+      'Suga Vitalidade. Recolhe a energia de quem cruza sua porta, devolvendo viço, pele firme e força física ao próprio corpo.',
+      'Audição Pelo Vento. Capta notícias levadas pelas correntes de ar e enxerga fatos que estão prestes a ocorrer.',
+      'Coleção de Objetos Raros. Preserva artefatos antigos e poderosos reunidos durante incontáveis séculos.',
+    ],
+    atosmarcantes: [
+      'O Fim de Ianthe. Consumiu Ianthe e dois guardas de Hybern depois que Feyre os levou até a casa no Meio.',
+      '• Batalha Final. Caiu em combate aberto durante a guerra contra Hybern, abatida pelo Rei de Hybern e seus cães-naga.',
+    ],
+    vulnerabilidades: [
+      'Fora da aparência que rouba de suas presas, Stryga perde o vigor com o tempo e assume feições secas, enrugadas, de tom acinzentado e olhos fundos. Também ficou restrita por eras ao espaço delimitado no Meio, tem ponto cego diante de tudo o que toca o Caldeirão e perdeu a vantagem defensiva da cabana ao encarar o Rei de Hybern e seus cães-naga em campo aberto.',
     ],
     falas: [
-      'Lembra que há poderes mais antigos do que qualquer trono.',
-      'Dá a entender que o destino pode ser tecido, mas nunca sem custo.',
+      'Depois de tantas eras fiando sozinha, sair para caçar soa como descanso.',
+      'O ar sopra segredos do continente inteiro, mas cala quando o Caldeirão se move.',
     ],
   },
 
   morringa: {
     historia: [
-      'Prima de Rhysand e uma das guerreiras mais formidáveis de Prythian, Mor é conhecida como a Morrigan. Ela transforma a verdade em arma e a liberdade em bandeira, escondendo um poder devastador atrás de um sorriso cativante.',
-      'Deixou para trás uma família que a queria submissa e encontrou, no coração de Velaris, uma família escolhida disposta a lutar por ela. Nunca deixou de ser uma voz firme pela liberdade.',
+      'Terceira no comando da Corte Noturna e membro essencial do Círculo Íntimo, Morrigan — conhecida carinhosamente como Mor — é um espírito livre, vibrante e ferozmente leal. Nascida na opressiva Cidade Escavada, sob o domínio cruel de seu pai, Keir, na Corte dos Pesadelos, ela cresceu lutando não apenas contra uma sociedade que tratava mulheres como moedas de troca, mas também contra a imensa e temida força ancestral que despertou dentro dela desde a juventude.',
+      'Sua vida foi marcada por uma traição brutal quando sua família tentou forçá-la a um casamento político com Eris Vanserra, herdeiro da Corte Outonal. Recusando-se a ter seu destino decidido por outros, Mor escolheu entregar sua virgindade a Cassian — sabendo que isso tornaria a aliança inaceitável aos olhos dos nobres. Como castigo pela desobediência, seus próprios pais a espancaram, cravaram pregos de ferro em seu ventre e a abandonaram sangrando na fronteira da Corte Outonal com um bilhete frio dirigido a Eris: "Agora ela é problema seu".',
+      'Rejeitada por Eris naquela floresta e resgatada à beira da morte por Azriel e Rhysand, Mor transformou sua dor em liberdade absoluta. Encontrou em Velaris seu verdadeiro lar e, ao lado de sua família escolhida, tornou-se a voz diplomática, guerreira e protetora incansável daqueles que não podem se defender.',
     ],
     pontosfortes: [
-      'Rejeitou as amarras da sua família e construiu a sua própria vida na Corte Noturna.',
-      'Integrou o Círculo Íntimo e protegeu Velaris ao lado de Rhysand.',
-      'Lutou na guerra contra Hybern, usando o seu poder e a sua astúcia.',
-      'Tornou-se símbolo de lealdade, alegria e resistência para quem a rodeia.',
+      'O Dom da Verdade: Mor possui uma magia ancestral, rara e ainda envolta em mistério ligada à Verdade — uma força tão avassaladora que, ao despertar em sua juventude, fez as montanhas da Cidade Escavada tremerem e intimidou até mesmo os lordes mais cruéis de sua família.',
+      'Embaixadora e Estrategista Política: Como Terceira no comando da Corte Noturna, é o rosto diplomático de Velaris diante das outras cortes e dos territórios humanos (como Vallahan), dominando negociações tensas com carisma, firmeza e leitura rápida de intenções.',
+      'Guerreira Letal: Treinada ao longo de séculos ao lado de Rhysand, Cassian e Azriel, luta com velocidade e ferocidade, sendo mortal tanto no combate corpo a corpo quanto no manejo de lâminas.',
+      'Protetora Ferrenha dos Oprimidos: Usa sua posição de poder para defender vítimas de abusos e dar abrigo a mulheres que fugiram de violência (sendo uma das grandes responsáveis pela criação e proteção da biblioteca de Sangravah e das sacerdotisas).',
     ],
+    vulnerabilidades: [
+      'Traumas profundos causados pela crueldade de sua família na Cidade Escavada, dificuldade em lidar abertamente com questões sentimentais e séculos escondendo sua verdadeira identidade. Embora possua o poder ancestral da Verdade, muitas vezes usa a extroversão como armadura para não expor suas feridas.',
+    ],
+    
+    atosmarcantes: [
+      'O Resgate de Feyre na Corte Primaveril: No momento em que Feyre sofreu um colapso emocional durante o casamento com Tamlin e pediu socorro mentalmente, Mor atravessou diretamente para dentro da Corte Primaveril — resgatando-a do altar e levando-a para a liberdade em Velaris.',
+      'A Rebelião Contra o Próprio Destino: Recusou-se a aceitar o casamento forçado com Eris Vanserra planejado por sua família na Cidade Escavada, escolhendo sacrificar sua posição e enfrentar uma punição brutal a ter sua liberdade roubada.',
+      'A Fúria nos Campos de Batalha Contra Hybern: Durante a grande guerra em Corte de Asas e Ruína, lutou na linha de frente ao lado de Cassian e Azriel, avançando entre as fileiras inimigas coberta de sangue e empunhando sua espada com ferocidade implacável para proteger Prythian.',
+    ],
+    
     falas: [
-      'Diz que a verdade é o escudo de quem não tem medo de ser quem é.',
-      'Defende que liberdade vale mais do que qualquer título.',
-    ],
-     vulnerabilidades: [
-      '',
+      'Ninguém decide o meu destino além de mim.',
+      'Eles são minha família. Não pelo sangue, mas pela escolha — e eu morreria por cada um deles.',
     ],
   },
 
   feyre: {
     historia: [
-      'De caçadora humana que alimentava a família à Grã-Senhora da Corte Noturna, Feyre venceu a maldição, os desafios sob a Montanha e a própria dor. Matou Amarantha e voltou transformada, com o poder de várias cortes nas veias.',
-      'Alma de artista, transforma o que sente em cor, traço e coragem. Ao lado de Rhysand, lidera com empatia e uma determinação que nada abala, e mostra que a verdadeira força está em reconstruir-se depois de quase ter sido quebrada.',
+      'Caçula das irmãs Archeron, Feyre nasceu mortal em um mundo que desprezava os Feéricos, mas o destino a transformou na Quebradora da Maldição e na primeira Grã-Senhora de toda Prythian. Sua jornada de sobrevivência começou cedo: após os navios mercantes da família afundarem e credores cruéis invadirem sua casa, quebrando a perna de seu pai, Feyre assumiu sozinha a responsabilidade de manter todos vivos. Em meio à fome e ao inverno rigoroso, aprendeu por conta própria a rastrear, caçar, esfolar e preparar sua caça na floresta, trocando a infância pelo instinto de proteção.',
+      'Foi justamente em uma dessas caçadas que sua vida mudou para sempre, levando-a para além da Muralha até a Corte Primaveril. Movida pelo amor e pela lealdade, desceu às entranhas de Sob a Montanha e enfrentou os desafios mortais de Amarantha, libertando Prythian de décadas de tirania — mas pagando com a própria vida humana. Ressuscitada por uma centelha de magia doada por cada um dos sete Grão-Senhores, renasceu como Grã-Feérica, carregando em si os dons de todas as cortes.',
+      'Os traumas e a culpa pelo que precisou fazer Sob a Montanha quase a afogaram em um vazio silencioso, mas foi no meio da escuridão que ela encontrou a luz e a liberdade ao lado de Rhysand, seu parceiro. Com ele, Feyre não apenas se reergueu e aprendeu a dominar seus novos poderes, mas descobriu seu verdadeiro lugar no mundo como líder, guerreira, artista e protetora de Velaris.',
     ],
     pontosfortes: [
-      'Venceu os desafios de Amarantha e libertou Prythian da sua tirania.',
-      'Foi restituída à vida pelos Grão-Senhores, tornando-se feérica com o poder de várias cortes.',
-      'Tornou-se Grã-Senhora da Corte Noturna ao lado de Rhysand.',
-      'Liderou a união das cortes contra o Rei de Hybern e ajudou a vencer a guerra.',
+      'A Centelha dos Sete Grão-Senhores: Por ter sido ressuscitada por todos os sete Grão-Senhores, Feyre é a única Grã-Feérica de Prythian capaz de canalizar a magia elemental de todas as cortes — incluindo fogo (Corte Outonal), gelo (Corte Invernal), água (Corte Estival), luz ofuscante (Corte Diurna), metamorfose (Corte Primaveril), cura (Corte Crepuscular) e escuridão (Corte Noturna).',
+      'Poderes de Daemati e Atravessar (Winnowing): Herdou de Rhysand a habilidade rara de invadir, ler, manipular e proteger mentes como uma Daemati, além de se teletransportar instantaneamente através do espaço e de barreiras mágicas.',
+      'Coragem e Empatia Inabaláveis: Mesmo quando era apenas uma humana frágil, enfrentou horrores indescritíveis para salvar quem amava; como Grã-Senhora, governa com compaixão, ouvindo seu povo e reconstruindo Velaris ao lado deles.',
+      'Astúcia e Adaptação Sob Pressão: Feyre pensa rápido em cenários mortais — seja improvisando armadilhas contra monstros Sob a Montanha ou infiltrando-se disfarçada na Corte Primaveril para desmantelá-la por dentro.',
+    ],
+    vulnerabilidades: [
+      'Culpa profunda pelos sacrifícios do passado, traumas severos vividos Sob a Montanha e uma impulsividade protetora que a faz arriscar a própria vida sem hesitar. Além disso, por ser uma Grã-Feérica recém-transformada, ainda precisa dominar o controle total de seus imensos poderes das sete cortes.',
+    ],
+    atosmarcantes: [
+      'A Primeira Prova e o Desafio a Amarantha: Ainda humana e armada apenas com inteligência e instinto de caçadora, derrotou o monstruoso Verme de Middengard Sob a Montanha usando uma armadilha de ossos e lama — e, ao sair vitoriosa, arremessou o osso usado na batalha aos pés de Amarantha, respingando lama na tirana em um gesto de pura afronta.',
+      'A Caçada e o Resgate de Rhysand: Quando Rhysand foi ferido por setas de freixo e capturado por soldados de Hybern, Feyre usou seus instintos implacáveis de rastreadora para caçar os sequestradores na floresta, eliminando-os e salvando a vida dele.',
+      'A Infiltração na Corte Primaveril: Fingindo-se submissa e traumatizada, infiltrou-se sozinha na corte de Tamlin para vingar suas irmãs e desmantelar sua aliança com Hybern por dentro — sabotando seus aliados e destruindo a confiança do exército dele antes de retornar como Grã-Senhora da Corte Noturna.',
+      'O Bogge Contra os Gêmeos de Hybern: No acampamento inimigo, usou sua mente de Daemati e astúcia de caçadora para atrair e conduzir o temível Bogge diretamente até Dagdan e Brannagh, os gêmeos reais de Hybern, eliminando-os ao forçá-los a olhar para a criatura.',
+      'O Encarar do Ouroboros e o Caldeirão: Foi a única mortal ou feérica a olhar no espelho amaldiçoado Ouroboros sem enlouquecer — aceitando sua própria escuridão para recrutar o Entalhador de Ossos e Bryaxis — e, ao lado de Rhysand, usou sua magia das sete cortes para refazer o Caldeirão e encerrar a guerra.',
     ],
     falas: [
-      'Acredita que arte e coragem são formas diferentes de sobreviver.',
-      'Mostra que ninguém precisa abandonar quem foi para se tornar quem deve ser.',
-    ],
-     vulnerabilidades: [
-      '',
+      'Apenas eu poderia permitir que a parte ruim me destruísse. Somente eu poderia assumi-la, abraçá-la.',
+      'Eu sou a Grã-Senhora da Corte Noturna.',
+      'Ficarei com ele. Eu sempre ficaria.',
     ],
   },
+  vassa: {
+  historia: [
+    'Entre as seis governantes que comandavam as Terras Humanas do continente, Vassa sempre se destacou pela coragem e pelo senso de dever com seu povo. Quando o Rei de Hybern tentou comprar a lealdade das Rainhas Mortais com promessas vazias de imortalidade, ela foi uma das poucas a recusar o acordo, enxergando o perigo que aquela aliança traria para a humanidade.',
+    'Sua integridade, porém, custou caro: motivadas por inveja e medo de sua influência, as outras rainhas conspiraram contra Vassa e a entregaram como moeda de troca ao antigo feiticeiro Koschei, prisioneiro de um lago sombrio no continente. Para mantê-la sob seu domínio, Koschei a aprisionou em uma maldição cruel — transformando-a em um pássaro de fogo durante as horas do dia e devolvendo-lhe sua forma humana apenas ao cair da noite.',
+    'Mesmo presa a esse feitiço implacável, Vassa nunca se deixou dobrar. Libertada temporariamente graças ao acordo negociado por Lucien Vanserra e pelo pai das irmãs Archeron, ela cruzou os mares para lutar ao lado de Prythian contra Hybern. Hoje, divide a rotina e a vigilância constante do lago ao lado de Lucien e Jurian na Banda dos Exilados, recusando-se a aceitar o destino imposto por seus inimigos.',
+  ],
+  pontosfortes: [
+    'A Forma de Pássaro de Fogo: Embora seja fruto de uma maldição cruel, sua transformação diurna em uma ave colossal de chamas vivas concede a ela voo veloz, calor intenso e a capacidade de lançar rajadas de fogo devastadoras em campo de batalha.',
+    'Resiliência Inquebrável: Suportou o cativeiro no lago sombrio de Koschei e o peso de uma maldição antiga sem perder sua sanidade, sua dignidade ou seu espírito combativo.',
+    'Coragem na Linha de Frente: Diferente das demais Rainhas Mortais que governavam à distância, Vassa não hesita em mergulhar diretamente no meio da guerra, usando suas chamas para abrir caminho e proteger aliados.',
+  ],
+  atosmarcantes: [
+    'A Recusa à Aliança com Hybern: Diante das promessas de imortalidade do Rei de Hybern, foi uma das únicas Rainhas Mortais a bater o pé contra o acordo — escolhendo proteger seu povo e a humanidade em vez de ceder à ganância, mesmo sabendo que isso a colocaria como alvo.',
+    'A Chegada Triunfal na Guerra Final: Ao lado de Lucien Vanserra, Jurian e da frota humana liderada pelo pai das irmãs Archeron, cruzou o mar no momento mais desesperador de Corte de Asas e Ruína — mergulhando dos céus em sua forma ardente de pássaro de fogo para incinerar as fileiras de Hybern e virar o rumo da batalha.',
+  ],
+  vulnerabilidades: [
+    'Prisioneira de uma maldição antiga entrelaçada ao próprio sangue que nem mesmo os Grão-Senhores conseguem desfazer sem matá-la. Além de sofrer com o ciclo involuntário de transformação, mantém a fragilidade de um corpo mortal durante a noite e vive sob o prazo temporário da barganha de Koschei.',
+  ],
+},
+jurian: {
+  historia: [
+    'Figura lendária da história mortal e feérica, Jurian foi o comandante humano que liderou os exércitos mortais na grande guerra contra Prythian há quinhentos anos. Estratégico, implacável e moldado pela brutalidade dos campos de batalha, lutou ferozmente pela libertação da humanidade da escravidão feérica — carregando também uma ferida pessoal profunda após ser abandonado por seu grande amor, Miriam, que escolheu fugir ao lado de Drakon, o príncipe dos Serafins.',
+    'Endurecido pela guerra e movido por uma determinação fria de vencer a qualquer custo, Jurian cometeu um ato que selaria seu destino por séculos: aproveitou-se dos sentimentos da general feérica Clythia — irmã de Amarantha — para seduzi-la, arrancar segredos militares do exército inimigo por meio da tortura e, por fim, assassiná-la. Em retaliação, Amarantha o derrotou, o esquartejou e aprisionou sua alma consciente dentro de seu próprio globo ocular — cravado em um anel — e de um pedaço de osso de seu dedo, condenando-o a assistir impotente a quinhentos anos de horrores Sob a Montanha.',
+    'Ressuscitado séculos depois pelo Rei de Hybern através do Caldeirão, Jurian fingiu se aliar aos vilões enquanto agia secretamente como agente duplo a favor de Prythian e da humanidade. Livre de sua prisão macabra, encontrou um novo propósito ao lado de Lucien Vanserra e Vassa na Banda dos Exilados, lutando para proteger a paz que um dia ajudou a conquistar.',
+  ],
+  pontosfortes: [
+    'Mestre da Dissimulação e Agente Duplo: Após ser ressuscitado pelo Rei de Hybern, enganou tanto os vilões quanto os próprios Grão-Senhores de Prythian — fingindo ser um traidor movido pelo ódio enquanto coletava segredos vitais de Hybern por dentro.',
+    'Sanidade Inquebrável: Seu maior feito mental foi sobreviver a quinhentos anos preso como uma consciência lúcida dentro de um olho e um osso nas mãos de Amarantha sem enlouquecer — emergindo do Caldeirão com a mente afiada e focada.',
+    'Pragmatismo e Coragem Sem Medo da Morte: Por já ter enfrentado a morte e séculos de tormento, não se intimida diante de Grão-Senhores, criaturas sombrias ou reis tiranos — mantendo o humor ácido mesmo nas situações mais críticas.',
+  ],
+  atosmarcantes: [
+    'A Queda de Clythia e a Vitória Tática: Usou sua astúcia implacável para se infiltrar emocionalmente na vida da general Clythia, extraindo informações militares decisivas sobre o exército inimigo que permitiram aos humanos vencer batalhas cruciais — um ato brutal pelo qual pagou com quinhentos anos de cativeiro.',
+    'A Operação como Agente Duplo em Hybern: Logo após ser ressuscitado pelo Rei de Hybern, fingiu ser um aliado vingativo e cruel enquanto trabalhava secretamente nas sombras para sabotar os planos do tirano e proteger os humanos.',
+    'O Resgate das Rainhas e os Reforços na Guerra Final: Ao lado de Lucien Vanserra, Vassa e do pai das irmãs Archeron, ajudou a mobilizar a frota humana que chegou no momento mais crítico da batalha final contra Hybern, garantindo a vitória de Prythian antes de formar a Banda dos Exilados.',
+  ],
+  vulnerabilidades: [
+    'Apesar de sua mente brilhante e experiência de guerra, a maior vulnerabilidade de Jurian é a própria condição humana: desprovido de magia, imortalidade ou cura acelerada, ele depende exclusivamente de sua astúcia e de armas comuns para sobreviver em um mundo dominado por seres imortais e poderosos. No campo emocional e político, carrega o peso silencioso de cinco séculos assistindo aos horrores de Amarantha sem poder reagir, além da desconfiança constante de aliados e inimigos — consequência direta de seu passado sangrento com Clythia e de sua arriscada atuação como agente duplo ao lado de Hybern.',
+  ],
+  falas: [
+    'Eu não sou um herói. Nunca fui. Apenas faço o que precisa ser feito para manter os humanos vivos.',
+    'Sobrevivi a Amarantha, ao Caldeirão e a vocês. Não vai ser agora que vou cair.',
+  ],
+},
+miryam: {
+  historia: [
+   'Curandeira corajosa, líder da liberdade e rainha de um santuário oculto, Miryam carrega em sua origem a união de dois mundos marcados pelo conflito. Nascida na opressiva Terra Negra — um império governado por uma rainha feérica tão cruel que fazia Amarantha parecer dócil —, ela era filha de uma humana escravizada que sofreu abusos de um Grão-Feérico. Apesar de ter sangue feérico nas veias, foi condenada à escravidão desde o nascimento e entregue como presente de noivado ao príncipe Drakon, dos Serafins.',
+   'Comovido e indignado com a crueldade daquela prática, Drakon recusou o casamento arranjado e devolveu a liberdade a Miryam. Livre, ela fugiu para as fileiras da rebelião humana liderada por Jurian, tornando-se curandeira dos soldados e vivendo um romance intenso com o comandante — até que a brutalidade da guerra, o ódio implacável dele pelos feéricos e sua obsessão sombria por Clythia os afastaram definitivamente.',
+   'O destino voltou a cruzar seu caminho com o de Drakon no campo de batalha, onde descobriram que eram unidos pelo laço de parceria. Após ajudar a libertar dezenas de milhares de escravos e quase perder a vida por uma lança inimiga — sendo ressuscitada por Drakon com uma relíquia antiga do Caldeirão e abençoada com a imortalidade —, Miryam forjou a própria morte durante a guerra para viver em paz na ilha oculta de Cretea, onde governa ao lado de seu parceiro um reino onde humanos e feéricos coexistem em harmonia.',
+  ],
+  pontosfortes: [
+    'Curandeira Habilidosa e Incansável: Durante a grande guerra há quinhentos anos, salvou inúmeras vidas nas fileiras humanas usando seu conhecimento avançado de ervas, medicina mortal e cuidados de campo sob condições extremas.',
+    'Libertadora dos Oprimidos: Mesmo após conquistar sua própria liberdade, não virou as costas para quem ainda sofria — liderando o resgate de dezenas de milhares de humanos escravizados na Terra Negra durante a guerra.',
+    'Líder Visionária e Diplomata: Ao lado de Drakon, fundou e governa Cretea, uma ilha-santuário oculta onde humanos e feéricos vivem em paz, igualdade e liberdade — provando ser possível construir um mundo livre de preconceitos.',
+  ],
+  atosmarcantes: [
+    'A Libertação dos Escravos da Terra Negra: Durante a guerra antiga, liderou missões corajosas para resgatar e libertar mais de cinquenta mil humanos escravizados nas terras sombrias onde ela mesma havia crescido.',
+    'A Criação do Santuário de Cretea: Forjou a própria morte para escapar da perseguição contínua da guerra e fundou, ao lado de Drakon, a ilha secreta de Cretea, mantendo um refúgio pacífico oculto por cinco séculos onde humanos e feéricos convivem em igualdade.',
+    'O Retorno Para Ajudar Prythian na Guerra Contra Hybern: Mesmo tendo construído uma vida segura longe dos conflitos de Prythian, aceitou o chamado de Rhysand e Feyre, enviando a legião alada dos Serafins e suprimentos vitais para ajudar a derrotar o Rei de Hybern.',
+  ],
+  vulnerabilidades: [
+    'Apesar de sua imortalidade conquistada pelo Caldeirão, Miryam não possui magia elemental ofensiva nem treinamento físico de combate, dependendo de aliados e estratégia em confrontos diretos. Além disso, carrega as marcas profundas de sua infância como escrava na Terra Negra e vive sob a pressão constante de manter a localização de Cretea em sigilo absoluto para proteger seu povo de novos tiranos.',
+  ],
+},
+drakon: {
+  historia: [
+    'Líder dos lendários Serafins — um povo feérico nobre dotado de majestosas asas de penas brancas —, o Príncipe Drakon é um guerreiro honrado, governante justo e símbolo de compaixão em um mundo muitas vezes marcado pela tirania. Há quinhentos anos, durante a grande guerra antiga, seu destino foi selado ao firmar um noivado político com a cruel Rainha da Terra Negra — que lhe enviou uma jovem escrava mestiça chamada Miryam como presente de casamento.',
+    'Horrorizado com a escravidão humana e guiado por seu senso inabalável de justiça, Drakon recusou-se a aceitar tal crueldade: devolveu imediatamente a liberdade a Miryam e rompeu a aliança com a Rainha da Terra Negra, entrando na guerra para lutar ao lado dos oprimidos. Anos depois, reencontrou Miryam no campo de batalha e descobriu que os dois eram ligados pelo raro laço de parceria.',
+    'Quando Miryam foi mortalmente ferida em combate, Drakon não hesitou em usar uma relíquia antiga do Caldeirão para trazê-la de volta à vida e conceder-lhe a imortalidade. Após o conflito, guiou seu povo e os humanos libertos para a ilha secreta de Cretea, onde governa ao lado de Miryam um santuário pacífico oculto por séculos — até romper o isolamento para liderar sua legião alada em socorro de Prythian contra o Rei de Hybern.',
+  ],
+
+  pontosfortes: [
+    'Guerreiro Imortal de Força Antiga: Sobrevivente da grande guerra há quinhentos anos, possui séculos de experiência em combate com espadas, lanças e armaduras pesadas, além da força física e da longevidade de um nobre feérico antigo.',
+    'Integridade Moral Inabalável: Provou seu caráter ao abrir mão de um casamento político vantajoso com a Rainha da Terra Negra para libertar Miryam, escolhendo lutar contra a opressão mesmo quando isso significava enfrentar impérios inteiros.',
+    'Comandante da Legião dos Serafins: Como príncipe e líder máximo dos Serafins, comanda uma das forças aéreas mais letais e disciplinadas de todo o mundo feérico — guerreiros alados capazes de dominar os céus com velocidade e precisão cirúrgica.',
+  ],
+  atosmarcantes: [
+    'A Libertação de Miryam e a Ruptura com a Terra Negra: Há quinhentos anos, ao receber Miryam como escrava e "presente de noivado", recusou-se a compactuar com a tirania — devolvendo imediatamente a liberdade a ela, rompendo o noivado com a Rainha da Terra Negra e entrando na guerra ao lado dos rebeldes humanos.',
+    'O Resgate e a Ressurreição de Miryam: Quando Miryam foi mortalmente ferida por uma lança inimiga no campo de batalha, Drakon a salvou usando uma relíquia antiga do Caldeirão — trazendo-a de volta à vida e concedendo-lhe a imortalidade para que pudessem viver juntos.',
+    'O Comando Aéreo na Guerra Contra Hybern: Atendendo ao pedido de ajuda de Rhysand e Feyre em Corte de Asas e Ruína, rompeu séculos de isolamento e cruzou os mares à frente de sua legião de Serafins — dominando os céus e virando o jogo contra as forças aéreas do Rei de Hybern na batalha final.',
+  ],
+  vulnerabilidades: [
+    'Apesar de ser um guerreiro alado lendário, Drakon não possui a magia elemental destrutiva de um Grão-Senhor e depende da integridade de suas asas para manter sua vantagem em combate. Além disso, carrega o peso constante de proteger o sigilo da ilha oculta de Cretea — tendo o amor profundo por sua parceira Miryam e a segurança de seu povo como seus maiores pontos sensíveis.',
+  ],
+},
 
   ianthe: {
     historia: [
-      'Alta Sacerdotisa da Corte Primaveril, Ianthe sabe que fé e política podem ser a mesma moeda. Entre templos e rituais, tece alianças, guarda segredos e persegue influência com uma ambição que poucos percebem a tempo.',
-      'Sob o véu da devoção, esconde uma mente afiada e perigosa. A sua presença na corte de Tamlin mostrou como a manipulação pode ser sutil e devastadora.',
+     'Criada na Corte Primaveril e próxima de Tamlin desde a juventude, Ianthe era filha do capitão das tropas locais e integrava o restrito grupo das doze Grã-Sacerdotisas de Prythian. Os fios loiros compridos, o olhar verde-azulado e o desenho das fases da lua na testa sustentavam um ar calmo e religioso que encobria pura sede de mando. Quando Amarantha tomou o poder, preferiu partir com o pai e as duas irmãs caçulas para Vallahan, passando meio século em segurança enquanto a corte enfrentava a maldição.',
+     'De volta depois da derrota da tirana, ocupou espaço estratégico junto a Tamlin e passou a orientar passos decisivos do governo primaveril. Guiada pela vaidade e pelo interesse em ascender ainda mais — inclusive mirando vínculos e herdeiros de figuras como Rhysand e Lucien —, vendeu dados sobre Nestha e Elain ao Rei de Hybern, empurrando as irmãs Archeron para o Caldeirão. Já no decorrer da guerra, pagou pelas próprias escolhas ao cair na cilada armada por Feyre na floresta do Meio, dentro da morada de Stryga, a Tecelã.',
     ],
     pontosfortes: [
-      'Ocupou o posto de Alta Sacerdotisa da Corte Primaveril.',
-      'Usou a religião como instrumento de poder e influência.',
-      'Manipulou Tamlin e os eventos da corte em benefício dos seus próprios planos.',
-      'Aproximou-se de forças perigosas na busca por poder.',
+      'Lábia e Disfarce Emocional. Identificava inseguranças alheias depressa, ocultando frieza e cálculo atrás de modos delicados.',
+      'Vigor Grã-Feérico. Dispunha de longevidade, sentidos apurados e da magia básica típica de sua espécie.',
+      'Faro Para Oportunidade. Sabia sair de cena diante de ameaças diretas — como no exílio confortável em Vallahan — e reaparecer na hora de disputar espaço.',
+    ],
+    atosmarcantes: [
+      'Delação de Nestha e Elain. Entregou ao Rei de Hybern o que sabia sobre as irmãs de Feyre, resultando na transformação das duas no Caldeirão.',
+      'Assassinato do Suriel. Tirou a vida do Suriel, eliminando uma das fontes mais antigas de conhecimento em Prythian.',
+    ],
+    vulnerabilidades: [
+      'Sem poder mágico voltado ao combate direto, Ianthe precisava escorar toda a sua influência em títulos religiosos, acordos políticos e manipulação psicológica. A confiança excessiva na própria esperteza a levou a subestimar Feyre repetidas vezes — falha que abriu caminho tanto para a retaliação sofrida ainda na Corte Primaveril quanto para o desfecho fatal na casa de Stryga.'
     ],
     falas: [
-      'Mostrava devoção ao público enquanto guardava ambição em segredo.',
-      'Fez da fé um disfarce para a sua sede de poder.',
+      'Um rito bem conduzido dobra mais gente do que um exército inteiro.',
+      'Voz baixa e sorriso sereno costumam esconder as jogadas mais firmes',
     ],
   },
 
   amren: {
     historia: [
-      'Criatura de poder primordial presa em um corpo feérico, Amren é a vice-comandante da Corte Noturna. Tem fome de joias e de sangue, uma língua afiada e uma lealdade que nunca falha com Rhysand e Velaris.',
-      'Por trás da aparência frágil existe uma entidade tão antiga quanto as lendas sussurradas sobre o fim do mundo. Mestra de línguas e enigmas esquecidos, é a mente estratégica mais afiada da corte.',
+      'Segunda no comando da Corte Noturna e conselheira mais temida de Rhysand, Amren não é uma feérica comum — mas sim uma entidade ancestral vinda de outro mundo. Há milhares de anos, essa guerreira e mensageira divina de puro fogo e luz atravessou uma fenda entre dimensões por pura curiosidade e acabou presa em Prythian, sendo posteriormente encarcerada nas profundezas da Prisão por milênios.',
+      'Para conquistar sua liberdade, Amren tomou uma decisão irreversível: aprisionou sua imensa e devastadora forma celestial dentro da casca física de uma Grã-Feérica. Desse sacrifício, restaram apenas os vestígios de sua verdadeira natureza — seus inconfundíveis olhos prateados e brilhantes como mercúrio e uma fome constante por sangue de animais, único alimento capaz de sustentar seu corpo mortal.',
+      'Apesar de sua aparência pequena e postura impiedosa, Amren tornou-se o pilar estratégico e intelectual do Círculo Íntimo. Sob sua fachada fria, direta e intimidadora, esconde uma lealdade feroz a Velaris e àqueles que escolheu chamar de família — encontrando também um vínculo inesperado e afetuoso com Varian, príncipe da Corte Estival.',
     ],
     pontosfortes: [
-      'Serve como vice-comandante da Corte Noturna.',
-      'Decifrou o Livro dos Suspiros, peça crucial na guerra contra Hybern.',
-      'Domina línguas e saberes que ninguém mais conhece.',
-      'Protege Velaris com um poder que quase ninguém viu em sua forma plena.',
+      'Mente Estratégica e Política Implacável: Como Segunda no comando de Rhysand, enxerga os tabuleiros políticos sem emoção ou ilusões, antecipando traições e tomando decisões difíceis que garantem a sobrevivência da Corte Noturna.',
+      'A Forma Verdadeira de Fogo Celestial: Embora tenha selado sua essência para sair da Prisão, ao liberar sua natureza original na batalha final contra Hybern, revelou-se uma entidade colossal de puro fogo destruidor — capaz de vaporizar exércitos inteiros em segundos sem precisar de armas ou exércitos.',
+      'Presença Aterrorizante: Sua aura antiga e seu olhar prateado intimidam até mesmo os Grão-Senhores mais poderosos e criaturas sombrias de Prythian (como o Entalhador de Ossos e Bryaxis), impondo respeito imediato.',
+      'Lealdade Absoluta à Família Escolhida: Apesar de parecer fria e distante das emoções mortais, sua devoção a Rhysand, Velaris e ao Círculo Íntimo é inabalável — a ponto de sacrificar sua própria existência imortal para salvá-los na guerra.',
     ],
+    
+    vulnerabilidades: [
+      'Limitada pelas restrições de seu corpo feérico e pela dependência de sangue animal para sobreviver. Sua frieza pragmática e dificuldade em lidar com emoções mortais frequentemente geram atritos — além de ter perdido sua essência divina após se sacrificar na guerra contra Hybern.',
+    ],
+    
+    atosmarcantes: [
+      'A Caçada Noturna em Velaris: Durante o ataque surpresa das forças de Hybern à cidade em Corte de Névoa e Fúria, Rhysand ordenou um toque de recolher imediato para que os cidadãos não testemunhassem o terror: Amren saiu à caça nas ruas e lançou um feitiço sombrio sobre os soldados inimigos, fazendo-os enxergar seus maiores pesadelos até morrerem de pavor absoluto.',
+      'A Libertação de Sua Forma Divina na Guerra: No auge da batalha final em Corte de Asas e Ruína, quando o exército de Hybern parecia invencível, Amren rompeu os selos de seu corpo feérico e libertou sua verdadeira forma colossal de fogo celestial — vaporizando legiões inteiras em segundos e garantindo a vitória de Prythian ao custo de sua própria existência imortal.',
+      'O Retorno do Caldeirão: Após se sacrificar para salvar seu Círculo Íntimo e Prythian, foi trazida de volta à vida por Rhysand ao lado de Feyre no momento em que restauraram o Caldeirão, renascendo como uma Grã-Feérica comum.',
+
+    ],
+
     falas: [
-      'Deixa claro que o que parece frágil pode ser o mais antigo e o mais feroz.',
-      'Defende os seus com uma lealdade tão afiada quanto a sua língua.',
+      'Essa é a chave, não é? Saber que a escuridão sempre permanecerá, mas como você escolhe enfrentá-la, lidar com ela... Essa é a parte importante.',
     ],
   },
 
   dagdanebraghannag: {
     historia: [
-      'Irmãos gêmeos a serviço do Rei de Hybern, Dagdan e Braghannag são guerreiros de força brutal e lealdade cega. Combatentes implacáveis e portadores de magias escuras, representam uma das ameaças mais temidas nas guerras de Prythian.',
-      'Lideravam tropas com crueldade e precisão tática, e a sua sinergia em combate era uma das armas mais letais do exército de Hybern.',
+     'Príncipe e princesa de Hybern e sobrinhos do monarca invasor, Dagdan e Brannagh atuavam como ponta de lança das forças enviadas contra Prythian. Quase espelhos um do outro — cabelos negros, olhos escuros e porte altivo —, somavam mais de mil anos de campanhas sangrentas e mantinham um vínculo íntimo perturbador, funcionando como duas metades de uma mesma ameaça.',
+     'Despachados à Corte Primaveril junto de Jurian para procurar pontos frágeis na Muralha, não engoliram por um segundo a versão contada por Feyre sobre sua saída da Corte Noturna. Movidos por crueldade gratuita, foram atrás de três Filhos dos Abençoados apenas pelo gosto de matar, até toparem com Feyre e Lucien na estrada de retorno — embate que encerrou a trajetória da dupla.',
     ],
     pontosfortes: [
-      'Serviram o Rei de Hybern como comandantes e guerreiros.',
-      'Lutaram em dupla, combinando força e táticas coordenadas.',
-      'Usaram magias escuras para subjugar e intimidar os inimigos.',
-      'Representaram a face mais brutal do exército de Hybern.',
+      'Ataque Mental Coordenado. Dominavam habilidades Daemati e pressionavam a mente do alvo em conjunto para desgastar suas barreiras.',
+      'Mais de Um Milênio em Campanha. Acumulavam prática longa em cercos, espionagem militar e tortura a serviço de Hybern.',
+      'Emprego de Freixo (Faebane). Apostavam em venenos capazes de calar a magia feérica antes de partir para o golpe decisivo.',
     ],
-    falas: [
-      'Agiam como se fossem uma só vontade, sempre fiéis à ordem do rei.',
-      'Onde marchavam, a esperança precisava se esconder.',
+    atosmarcantes: [
+      'Morte dos Filhos dos Abençoados. Depois de Feyre barrar a primeira investida à luz do dia, voltaram à noite para rastrear e eliminar os três humanos.',
+      'Sabotagem Com Veneno. Enviaram a Feyre uma maçã envenenada com freixo para cortar seus poderes antes de tentar prendê-la.',
+    ],
+    vulnerabilidades: [
+      'Habituados a entrar em luta com o terreno preparado a seu favor, os gêmeos depositavam fé excessiva no freixo e na vantagem de atacar em par. Essa soberba os impediu de medir a capacidade de reação de Feyre e Lucien mesmo debilitados pelo veneno, convertendo uma emboscada planejada em queda definitiva.',
     ],
   },
 
   entalhador: {
     historia: [
-      'Entidade milenar aprisionada nas profundezas da Prisão, o Entalhador assume a aparência enganosa de um garoto de olhos violeta hipnotizantes. Guardião de segredos esquecidos, conhece histórias que o tempo apagou.',
-      'A sua calma é tão antiga quanto o seu poder, e igualmente perigosa. Quem o encontra aprende que a inocência pode ser apenas uma máscara.',
+      'Antes mesmo de o Caldeirão, a Mãe e as terras de Prythian existirem, o Entalhador de Ossos cruzou a fenda entre dimensões junto da irmã gêmea, Stryga, e de Koschei, o mais velho dos três. Cultuados pelos primeiros feéricos como divindades da morte por sorverem a própria vida, inspiravam pavor por onde passavam — embora ele se julgasse o menos forte do trio e desconfiasse do alcance dos irmãos.',
+      'Foi esse receio que o levou a permanecer recolhido nas galerias fundas da Prisão, gravando em ossos o fim que aguarda cada criatura. Sua feição real segue um mistério, pois muda conforme quem o observa: Feyre vê um garoto de fios escuros e olhos azul-violeta, Cassian enxerga Nestha e Rhysand se depara com Jurian. Anos depois, selou uma barganha com Feyre ligada ao espelho Uróboro e abandonou a cela para enfrentar as legiões de Hybern.',
     ],
     pontosfortes: [
-      'Permaneceu aprisionado por eras nas profundezas da Prisão.',
-      'Escondeu o seu poder sob a aparência de um garoto de olhos violeta.',
-      'Guardou segredos que antecedem a própria história das cortes.',
-      'Provou que as maiores ameaças nem sempre têm aparência ameaçadora.',
+      'Destino Gravado em Osso. Antevê mortes e acontecimentos futuros ao talhar cada detalhe em fragmentos de osso.',
+      'Rosto Espelhado. Assume uma figura diferente para cada visitante, preservando em segredo sua verdadeira forma.',
+    ],
+    atosmarcantes: [
+      'Barganha do Uróboro. Concordou em marchar ao lado de Feyre contra Hybern depois que ela buscou e encarou o espelho Uróboro.',
+      'Saída Para a Guerra. Deixou o confinamento subterrâneo para lutar em campo aberto na guerra contra Hybern.',
+    ],
+    vulnerabilidades:[
+      'Ainda que reverenciado como entidade antiga, o Entalhador de Ossos admitia ficar atrás de Stryga e Koschei em poder e escolheu o silêncio da Prisão por cautela diante dos dois irmãos. Longe das paredes de sua cela, provou não ser imune a forças primordiais ao sucumbir diante da onda devastadora do Caldeirão.',
     ],
     falas: [
-      'Dá a entender que nada é tão inocente quanto parece.',
-      'Mostra que o tempo faz de certos segredos a sua maior arma.',
+      'Abri e fechei cada porta deste lugar na pedra e no osso, mas nenhuma me serve tão bem quanto a minha.',
+      'Ninguém encara o que realmente sou; cada um traz consigo o rosto que lhe pesa mais.',
     ],
   },
 
   emerie: {
     historia: [
-      'Illyriana de espírito inquebrável, Emerie superou o confinamento e as limitações impostas às fêmeas do seu povo. Ao lado de Nestha e Gwyn, forjou-se como Valquíria e descobriu, na irmandade, a força para erguer as próprias asas.',
-      'A sua coragem é de aço, mas o que a sustenta são as amigas que escolheu. Mostra que a verdadeira liberdade também se conquista em conjunto.',
+      'No ambiente rígido e hostil do Acampamento Windhaven, Emerie aprendeu cedo a se sustentar sem depender da aprovação de ninguém. Filha de Proteus, um comerciante violento, carregou no próprio corpo a marca da crueldade das antigas tradições illyrianas quando o pai mutilou suas asas ainda na juventude — tirando dela o direito de voar mesmo depois de a prática já ter sido banida pela Corte Noturna.',
+      'Quando a guerra contra Hybern levou seu pai e seu irmão, ela não recuou diante da solidão nem das ameaças do primo Bellius, que cobiçava sua herança. Tomou as rédeas da loja de roupas da família, ergueu o próprio sustento e conquistou respeito pela firmeza com que encarava os guerreiros que tentavam diminuí-la.',
+      'O encontro com Nestha Archeron e Gwyneth Berdara abriu um caminho que parecia fechado há séculos para as mulheres de seu povo. Treinando na Casa do Vento sob a orientação de Cassian e Azriel, Emerie ajudou a trazer as Valquírias de volta à vida e atravessou os horrores do Rito de Sangue até o topo de Ramiel, entrando para a história como a primeira mulher illyriana a conquistar o título de Carynthian.',
     ],
     pontosfortes: [
-      'Superou as restrições impostas às fêmeas illyrianas.',
-      'Treinou como Valquíria ao lado de Nestha e Gwyn.',
-      'Ergueu as próprias asas com orgulho e liberdade.',
-      'Tornou-se exemplo de resiliência para quem ainda acredita que não pode mudar o seu destino.',
+     'Autonomia e Visão de Negócios. Administra sozinha a própria loja em Windhaven, mantendo sua independência financeira e pessoal em uma sociedade hostil às mulheres.',
+     'Habilidade em Combate Valquíria. Aprendeu técnicas de espada, postura defensiva e quietude mental com Cassian e Azriel, lutando de igual para igual com adversários treinados.',
+     'Determinação Inabalável. Mesmo impedida de voar, encarou o treinamento físico pesado na Casa do Vento e resistiu até o fim ao Rito de Sangue.',
+    ],
+    atosmarcantes: [
+      'A Reconstrução da Própria Vida em Windhaven. Assumiu a loja da família após a guerra contra Hybern e resistiu às pressões do primo Bellius e dos tradicionalistas do acampamento.',
+      'A Travessia do Rito de Sangue. Sobreviveu aos perigos da prova illyriana e chegou ao topo de Ramiel junto de Gwyn enquanto Nestha segurava os perseguidores na passagem.',
+      'A Conquista do Título de Carynthian. Ao tocar a pedra sagrada no cume de Ramiel, entrou para a história como a primeira mulher illyriana a concluir o Rito de Sangue.',
+    ],
+    vulnerabilidades: [
+      'Apesar de sua postura firme e independente, Emerie carrega cicatrizes físicas e emocionais profundas deixadas pela violência de sua própria família. A mutilação brutal de suas asas cometida pelo pai não apenas tirou dela a capacidade de voar — limitando sua mobilidade em um povo definido pelos céus —, mas também deixou marcas dolorosas e lembranças traumáticas de uma infância marcada por abusos. Além disso, enfrenta diariamente o machismo hostil dos guerreiros de Windhaven e a ganância de seu primo Bellius, precisando lidar com a ausência de magia elemental ofensiva em combate e apoiar-se exclusivamente em sua resistência, disciplina e técnica com armas.',
+      
     ],
     falas: [
-      'Acredita que irmandade é a melhor forma de coragem.',
-      'Mostra que asas se abrem quando alguém acredita nelas.',
+      'Nada pode nos quebrar.',
     ],
   },
 
   gwyn: {
     historia: [
-      'Sacerdotisa da Biblioteca da Casa do Vento, Gwyn encontrou em Nestha e Emerie o apoio para curar as próprias feridas. Doce, resiliente e ágil, descobriu que bondade e força podem caminhar juntas.',
-      'Como Valquíria, mostra que a luz também sabe lutar. Entre pergaminhos e treinos, construiu uma nova versão de si mesma, mais confiante e livre.',
+     'Sacerdotisa resiliente, pesquisadora brilhante e uma das primeiras guerreiras a renascer na antiga ordem das Valquírias, Gwyneth Berdara — conhecida carinhosamente como Gwyn — é um símbolo de superação e renascimento em Velaris. De linhagem mista entre Grão-Feérica e ninfa das águas (com um quarto de sangue de ninfa herdado de sua avó), possui cabelos acobreados luminosos e uma voz encantadora capaz de hipnotizar quem a ouve durante os cânticos sagrados.',
+     'Sua história foi marcada por uma tragédia profunda durante a guerra contra Hybern: quando soldados invasores atacaram o templo de Sangravah, Gwyn enfrentou o terror absoluto para tentar proteger as sacerdotisas mais jovens e sua irmã gêmea, Catrin, que acabou morta no massacre. Resgatada das mãos dos inimigos por Azriel no momento mais sombrio de sua vida, ela encontrou abrigo na biblioteca subterrânea da Casa do Vento — passando dois anos sem coragem de subir até a superfície, refugiando-se entre livros e pesquisas para lidar com seus traumas.',
+     'O ponto de virada aconteceu quando cruzou o caminho de Nestha Archeron e Emerie. Incentivada pela irmandade entre as três, Gwyn superou seus medos mais profundos, subiu os dez mil degraus da Casa do Vento e entregou-se aos treinos diários com Cassian e Azriel. Com disciplina incansável e coragem inabalável, transformou suas cicatrizes em força, tornando-se uma guerreira letal e conquistando o temido Rito de Sangue ao lado de suas irmãs de alma.',
     ],
     pontosfortes: [
-      'Serviu como sacerdotisa na Biblioteca da Casa do Vento.',
-      'Aliou-se a Nestha e Emerie, formando uma irmandade de apoio mútuo.',
-      'Tornou-se Valquíria, aprendendo a lutar com agilidade e determinação.',
-      'Curou-se das próprias feridas encontrando força na amizade.',
+      'Voz Mágica e Herança de Ninfa: Por ter um quarto de sangue de ninfa das águas, possui uma voz luminosa e encantadora capaz de acalmar mentes, atrair pessoas e despertar um brilho sutil durante os cânticos sagrados na biblioteca.',
+      'Evolução Física e Combate Valquíria: Treinada por Cassian e Azriel, desenvolveu reflexos rápidos, técnica apurada com espadas e resistência suficiente para sobreviver ao brutal Rito de Sangue.',
+      'Empatia e Coragem Protetora: Mesmo após viver um trauma devastador, mantém um coração generoso e leal, sendo capaz de arriscar a própria vida para defender crianças, amigas e irmãs de armas.',
+
     ],
+    atosmarcantes: [
+      'A Defesa das Inocentes em Sangravah: Durante a invasão de Hybern ao templo de Sangravah, tentou esconder e proteger as sacerdotisas e crianças mais jovens do massacre, enfrentando o terror absoluto antes de ser resgatada por Azriel.',
+      'O Resgate da História das Valquírias: Mergulhou nos arquivos antigos da biblioteca para recuperar os métodos de treino, a filosofia e a técnica Mind-Stilling (quietude mental) que permitiram o renascimento da ordem.',
+      'O Corte da Fita e a Vitória no Rito de Sangue: Foi a primeira do trio a conseguir cortar a fita no treino — provando o domínio da técnica — e lutou ao lado de Nestha e Emerie no Rito de Sangue, alcançando o topo de Ramiel como Carynthian.',
+    ],
+    
+    vulnerabilidades:[
+      'Marcada pelo trauma do massacre de Sangravah e pelo luto por sua irmã gêmea, Catrin, Gwyn passou dois anos isolada na biblioteca para se proteger do mundo exterior. Embora tenha conquistado força física e disciplina como Valquíria, ainda lida com a culpa de sobrevivente e não possui magia ofensiva nem séculos de experiência em guerras abertas.'
+    ],
+
     falas: [
-      'Mostra que mesmo a menor luz atravessa a escuridão.',
-      'Defende que gentileza e coragem não se excluem.',
+      'Você não precisa ser destemida para dar o primeiro passo. Só precisa dar o passo.',
+      'Eu sou a rocha contra a qual o mar quebra. Nada pode me quebrar.',
     ],
   },
 
   lucien: {
     historia: [
-      'Embaixador de olhar inconfundível, com um olho de metal encantado, Lucien carrega o fogo e as folhas da Corte Outonal, mas também um passado complicado com a própria família. Astuto, elegante e de humor afiado, vive entre lealdades antigas e novos caminhos.',
-      'Foi amigo e aliado de Feyre na Corte Primaveril e, mais tarde, descobriu segredos sobre as suas origens que mudaram a forma como se vê. Segue em busca do seu lugar.',
+      'Entre lealdades divididas e estradas sem destino fixo, Lucien Vanserra construiu sua história longe do lugar onde nasceu. Criado como o caçula entre os sete filhos de Beron na rígida Corte Outonal, cresceu cercado pelo desprezo e pela hostilidade dos irmãos mais velhos, que nunca o aceitaram como igual — sem suspeitar que, na verdade, seu sangue vem de Helion, o Grão-Senhor da Corte Diurna e verdadeiro grande amor de sua mãe.',
+      'A ruptura definitiva com sua família veio através de uma tragédia: ao se apaixonar por Jesminda, uma Feérica Inferior de origem simples com quem planejava se casar, viu seu romance ser brutalmente esmagado pelo preconceito de Beron, que ordenou a execução da jovem diante dos olhos de Lucien enquanto seus irmãos o impediam de reagir. Sem lar e jurado de morte, ele fugiu rumo à Corte Primaveril e, emboscado por três irmãos na fronteira, sobreviveu apenas graças ao apoio de Tamlin — em um duelo sangrento que deixou dois dos perseguidores mortos pelo caminho.',
+      'Mesmo após carregar novas marcas — como o olho mecânico de ouro que substituiu aquele arrancado por Amarantha —, Lucien reinventou seu papel em Prythian. Hoje, divide-se entre a busca por seu próprio lugar ao lado de Jurian e Vassa na Banda dos Exilados e o laço de parceria inesperado que o conecta a Elain Archeron.',
     ],
+
     pontosfortes: [
-      'Serviu como emissário da Corte Primaveril e acompanhou Tamlin e Feyre.',
-      'Distanciou-se da família na Corte Outonal para seguir o seu próprio caminho.',
-      'Foi aliado fiel de Feyre quando ela mais precisou.',
-      'Descobriu verdades sobre as suas origens que o levaram a repensar o próprio destino.',
+      'Emissário e Diplomata Nato: Sua língua afiada, charme natural e profundo conhecimento sobre os costumes de todas as sete cortes o tornam um negociador excepcional, capaz de transitar entre cortes inimigas e terras humanas sem perder a compostura.',
+      'Lealdade e Compaixão Genuínas: Apesar das traições que sofreu, mantém um senso de justiça e empatia raro entre os nobres feéricos — ajudando Feyre secretamente Sob a Montanha mesmo sob risco de tortura e arriscando a própria vida para cruzar o continente em busca de Vassa.',
     ],
+    vulnerabilidades: [
+      ' O sentimento constante de ser um exilado sem lar, o peso de lealdades divididas no passado e a dor silenciosa pela rejeição de seu laço de parceria com Elain. Além disso, por desconhecer sua verdadeira linhagem com Helion, ainda não domina todo o potencial de seus poderes da Corte Diurna.'
+    ],
+    atosmarcantes: [
+      'O Socorro Secreto Sob a Montanha: Desafiando as ordens de Amarantha sob risco de tortura e morte, esgueirou-se até a cela de Feyre após ela ser brutalmente espancada — usando sua magia para curar seu nariz quebrado, aliviar suas feridas e ajudá-la a sobreviver aos desafios.',
+      'A Chegada dos Reforços na Guerra Final: Retornou ao campo de batalha de Corte de Asas e Ruína no momento mais crítico ao lado de Vassa, Jurian e da frota humana liderada pelo pai das irmãs Archeron, mudando os rumos da guerra contra Hybern.',
+    ],
+
     falas: [
       'Acredita que pertencer é uma escolha, não uma herança.',
       'Usa o humor para esconder feridas que raramente mostra.',
@@ -384,137 +557,158 @@ export const SABER_MAIS = {
 
   helion: {
     historia: [
-      'Grão-Senhor da Corte Diurna, Helion é carismático, brilhante e guardião de conhecimentos ancestrais que o resto do mundo esqueceu. Mestre da luz e do voo, esconde atrás do sorriso encantador uma força capaz de iluminar todo o continente.',
-      'Possui uma vasta biblioteca de feitiços antigos e alia sabedoria a um humor leve. É um dos Grão-Senhores que se uniram contra Hybern.',
+      'À frente das terras iluminadas da Corte Diurna, Helion ganhou fama em toda Prythian como o Quebrador de Feitiços. De sorriso fácil, espírito livre e gosto declarado por boas festas e romances sem amarras, ele guarda bibliotecas gigantescas que reúnem séculos de estudo mágico. Quando Amarantha impôs seu domínio Sob a Montanha, Helion escolheu resistir ao lado das forças rebeldes e sentiu o preço dessa ousadia ao ver parte valiosa desse acervo saqueada.',
+      'Por baixo da leveza que exibe nos salões das cortes, porém, existe uma memória que o tempo não apagou. Há séculos, ele socorreu a jovem Senhora da Corte Outonal quando ela ficou encurralada por criaturas de Hybern após perder as irmãs. Da paixão discreta que nasceu entre os dois veio ao mundo Lucien Vanserra — seu filho de sangue e herdeiro em potencial da Corte Diurna, um segredo que Helion ainda desconhece.',
     ],
     pontosfortes: [
-      'Governa a Corte Diurna com carisma e inteligência.',
-      'Guarda bibliotecas e pergaminhos repletos de feitiços esquecidos.',
-      'Aliou-se aos outros Grão-Senhores contra Hybern.',
-      'Mostrou que sabedoria e leveza podem andar juntas no poder.',
+      'Quebrador de Feitiços. Desfaz maldições, encantamentos complexos e ilusões com precisão rara em Prythian.',
+      'Manipulação da Luz Solar. Canaliza luz branco-dourada para restaurar feridas, enxergar disfarces e incinerar inimigos.',
+      'Acervo de Conhecimento e Estratégia. Comanda as maiores bibliotecas de magia de Prythian, além de dominar teletransporte (winnowing), telepatia por toque e manipulação dos ventos.',
+    ],
+    atosmarcantes: [
+      'Resgate da Senhora da Corte Outonal. Salvou a futura mãe de Lucien quando ela foi cercada por bestas de Hybern em uma ravina.',
+    ],
+    vulnerabilidades: [
+      'A maior brecha de Helion mora longe das batalhas abertas e dentro de um segredo antigo. O sentimento que ainda guarda pela Senhora da Corte Outonal — presa ao casamento cruel com Beron — e o fato de ignorar que Lucien é seu filho o deixam exposto a choques políticos e emocionais capazes de abalar sua habitual leveza. Além disso, sua postura aberta, festiva e confiante diante de aliados e conhecidos esconde o peso de ter visto mil bibliotecas de sua corte saqueadas por Amarantha, uma perda que atingiu o coração do conhecimento que ele jura proteger.',
     ],
     falas: [
-      'Diz, com bom humor, que a luz também guarda segredos.',
-      'Acredita que conhecimento só tem valor quando é usado para proteger.',
+      'Não existe feitiço bem tecido que não tenha um fio solto esperando por mim.',
+      'Se a noite vai descer sobre Hybern, então que o dia queime logo atrás dela.',
     ],
   },
 
   eris: {
     historia: [
-      'Herdeiro da Corte Outonal e filho mais velho de Beron, Eris domina a arte da intriga. Frio, calculista e letal com o fogo, move-se pelos salões do poder como quem joga xadrez.',
-      'Quem o julga apenas pela fachada deixa de ver as peças que ele move em silêncio. Joga em vários tabuleiros, sempre com os seus próprios objetivos em mente.',
+      'Filho primogênito de Beron e herdeiro legítimo do trono da Corte Outonal, Eris Vanserra é uma das figuras mais enigmáticas e estrategicamente complexas de Prythian. À primeira vista, parece o reflexo exato de seu pai cruel: frio, arrogante, sarcástico e implacável nas intrigas políticas das cortes. Por séculos, carregou o ódio e o desprezo da Corte Noturna — especialmente após recusar-se a tocar ou resgatar Morrigan quando ela foi abandonada ferida na fronteira da Corte Outonal com pregos cravados no ventre.',
+      'No entanto, por trás dessa fachada de vilão calculista, esconde-se uma verdade muito mais profunda. Sobrevivente de um lar marcado por abusos e torturas constantes impostas por Beron, Eris aprendeu cedo que demonstrar compaixão na Corte Outonal é uma sentença de morte. Sua aparente crueldade funciona como uma armadura política e emocional — uma máscara necessária para proteger sua mãe, resguardar seus irmãos mais novos e, como mais tarde foi revelado, até mesmo evitar que Mor ficasse presa para sempre sob o domínio da família Vanserra.',
+      'Astuto e ambicioso, Eris joga um tabuleiro perigoso nas sombras: alinha-se secretamente à Corte Noturna na esperança de destronar o próprio pai tirano e transformar a Corte Outonal em um lugar mais justo, provando que suas intenções vão muito além do que seus inimigos acreditam.',
     ],
     pontosfortes: [
-      'Preparou-se desde cedo para herdar a Corte Outonal.',
-      'Fez da política e da intriga as suas armas favoritas.',
-      'Manteve alianças ocultas para proteger os próprios planos.',
-      'Mostrou domínio absoluto sobre o fogo e a estratégia.',
+      'Comandante dos Cães de Caça da Corte Outonal: Mantém um vínculo profundo e leal com sua matilha de cães de caça de pelo cinza e olhos âmbar — criaturas temidas e extremamente inteligentes que o acompanham em rastreamentos, batalhas e deslocamentos, obedecendo a cada comando silencioso seu e revelando um lado raramente visto de afeto e cuidado genuíno.',
+      'Mestre da Dissimulação e Sobrevivência: Sua maior arma é a capacidade de sustentar por séculos uma fachada de nobre cruel e arrogante diante de Beron e das outras cortes, escondendo suas reais intenções enquanto age nas sombras para proteger quem ama.',
+      'Estrategista Político Astuto: Sabe ler jogos de poder com frieza cirúrgica, negociando alianças secretas arriscadas com a Corte Noturna (como Rhysand, Cassian e Nestha) para derrubar seu pai sem expor sua mãe ou seus irmãos a retaliações antes da hora certa.',
+    ],
+    vulnerabilidades: [
+      ' Prisioneiro da própria reputação de vilão, o que o impede de conquistar confiança genuína em Prythian. Vive sob o domínio abusivo e vigilante de Beron, tendo sua devoção à mãe como maior ponto fraco — além de estar exposto a traições constantes dentro da própria corte.',
     ],
     falas: [
-      'Dá a entender que cada sorriso seu é uma jogada.',
-      'Acredita que poder bem usado vale mais do que força bruta.',
+      'Eu só desejo proteger a Corte Outonal de seus piores inimigos.',
+      'Acredite no que quiser sobre mim.',
     ],
   },
 
   thesan: {
     historia: [
-      'Grão-Senhor da Corte de Dawn, Thesan governa com bondade, sabedoria e uma luz que cura. O seu poder é o do amanhecer: acolhe, protege e inspira o povo com uma graça serena.',
-      'Aliado das cortes que enfrentaram Hybern, é prova de que a compaixão também pode ser uma forma de liderança.',
+      'Grão-Senhor da Corte Crepuscular, Thesan governa uma terra célebre pelos céus rosados e dourados, pelos curandeiros, inventores e alquimistas. Filho do antigo Grão-Senhor da corte com uma refugiada vinda de Xian durante a guerra dos Lealistas no continente, ele herdou uma liderança serena e diplomática, voltada ao saber e ao cuidado com seu povo em vez da ostentação bélica.',
+      'Durante o domínio de Amarantha Sob a Montanha, escondeu seu romance com o capitão de sua guarda — o comandante da legião alada dos Peregryns — para impedir que o amado virasse alvo da tirana. Assim que Amarantha caiu, Thesan assumiu o relacionamento diante de toda Prythian e passou a atuar como ponte neutra entre cortes rivais, sediou a tensa reunião dos sete Grão-Senhores e colocou sua ciência, sua cura e sua legião aérea na luta contra Hybern.',
     ],
     pontosfortes: [
-      'Governa a Corte de Dawn com compaixão e justiça.',
-      'Usa a luz do amanhecer para curar e restaurar.',
-      'Aliou-se às outras cortes na luta contra Hybern.',
-      'Inspira o seu povo com serenidade e esperança.',
+      'Magia de Cura. Possui o dom mais raro entre os sete Grão-Senhores, sendo capaz de restaurar ferimentos graves e apoiar tropas em campanha.',
+      'Diplomacia, Ciência e Alquimia. Governa uma corte de curandeiros e inventores — incluindo Nuan, criadora do antídoto contra o veneno de freixo (faebane) — e conduz negociações delicadas com equilíbrio.',
     ],
-    falas: [
-      'Acredita que o amanhecer chega para todos, mesmo nas noites mais longas.',
-      'Mostra que bondade também é uma forma de poder.',
+    vulnerabilidades: [
+      'A força de Thesan mora no equilíbrio e na cura, não na destruição em massa, o que deixa sua pequena legião dos Peregryns em desvantagem numérica diante de grandes exércitos invasores. No lado pessoal, o amor que sente pelo capitão de sua guarda já o obrigou a viver em silêncio sob a ameaça de Amarantha — que chegou a arrancar penas dos Peregryns por pura crueldade — e segue sendo seu elo mais sensível em tempos de guerra.',
     ],
   },
 
   tarquin: {
     historia: [
-      'Grão-Senhor da Corte Veranesca, Tarquin domina as águas e as marés e tem um carisma que conquista até os mais desconfiados. Progressista e justo, valoriza a liberdade e a beleza vibrante do seu reino à beira-mar.',
-      'O seu poder é calmo como a maré, mas profundo como o oceano. Governa a pensar no futuro do seu povo e na paz entre as cortes.',
+      'À frente das águas luminosas da Corte Estival, Tarquin carrega a coroa sem ter sido criado para ela. Mais novo entre os sete governantes de Prythian, sua rotina antes da tragédia era o convés dos navios, comandando a frota ao lado do primo Varian. Tudo virou de cabeça para baixo quando uma revolta fracassada contra Amarantha custou a vida do antigo Grão-Senhor, Nostrus, e de seus sucessores diretos — fazendo o poder da corte recair de súbito sobre os ombros de um jovem que ainda aprendia a lidar com o luto.',
+      'Em vez de se esconder atrás de velhos privilégios, ele decidiu governar de cara limpa: combate abertamente o abismo entre Grão-Feéricos e Feéricos Inferiores e defende uma Adriata onde todos tenham voz e dignidade. Essa boa-fé chegou a feri-lo quando abriu sua casa para Feyre e Rhysand e descobriu que haviam levado a metade do Livro dos Sopros. Ainda assim, quando Hybern invadiu seu litoral e apenas a Corte Noturna apareceu para lutar ao seu lado, Tarquin colocou o orgulho de lado, perdoou a dívida antiga e escolheu permanecer firme na defesa de Prythian.',
     ],
     pontosfortes: [
-      'Assumiu o governo da Corte Veranesca com visão progressista.',
-      'Mostrou domínio sobre as águas e as marés em momentos decisivos.',
-      'Aliou-se aos que combateram a ameaça de Hybern.',
-      'Defendeu liberdade e justiça como pilares do seu reino.',
+     'Domínio da Água e dos Mares. Como Grão-Senhor da Corte Estival, controla grandes volumes de água, marés e ataques líquidos em combate aberto ou naval.',
+     'Experiência Como Almirante. Antes da coroa, comandava a frota da Corte Estival ao lado de Varian, reunindo vivência prática em estratégia marítima.',
     ],
-    falas: [
-      'Diz que quem respeita o mar aprende a respeitar o próximo.',
-      'Acredita que um bom governante é aquele que constrói pontes, não muros.',
+    atosmarcantes: [
+      'Ascensão Após a Rebelião Contra Amarantha. Assumiu o comando da Corte Estival em meio ao luto pela morte de Nostrus e de sua família, mantendo a corte de pé durante a ocupação.',
+    ],
+    vulnerabilidades: [
+      'Empurrado para o trono cedo demais e sem o treinamento de séculos que moldou os outros governantes, Tarquin ainda sente o peso da pouca bagagem nos jogos de bastidores de Prythian. Ele prefere falar olho no olho e acreditar na palavra alheia — uma abertura que, somada às feridas recentes deixadas por Amarantha na Corte Estival, abre brechas para que rivais mais frios explorem sua confiança, exatamente como aconteceu quando sua hospitalidade em Adriata virou porta de entrada para o furto do Livro dos Sopros.',
     ],
   },
 
   suriel: {
     historia: [
-      'Entidade ancestral envolta em mantos escuros, o Suriel conhece segredos de Prythian, passados e futuros. A sua aparência assusta, mas ele partilha verdades preciosas com quem o trata com respeito.',
-      'Feyre o encontrou nas florestas, quando precisava de respostas, e dele recebeu pistas que se mostraram decisivas. É o guardião do que muitos preferem não saber.',
+      'Anterior ao surgimento de Prythian — porém mais novo que o próprio Caldeirão —, o Suriel integra uma linhagem antiga de Feéricos Inferiores que não se curva a corte nenhuma. De porte alto, ombros arqueados e corpo magro ao extremo, envolve braços acinzentados em tecidos escuros puídos, exibindo rosto semelhante a osso ressecado, olhos brancos e uma voz múltipla que mistura juventude e eras passadas.',
+      'Por trás do visual macabro e da queda por galinhas recém-mortas — chamariz usado por Feyre para laçá-lo na mata —, o Suriel que ela encontra guarda apreço curioso por capas recém-feitas e um lado sensível inesperado. Ao longo dos livros, vira peça-chave nas escolhas de Feyre ao entregar pistas sobre Tamlin, Rhysand e os planos de Hybern, até sucumbir em uma cilada armada por Ianthe e dois soldados inimigos.',
     ],
     pontosfortes: [
-      'Guarda conhecimento sobre os segredos de Prythian.',
-      'Foi capturado por Feyre e deu-lhe pistas essenciais sobre a maldição.',
-      'Mostra que respeito é o preço justo pelas suas respostas.',
-      'Aparece como guia estranho, mas valioso, para quem tem coragem de procurá-lo.',
+      'Memória Profunda de Prythian. Guarda notícias, segredos e acontecimentos afastados que passam despercebidos até pelos Grão-Senhores.',
+      'Palavra Sem Desvio. Uma vez preso no laço, fica impedido de distorcer fatos e responde diretamente ao que lhe perguntam.',
+    ],
+    atosmarcantes: [
+      'Primeiro Encontro na Floresta. Puxado pela isca de uma galinha abatida, contou a Feyre que Tamlin governava a Corte Primaveril e recomendou que ficasse junto do Grão-Senhor.',
+      'Socorro a Rhysand. Explicou como Feyre poderia conter o veneno de freixo no ferimento de Rhysand com o próprio sangue e revelou o laço de parceria entre os dois.',
+      'Despedida Com Feyre. Alvejado por flechas de freixo na emboscada preparada por Ianthe, partiu ao lado de Feyre deixando o pedido de que ela tornasse o mundo melhor do que o achou.',
+    ],
+    vulnerabilidades: [ 
+      'Apesar de reunir saber anterior à formação de Prythian, o Suriel é barrado por cursos de água corrente e perde a chance de calar ou mentir sempre que cai em uma armadilha simples. Também permanece exposto ao dano fatal da madeira de freixo — ponto fraco explorado por Ianthe e pelos dois soldados de Hybern na emboscada que encerrou sua vida.',
     ],
     falas: [
-      'Lembra que verdades custam respeito e, às vezes, um bom chá.',
-      'Fala com a calma de quem já viu o fim de muitas histórias.',
+      'Permaneça junto do Grão-Senhor, mortal.',
+      'Quando partir, deixe este lugar mais justo do que o recebeu.',
     ],
   },
 
   kallias: {
     historia: [
-      'Grão-Senhor da Corte Invernal, Kallias comanda o gelo, a neve e o frio cortante com honra e serenidade. Por trás da calma glacial há um líder leal ao seu povo e à sua família, que prefere proteger a aparecer.',
-      'Aliado de Rhysand, enfrentou ao seu lado as ameaças contra Prythian. O seu palácio de cristal é belo, mas é o seu caráter que mais brilha.',
+      'Entre picos congelados e salões esculpidos em neve, Kallias conduz a Corte Invernal sem alarde e sem desperdício de palavras. Marcado por cabelos brancos, pele alva e olhar azul atento, herdou o trono após Amarantha eliminar o antigo governante e atravessou quarenta e nove anos de cativeiro Sob a Montanha com a magia quase toda contida.',
+      'Antes que a tirana lhe tirasse a liberdade de ação, enviou um aviso urgente a Viviane, companheira de infância por quem nutria um afeto antigo e discreto, confiando a ela a missão de resguardar os habitantes do norte. De volta à própria terra após a queda de Amarantha, abriu o coração, selou o casamento pouco tempo depois e viu o laço de parceria se revelar entre ambos. Ao lado dela — e à espera do primeiro filho do casal —, mantém o norte firme na proteção de Prythian.',
     ],
     pontosfortes: [
-      'Governa a Corte Invernal com honra e firmeza.',
-      'Domina o gelo e as nevascas como poucos.',
-      'Aliou-se a Rhysand e outros Grão-Senhores contra Hybern.',
-      'Protegeu a sua família e o seu povo com lealdade inabalável.',
+      'Controle do Gelo. Ergues barreiras, lâminas e tempestades gélidas com a força plena de um Grão-Senhor, poder do qual Feyre recebeu uma fagulha ao renascer.',
+      'Leitura Silenciosa. Escuta mais do que fala, avalia intenções com frieza e evita movimentos precipitados.',
     ],
-    falas: [
-      'Mostra que sob o gelo o coração pode ser firme e caloroso.',
-      'Acredita que governar é, antes de tudo, proteger.',
+    atosmarcantes: [
+      'Aviso Que Salvou o Norte. Nos últimos instantes antes de ficar impotente sob Amarantha, orientou Viviane a ocultar e defender o povo da Corte Invernal.',
+      'Aliança Contra Hybern. Deixou para trás o receio em relação a Rhysand ao confirmar a ação de um Daemati na armadilha do passado e levou suas tropas à guerra.',
+    ],
+    vulnerabilidades: [
+      'Quase meio século assistindo de mãos atadas aos ataques de Amarantha contra sua terra deixou marcas profundas sob a calma de Kallias. O trauma o tornou desconfiado frente a manipulações mentais e poderes Daemati, atrasando alianças mesmo quando o risco é urgente. Fora da política, o amor inteiro que dedica a Viviane e à criança que esperam é o ponto que mais pode atingi-lo em caso de ameaça.',
     ],
   },
 
   beron: {
     historia: [
-      'Grão-Senhor da Corte Outonal e pai de Eris, Lucien e dos demais herdeiros, Beron governa com punho de ferro e astúcia política. O seu poder está ligado às chamas e ao outono.',
-      'A sua severidade moldou, para o bem ou para o mal, a vida dos filhos e o destino da sua corte. Para ele, o poder vem antes de qualquer afeto.',
+      'Veterano entre os governantes de Prythian, Beron Vanserra conduz a Corte Outonal a partir da Casa da Floresta há mais de cinco séculos. Diante de visitantes e rivais, preserva boas maneiras e porte impecável; atrás das portas fechadas, porém, sustenta sua autoridade pela intimidação, jogando os sete filhos uns contra os outros e barrando qualquer laço fora da elite Grã-Feérica.',
+      'As feridas abertas por essa dureza moldaram o destino de toda a linhagem. Quando soube do envolvimento da esposa com Helion, puniu a Senhora da Corte Outonal com violência extrema e passou a desconfiar da paternidade de Lucien, descontando essa raiva no caçula até mandar executar Jesminda diante dele. Nem mesmo décadas submetido a Amarantha Sob a Montanha diminuíram sua ambição: entrou na guerra contra Hybern sob pressão e segue de olho em territórios fragilizados, especialmente a Corte Primaveril.',
     ],
     pontosfortes: [
-      'Governa a Corte Outonal com autoridade absoluta.',
-      'Usa o fogo e a política como instrumentos de poder.',
-      'Moldou a vida dos filhos com disciplina rígida e pouco afeto.',
-      'Colocou a sobrevivência da sua corte acima de tudo.',
+      'Cautela Calculada. Reconhece a hora de ceder quando enfrenta oponentes mais fortes, preservando o próprio trono acima do orgulho.',
+      'Autoridade Pela Vigilância. Mantém herdeiros e nobres da Casa da Floresta sob olhar atento, sufocando revoltas antes que cresçam.',
+      'Longevidade Política e Teletransporte. Soma séculos de prática nos bastidores das cortes à mobilidade rápida pelo território.',
+    ],
+    atosmarcantes: [
+      'Mobilização Tardia Contra Hybern. Relutou em enviar soldados durante o encontro dos Grão-Senhores e só marchou para a batalha decisiva após ser pressionado por Tamlin.',
+      'Condenação de Jesminda. Decretou a morte da Feérica Inferior amada por Lucien, rompendo de vez os laços com o filho mais novo.',
+    ],
+    vulnerabilidades: [
+      'A estratégia de governar pelo pavor acaba gerando a própria ameaça que ronda seu trono. Ao ferir a esposa e cultivar intrigas entre os herdeiros, Beron empurrou o filho mais velho, Eris, a planejar sua deposição em segredo. Somam-se a isso a desconfiança constante, os acessos de fúria e a pressa por expandir fronteiras, que o deixam inclinado a acordos arriscados com entidades perigosas como Koschei.',
     ],
     falas: [
-      'Age como se a autoridade fosse mais importante que o afeto.',
-      'Representa o poder que se mantém a qualquer custo.',
+      'Quem governa pelo afeto entrega a coroa antes do inverno chegar',
+      'Sangue comum não cruza os portões da Casa da Floresta como igual.',
     ],
   },
 
   reidehybern: {
     historia: [
-      'Governante cruel e manipulador, o Rei de Hybern planejou a guerra contra as Cortes de Prythian. Com o poder do Caldeirão ao seu alcance e exércitos imensos sob o seu comando, quis derrubar a Muralha e subjugar o continente.',
-      'A sua ambição não conhecia limites, nem piedade. Foi derrotado por quem ele subestimou, e o seu fim marcou a queda de uma das maiores ameaças que Prythian já viu.',
+     'Com o nome verdadeiro mantido em segredo por toda a história, o Rei de Hybern comandava a ilha de mesmo nome com corpo forte, fios negros tocando os ombros, olhar escuro e aparência próxima dos quarenta anos. Convencido de que os Grão-Feéricos detinham direito natural sobre mortais e outras raças, combateu entre os lealistas na antiga guerra contra a revolta humana e jamais aceitou o fim da servidão.',
+     'Dedicado por séculos ao estudo de artes ocultas, reuniu encantamentos raros em um volume pessoal e descobriu como restaurar e empregar o Caldeirão em batalha. Após se apoiar em Amarantha para desgastar Prythian e firmar pactos interesseiros com as Rainhas Mortais e com Tamlin, avançou para partir a Muralha e subjugar os reinos humanos — mas acabou derrubado justamente pelas irmãs Archeron que havia mudado à força, atingido na garganta por Elain e decapitado por Nestha.',
     ],
     pontosfortes: [
-      'Obteve o Caldeirão e usou o seu poder para os seus planos de dominação.',
-      'Aliou-se a Amarantha e manipulou as forças contra as cortes.',
-      'Derrubou a Muralha e lançou Prythian numa guerra de grande escala.',
-      'Foi morto por Nestha, que cumpriu a sua promessa de vingança.',
+      'Livro Pessoal de Feitiços. Carregava um grimório cheio de fórmulas antigas, incluindo conjurações voltadas a calar magia rival e desfazer proteções.',
+      'Frieza Nas Negociações. Aproveitava mágoas alheias — como as de Tamlin e das Rainhas Mortais — para abrir passagens sem hesitar em descartar quem lhe servia.',
     ],
+    atosmarcantes: [
+    'Ressurreição de Jurian. Usou o Caldeirão para libertar Jurian da prisão no olho e no osso, tentando transformá-lo em instrumento da invasão.',
+    'Conversão de Nestha e Elain. Lançou as duas irmãs de Feyre no Caldeirão contra a vontade delas e aproveitou o momento para quebrar a barganha mágica entre Feyre e Rhysand.',
+    'Ruptura da Muralha. Empregou o poder do Caldeirão para desfazer a divisa mágica entre Prythian e as Terras Mortais, abrindo caminho às suas legiões.',
+  ],
+  vulnerabilidades: ['Apoiado na certeza de que o Caldeirão e seus cálculos o tornavam intocável, o monarca encarava tanto adversários quanto aliados como ferramentas passageiras, deixando de medir a força de quem havia ferido. Mesmo protegido por feitiços antigos, seguia sujeito a um golpe rápido e silencioso de perto — falha fatal quando Elain se aproximou sem ser notada e abriu espaço para Nestha encerrar sua vida.',],
     falas: [
-      'Acreditava que o poder bastava para subjugar qualquer um.',
-      'Provou que quem quer tudo costuma perder tudo.',
+      'Só mantenho aliados por perto enquanto servem ao próximo passo.',
     ],
   },
 };

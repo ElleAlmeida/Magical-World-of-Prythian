@@ -440,6 +440,16 @@ export function MapaPrythian() {
   );
 }
 
+// Textos da página "Universo" (edite aqui os capítulos da história)
+const HISTORIA_PRYTHIAN = [
+  { titulo: "ANTES DA MURALHA", texto: "Antes que qualquer barreira mágica cortasse o mapa, Prythian, o continente e a ilha de Hybern formavam um único território. Há quinhentos anos, o abuso de muitos feéricos que mantinham mortais escravizados acendeu uma revolta humana que dividiu até os próprios imortais: parte escolheu apoiar a liberdade dos humanos, enquanto outra seguiu fiel aos lealistas de Hybern. A guerra só terminou com o Tratado, que proibiu a escravidão, partiu o Livro dos Sopros ao meio para trancar o alcance do Caldeirão e levantou uma Muralha invisível entre o sul humano e o norte feérico, dividido nas sete cortes: Primaveril, Estival, Outonal, Invernal, Diurna, Crepuscular e Noturna." },
+  { titulo: "O DOMÍNIO DE AMARANTHA", texto: "Esse equilíbrio resistiu por quase cinco séculos, até Amarantha enganar os sete Grão-Senhores em Sob a Montanha, conter sua magia com veneno de freixo e governar pelo pavor durante quarenta e nove anos. O domínio dela ruiu quando a caçadora humana Feyre atravessou a divisa, superou as provas impostas pela tirana e pagou com a própria vida para soltar Prythian — voltando como Grã-Feérica depois de receber uma fagulha de poder de cada um dos sete governantes." },
+  { titulo: "A GUERRA CONTRA HYBERN", texto: "A trégua mal teve tempo de respirar. O Rei de Hybern voltou a reunir o Caldeirão, lançou Nestha e Elain Archeron nele à força e partiu a Muralha que mantinha os dois lados separados. Diante da invasão, as sete cortes deixaram velhas rivalidades de lado e marcharam junto de forças mortais e aladas até derrubar o monarca, em uma vitória marcada pela queda do rei invasor, pelo sacrifício e retorno de Amren e pela ressurreição de Rhysand." },
+  { titulo: "A PAZ INSTÁVEL", texto: "Por volta de um ano após a batalha final, em Corte de Chamas Prateadas, o mundo tenta se firmar em uma paz instável e sem fronteira mágica. Enquanto Velaris retoma o fôlego e a Corte Noturna acompanha movimentações perigosas ligadas a rainhas mortais, Briallyn, aos Tesouros Nefastos e ao nome distante de Koschei, outra virada acontece longe dos tronos: ao lado de Cassian, Gwyn e Emerie, Nestha encara as próprias feridas e ajuda a reacender a antiga ordem das Valquírias no cume de Ramiel." },
+];
+
+const NUMERAIS_CAPITULOS = ['I', 'II', 'III', 'IV', 'V', 'VI'];
+
 /* ============================================================
    PÁGINA DO UNIVERSO
    ============================================================ */
@@ -701,31 +711,47 @@ export function Universo({ onNavigate }) {
             </p>
           </motion.section>
 
-          {/* ===== O CONTINENTE & A MURALHA ===== */}
-          <motion.section
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeUp}
-            style={{ ...cartao, padding: '48px 56px', position: 'relative' }}
-          >
-            <h2
+          {/* ===== A HISTÓRIA DE PRYTHIAN ===== */}
+          <section style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={fadeUp}
               style={{
+                background: 'rgba(88, 28, 135, 0.5)',
+                border: '1px solid rgba(192, 132, 252, 0.45)',
+                borderRadius: '14px',
+                padding: '16px 32px',
                 textAlign: 'center',
-                fontFamily: FONTE_TITULO,
-                fontSize: '27px',
-                letterSpacing: '3px',
-                color: '#f3e8ff',
-                marginTop: 0,
-                marginBottom: '24px',
               }}
             >
-              O CONTINENTE & A MURALHA
-            </h2>
-            <p style={{ ...textoCorpo, fontSize: '20px', textAlign: 'center', maxWidth: '880px', margin: '0 auto' }}>
-              Prythian ocupa a porção norte da ilha outrora unificada, separada das terras mortais ao sul por uma barreira mágica invisível erguida após a Grande Guerra de cinco séculos atrás. Dividida em <strong style={{ color: '#ffffff' }}>sete Cortes</strong> — quatro Sazonais (Primaveril, Estival, Outonal e Invernal) e três Solares (Diurna, Crepuscular e Noturna) — a terra responde diretamente à magia e ao estado de espírito dos seus Grão-Senhores, enquanto a oeste se ergue a sombria e temida ilha de <strong style={{ color: '#ffffff' }}>Hybern</strong>.
-            </p>
-          </motion.section>
+              <h2 style={{ margin: 0, fontFamily: FONTE_TITULO, fontSize: '23px', letterSpacing: '3px', color: '#ffffff' }}>
+                A HISTÓRIA DE PRYTHIAN
+              </h2>
+            </motion.div>
+
+            {HISTORIA_PRYTHIAN.map((cap, i) => (
+              <motion.div
+                key={cap.titulo}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.2 }}
+                variants={fadeUp}
+                style={{ ...cartao, padding: '40px 52px', position: 'relative' }}
+              >
+                <div style={{ fontFamily: FONTE_TITULO, fontSize: '12px', letterSpacing: '4px', color: '#c084fc', fontWeight: 700, marginBottom: '8px' }}>
+                  ✦ CAPÍTULO {NUMERAIS_CAPITULOS[i]}
+                </div>
+                <h3 style={{ margin: '0 0 18px 0', fontFamily: FONTE_TITULO, fontSize: '23px', letterSpacing: '3px', color: '#ffffff' }}>
+                  {cap.titulo}
+                </h3>
+                <p style={{ ...textoCorpo, fontSize: '19.5px', lineHeight: '1.9', margin: 0 }}>
+                  {cap.texto}
+                </p>
+              </motion.div>
+            ))}
+          </section>
 
           {/* ===== RAÍZES MITOLÓGICAS ===== */}
           <motion.section
