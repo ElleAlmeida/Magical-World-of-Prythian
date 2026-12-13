@@ -1,5 +1,6 @@
 import React, { useState, useRef } from 'react'; // <--- O 'useRef' tem de constar aqui
 import { motion, AnimatePresence } from 'framer-motion';
+import { SABER_MAIS } from '../data/saberMais';
 import fundoCasaVento from '/assets/FundodaCasadoVento.jpg';
 import fundoElain from '/assets/FundoparaElain.jpg';
 import fundoAmarantha from '/assets/TronodaAmarantha.jpg';
@@ -47,11 +48,6 @@ const personagensData = [
         titulo: 'A Harpa da Morte & Tesouro Dread',
         descricao: 'Possui uma conexão instintiva e profunda com os objetos antigos do Tesouro Dread, manipulando o espaço, o tempo e os mortos.',
       },
-      {
-         titulo: 'ASSASSINA DO REI DE HYBERN',
-        descricao: 'Com esse ato brutal, Nestha cumpre a promessa de morte que havia feito ao rei quando ela e Elain foram jogadas no Caldeirão',
-        
-      },
     ],
   },
   {
@@ -83,34 +79,30 @@ const personagensData = [
  {
     id: 'amarantha',
     nome: 'AMARANTHA',
-    apelidoMarcante: '✦ A Rainha Tirana • Senhora de Under-the-Mountain ✦',
+    apelidoMarcante: '✦ A Rainha Tirana • Grã Rainha de Under-the-Mountain ✦',
     corteLocal: 'Under-the-Mountain • Trono Escarlate',
-    biografia: 'Uma criatura de crueldade requintada e poder implacável que subjugou as Sete Cortes e manteve Prythian sob um julgo de terror. Com a sua coroa de rubis e jogos sádicos, Amarantha personifica a tirania e a astúcia mais sombria.',
+    biografia: 'Uma criatura de crueldade requintada e poder implacável que subjugou as Sete Cortes e manteve Prythian sob um julgo de terror. Com eu reinado sádico com jogos pertubadores e terror psicológico, Amarantha personifica a tirania e a astúcia mais sombria.',
     corPrimaria: '#ef4444', 
     corSecundaria: '#b91c1c', 
     fundoImagem: fundoAmarantha,
     brilhoAura: 'radial-gradient(circle, rgba(239, 68, 68, 0.85) 0%, rgba(185, 28, 28, 0.4) 45%, transparent 75%)',
     imagemPng: '/assets/AmaranthaGrãRainha.png', 
     // TAMANHO IDEAL PARA A AMARANTHA (NÃO FICA GIGANTE NEM CORTADA)
-    alturaImg: '125%',       // <--- Reduzimos para ela ficar com o tamanho perfeito
+    alturaImg: '130%',       // <--- Reduzimos para ela ficar com o tamanho perfeito
     posicaoBottom: '-60px',   // <--- Alinhada ao fundo
-    topTitulo: '-30px',       // <--- Posição do nome no topo
+    topTitulo: '-75px',       // <--- Posição do nome no topo
     referencias: [
       {
         titulo: 'Coroa de Rubis & Sádica Magia',
         descricao: 'Um poder ancestral corrompido pela ânsia de controlo, capaz de dobrar vontades, lançar maldições e manipular a magia dos Grão-Senhores.',
       },
-       {
-        titulo: 'Comandante mais cruel do Rei de Hybern',
-        descricao: 'Amarantha ficou marcada por torturar o guerreiro humano Jurian por semanas até a morte e prender a alma dele em um anel e um osso, vingando o assassinato de sua irmã Clythia.',
-      },
       {
         titulo: 'Tirana de Under-the-Mountain',
-        descricao: 'O império subterrâneo onde governou através do medo, forçando Feyre a superar provas mortais para salvar aquele que ama e libertar Prythian de suas garras.',
+        descricao: 'O império subterrâneo onde governou através do medo, forçando Feyre a superar provas mortais para salvar aquele quem amava e Prythian de seus laços de terror.',
       },
       {
         titulo: 'Astúcia Implacável',
-        descricao: 'Uma mente brilhante e manipuladora que transformou a política de Prythian num jogo mortal de sobrevivência.',
+        descricao: 'Uma mente brilhante e manipuladora que transformou a política de Prythian num jogo mortal de show de horror e de sobrevivência.',
       },
     ],
   },
@@ -855,9 +847,33 @@ const fagulhasCassian = Array.from({ length: 45 }).map((_, i) => ({
   cor: i % 2 === 0 ? '#f97316' : '#fbbf24',
 }));
 
+const tituloSecao = (cor) => ({
+  margin: '0 0 12px 0',
+  fontFamily: "'Cinzel', serif",
+  fontSize: '16px',
+  fontWeight: 700,
+  letterSpacing: '3px',
+  textTransform: 'uppercase',
+  color: cor,
+});
+
+const paragrafoBio = {
+  margin: '0 0 16px 0',
+  fontFamily: "'Cormorant Garamond', Georgia, serif",
+  fontSize: '21px',
+  lineHeight: 1.6,
+  fontWeight: 600,
+  color: '#ffffff',
+  textShadow: '0 1px 3px rgba(0,0,0,0.7)',
+};
+
 export function PersonagensPrythian({ onNavigate }) {
   const [personagemAtivo, setPersonagemAtivo] = useState(null);
   const scrollRef = useRef(null);
+  const [saberMaisId, setSaberMaisId] = useState(null); // id do personagem cuja página "Saber mais" está aberta
+  const textoSaberMais = personagemAtivo
+    ? SABER_MAIS[personagemAtivo.id] || { resumo: personagemAtivo.biografia, destaque: '' }
+    : null;
 
   return (
     <div
@@ -1445,7 +1461,7 @@ export function PersonagensPrythian({ onNavigate }) {
                     style={{
                       height: personagemAtivo.alturaImg,
                       maxHeight: 
-                        personagemAtivo.id === 'feyre' || personagemAtivo.id === 'rhysand' || personagemAtivo.id === 'reidehybern' || personagemAtivo.id === 'kallias' || personagemAtivo.id === 'suriel' || personagemAtivo.id === 'lucien' || personagemAtivo.id === 'beron' || personagemAtivo.id === 'tarquin' || personagemAtivo.id === 'thesan'|| personagemAtivo.id === 'helion' || personagemAtivo.id === 'eris' || personagemAtivo.id === 'azriel' || personagemAtivo.id === 'gwyn' || personagemAtivo.id === 'emerie' || personagemAtivo.id === 'entalhador' || personagemAtivo.id === 'stryga' || personagemAtivo.id === 'nestha' || personagemAtivo.id === 'cassian' || personagemAtivo.id === 'tamlin' || personagemAtivo.id === 'elain'
+                        personagemAtivo.id === 'feyre' || personagemAtivo.id === 'rhysand' || personagemAtivo.id === 'reidehybern' || personagemAtivo.id === 'kallias' || personagemAtivo.id === 'suriel' || personagemAtivo.id === 'lucien' || personagemAtivo.id === 'beron' || personagemAtivo.id === 'tarquin' || personagemAtivo.id === 'thesan'|| personagemAtivo.id === 'helion' || personagemAtivo.id === 'eris' || personagemAtivo.id === 'azriel' || personagemAtivo.id === 'gwyn' || personagemAtivo.id === 'emerie' || personagemAtivo.id === 'entalhador' || personagemAtivo.id === 'stryga' || personagemAtivo.id === 'nestha' || personagemAtivo.id === 'cassian' || personagemAtivo.id === 'tamlin' || personagemAtivo.id === 'elain' || personagemAtivo.id === 'amarantha'
                           ? '790px' // <--- Altura generosa para a Feyre, Nestha, Elain e Azriel ficarem bem grandes
                           : '650px',
                       width: 'auto',
@@ -1466,6 +1482,32 @@ export function PersonagensPrythian({ onNavigate }) {
                 transition={{ delay: 0.2, duration: 0.5 }}
                 style={{ width: '420px', maxWidth: '30vw', maxHeight: '78vh', overflowY: 'auto', boxSizing: 'border-box', padding: '4px 6px 4px 10px', display: 'flex', flexDirection: 'column', gap: '14px', zIndex: 15 }}
               >
+                <motion.button
+                  onClick={() => setSaberMaisId(personagemAtivo.id)}
+                  whileHover={{ scale: 1.03 }}
+                  whileTap={{ scale: 0.97 }}
+                  style={{
+                    flexShrink: 0,
+                    alignSelf: 'flex-start',
+                    marginLeft: '46px',
+                    background: `linear-gradient(135deg, ${personagemAtivo.corPrimaria}44, rgba(15, 3, 10, 0.85))`,
+                    border: `1.5px solid ${personagemAtivo.corPrimaria}`,
+                    color: '#ffffff',
+                    padding: '11px 26px',
+                    borderRadius: '10px',
+                    cursor: 'pointer',
+                    fontFamily: "'Cinzel', serif",
+                    fontSize: '14px',
+                    fontWeight: '700',
+                    letterSpacing: '3px',
+                    textShadow: '0 1px 3px rgba(0, 0, 0, 0.7)',
+                    boxShadow: `0 0 22px ${personagemAtivo.corPrimaria}77`,
+                    backdropFilter: 'blur(10px)',
+                  }}
+                >
+                  ✦ SABER MAIS ✦
+                </motion.button>
+
                 {personagemAtivo.referencias.map((ref, idx) => (
                   <div key={idx} style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
                     <div
@@ -1516,6 +1558,182 @@ export function PersonagensPrythian({ onNavigate }) {
           </motion.div>
         )}
       </AnimatePresence>
+      {/* PÁGINA "SABER MAIS" – BIOGRAFIA */}
+<AnimatePresence>
+  {personagemAtivo && saberMaisId === personagemAtivo.id && (
+    <motion.div
+      key={`saber-mais-${personagemAtivo.id}`}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.5 }}
+      style={{
+        position: 'fixed',
+        inset: 0,
+        zIndex: 1100,
+        overflow: 'hidden',
+        background: '#030108',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        padding: '0 5vw',
+        boxSizing: 'border-box',
+      }}
+    >
+      {/* Fundo como <img> (funciona com parênteses/acentos no nome) */}
+      {personagemAtivo.fundoImagem && (
+        <img
+          src={personagemAtivo.fundoImagem}
+          alt=""
+          style={{
+            position: 'absolute',
+            inset: 0,
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            filter: 'blur(3px) saturate(1.2)',
+            transform: 'scale(1.05)',
+            opacity: 0.75,
+            pointerEvents: 'none',
+          }}
+        />
+      )}
+
+      {/* Véu de cor (mais leve para a imagem aparecer) */}
+      <div
+        style={{
+          position: 'absolute',
+          inset: 0,
+          background: `radial-gradient(circle at 50% 40%, ${personagemAtivo.corPrimaria}33 0%, transparent 65%), linear-gradient(180deg, rgba(3, 1, 8, 0.25) 0%, rgba(3, 1, 8, 0.7) 100%)`,
+          pointerEvents: 'none',
+        }}
+      />
+
+      {/* Voltar */}
+      <button
+        onClick={() => setSaberMaisId(null)}
+        style={{
+          position: 'absolute',
+          top: '28px',
+          left: '40px',
+          zIndex: 5,
+          background: 'rgba(10, 15, 30, 0.65)',
+          border: `1px solid ${personagemAtivo.corPrimaria}`,
+          color: '#ffffff',
+          padding: '9px 20px',
+          borderRadius: '8px',
+          cursor: 'pointer',
+          fontFamily: "'Cinzel', serif",
+          letterSpacing: '2px',
+          fontSize: '14px',
+          boxShadow: `0 0 20px ${personagemAtivo.corPrimaria}66`,
+          backdropFilter: 'blur(8px)',
+        }}
+      >
+        ◄ VOLTAR
+      </button>
+
+      {/* Cartão de biografia */}
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.2, duration: 0.6 }}
+        style={{
+          position: 'relative',
+          zIndex: 3,
+          width: 'min(900px, 90vw)',
+          maxHeight: '84vh',
+          overflowY: 'auto',
+          boxSizing: 'border-box',
+          padding: '36px 48px',
+          background: 'rgba(8, 3, 18, 0.72)',
+          backdropFilter: 'blur(14px)',
+          border: `1.5px solid ${personagemAtivo.corPrimaria}99`,
+          borderRadius: '18px',
+          boxShadow: `0 20px 50px rgba(0,0,0,0.7), 0 0 40px ${personagemAtivo.corPrimaria}44`,
+        }}
+      >
+        <div style={{ fontFamily: "'Cinzel', serif", fontSize: '14px', fontWeight: 700, letterSpacing: '4px', color: personagemAtivo.corPrimaria, marginBottom: '10px' }}>
+          ✦ BIOGRAFIA ✦
+        </div>
+        <h1 style={{ margin: '0 0 10px 0', fontFamily: "'Cinzel Decorative', 'Cinzel', serif", fontSize: '40px', lineHeight: 1.15, letterSpacing: '2px', color: '#fff', textShadow: `0 0 28px ${personagemAtivo.corPrimaria}` }}>
+          {personagemAtivo.nome}
+        </h1>
+        <div style={{ fontFamily: "'Cinzel', serif", fontSize: '14px', fontWeight: 600, letterSpacing: '1.5px', color: personagemAtivo.corSecundaria, marginBottom: '18px' }}>
+          {personagemAtivo.apelidoMarcante}
+        </div>
+        <div style={{ height: '1px', background: `linear-gradient(90deg, ${personagemAtivo.corPrimaria}, transparent)`, marginBottom: '22px' }} />
+
+        {/* HISTÓRIA */}
+        <h3 style={tituloSecao(personagemAtivo.corPrimaria)}>História</h3>
+        {(textoSaberMais.historia || [textoSaberMais.resumo]).map((par, i) => (
+          <p key={i} style={paragrafoBio}>{par}</p>
+        ))}
+
+        {/* PONTOSFORTES MARCANTES */}
+        {textoSaberMais.pontosfortes?.length > 0 && (
+          <>
+            <h3 style={tituloSecao(personagemAtivo.corPrimaria)}>Pontos Fortes</h3>
+            <ul style={{ margin: '0 0 22px 0', paddingLeft: '22px' }}>
+              {textoSaberMais.pontosfortes.map((ato, i) => (
+                <li key={i} style={{ ...paragrafoBio, margin: '0 0 8px 0' }}>{ato}</li>
+              ))}
+            </ul>
+          </>
+        )}
+         {/* ATOSMARCANTES MARCANTES */}
+        {textoSaberMais.atosmarcantes?.length > 0 && (
+          <>
+            <h3 style={tituloSecao(personagemAtivo.corPrimaria)}>Atos Marcantes</h3>
+            <ul style={{ margin: '0 0 22px 0', paddingLeft: '22px' }}>
+              {textoSaberMais.atosmarcantes.map((ato, i) => (
+                <li key={i} style={{ ...paragrafoBio, margin: '0 0 8px 0' }}>{ato}</li>
+              ))}
+            </ul>
+          </>
+        )}
+
+         {/* VULNERABILIDADES */}
+        <h3 style={tituloSecao(personagemAtivo.corPrimaria)}>Vulnerabilidades</h3>
+        {(textoSaberMais.vulnerabilidades || [textoSaberMais.resumo]).map((par, i) => (
+          <p key={i} style={paragrafoBio}>{par}</p>
+        ))}
+
+        {/* FALAS MARCANTES */}
+        {(textoSaberMais.falas?.length > 0 || textoSaberMais.destaque) && (
+          <>
+            <h3 style={tituloSecao(personagemAtivo.corPrimaria)}>Frases Marcantes</h3>
+            {(textoSaberMais.falas || [textoSaberMais.destaque]).map((fala, i) => (
+              <div
+                key={i}
+                style={{
+                  borderLeft: `3px solid ${personagemAtivo.corPrimaria}`,
+                  padding: '4px 0 4px 18px',
+                  marginBottom: '14px',
+                  fontFamily: "'Cormorant Garamond', Georgia, serif",
+                  fontSize: '22px',
+                  fontStyle: 'italic',
+                  fontWeight: 700,
+                  lineHeight: 1.45,
+                  color: personagemAtivo.corPrimaria,
+                  textShadow: `0 0 18px ${personagemAtivo.corPrimaria}66`,
+                }}
+              >
+                {fala}
+              </div>
+            ))}
+          </>
+        )}
+
+        <div style={{ display: 'inline-block', marginTop: '10px', fontFamily: "'Cinzel', serif", fontSize: '13px', fontWeight: 700, letterSpacing: '2px', textTransform: 'uppercase', color: personagemAtivo.corPrimaria, border: `1px solid ${personagemAtivo.corPrimaria}88`, borderRadius: '999px', padding: '6px 16px' }}>
+          {personagemAtivo.corteLocal}
+        </div>
+      </motion.div>
+    </motion.div>
+  )}
+</AnimatePresence>
+
+     
     </div>
   );
 }
