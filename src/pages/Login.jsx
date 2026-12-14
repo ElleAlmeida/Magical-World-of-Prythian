@@ -179,16 +179,17 @@ const estiloRotulo = {
 
 // Estilo base das mensagens de erro e de boas-vindas: grande e com bom contraste
 const estiloAlertaBase = {
-  marginBottom: '18px',
-  padding: '14px 16px',
-  borderRadius: '12px',
-  fontSize: '17px',
+  marginBottom: '16px',
+  padding: '9px 14px',
+  borderRadius: '10px',
+  fontSize: '12.5px',
   fontWeight: 600,
-  lineHeight: 1.5,
+  lineHeight: 1.6,
+  letterSpacing: '1px',
   textAlign: 'center',
-  color: '#ffffff',
-  fontFamily: "'Segoe UI', system-ui, -apple-system, sans-serif",
-  textShadow: '0 1px 2px rgba(0, 0, 0, 0.6)',
+  color: '#fdf4ff',
+  fontFamily: "'Cinzel', serif",
+  textShadow: '0 0 10px rgba(216, 180, 254, 0.45), 0 1px 2px rgba(0, 0, 0, 0.7)',
 };
 
 // Rosa desenhada em SVG: 3 camadas de pétalas + espiral central + halo brilhante.

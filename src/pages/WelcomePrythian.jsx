@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { CartaBoasVindasModal } from '../components/CartaBoasVindasModal';
+import { AvisoFaModal } from '../components/AvisoFaModal';
 
 // Componente que remove o fundo branco da imagem e aplica brilho violeta nas bordas
 function SurielTransparente({ src }) {
@@ -83,6 +84,11 @@ export function WelcomePrythian({ usuario, onNavigate }) {
     mostrarCartaBoasVindas: deveMostrarCarta
   });
 
+  // Aviso de projeto de fã: aparece uma vez por conta (depois da carta de boas-vindas, se houver).
+  // Para mostrar de novo a todos após mudar o texto, troque v1 por v2.
+  const chaveAviso = `aviso_fa_visto_v1_${usuario?.email || 'visitante'}`;
+  const [mostrarAviso, setMostrarAviso] = useState(false);
+
   useEffect(() => {
     const geradas = Array.from({ length: 110 }).map((_, i) => ({
       id: i,
@@ -103,6 +109,12 @@ export function WelcomePrythian({ usuario, onNavigate }) {
       ...usuario,
       mostrarCartaBoasVindas: deveAbrir
     });
+
+    // Sem carta para mostrar e aviso ainda não visto -> abre o aviso direto
+    const chave = `aviso_fa_visto_v1_${emailAtual || 'visitante'}`;
+    if (!deveAbrir && localStorage.getItem(chave) !== 'true') {
+      setMostrarAviso(true);
+    }
   }, [usuario]);
   return (
     <div style={{ position: 'fixed', inset: 0, width: '100vw', height: '100vh', overflow: 'hidden' }}>
@@ -120,9 +132,9 @@ export function WelcomePrythian({ usuario, onNavigate }) {
           fontFamily: 'serif',
           boxSizing: 'border-box',
           padding: '32px 64px',
-          filter: usuarioAtual?.mostrarCartaBoasVindas ? 'blur(8px)' : 'none',
+          filter: (usuarioAtual?.mostrarCartaBoasVindas || mostrarAviso) ? 'blur(8px)' : 'none',
           transition: 'filter 0.4s ease',
-          pointerEvents: usuarioAtual?.mostrarCartaBoasVindas ? 'none' : 'auto',
+          pointerEvents: (usuarioAtual?.mostrarCartaBoasVindas || mostrarAviso) ? 'none' : 'auto',
           overflow: 'hidden'
         }}
       >
@@ -181,9 +193,9 @@ export function WelcomePrythian({ usuario, onNavigate }) {
             <span style={{ cursor: 'pointer' }} onClick={() => onNavigate?.('personagens')}>Personagens</span>
             <span style={{ cursor: 'pointer' }} onClick={() => onNavigate?.('universo')}>Universo</span>
             <span style={{ cursor: 'pointer' }} onClick={() => onNavigate?.('cartas')}>Cartas</span>
-            <span style={{ cursor: 'pointer' }} onClick={() => onNavigate?.('perfil')}>Perfil</span>
             <span style={{ cursor: 'pointer' }} onClick={() => onNavigate?.('tesouros')}>Tesouros</span>
             <span style={{ cursor: 'pointer' }} onClick={() => onNavigate?.('leitura')}>Leitura</span>
+             <span style={{ cursor: 'pointer' }} onClick={() => onNavigate?.('perfil')}>Perfil</span>
           </nav>
           <div style={{ display: 'flex', alignItems: 'center', gap: '28px' }}>
             <span
@@ -236,6 +248,13 @@ export function WelcomePrythian({ usuario, onNavigate }) {
               <div style={{ width: '40px', height: '40px', borderRadius: '50%', backgroundColor: '#f3e8ff', color: '#1e1b4b', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '16px', fontWeight: 'bold', boxShadow: '0 0 18px rgba(233, 213, 255, 0.8)' }}>▶</div>
             </button>
           </div>
+
+          <span
+            onClick={() => setMostrarAviso(true)}
+            style={{ fontSize: '11px', letterSpacing: '2px', color: 'rgba(216, 180, 254, 0.6)', cursor: 'pointer', fontFamily: "'Cinzel', serif", textTransform: 'uppercase', textDecoration: 'underline', textUnderlineOffset: '3px' }}
+          >
+            Projeto de fã não oficial · Créditos
+          </span>
         </footer>
       </div> {/* <--- A DIV DE FUNDO SÓ SE FECHA AQUI NO FIM DE TUDO! */}
 
@@ -248,7 +267,18 @@ export function WelcomePrythian({ usuario, onNavigate }) {
               localStorage.setItem(`carta_vista_${usuarioAtual.email}`, 'true');
             }
             setUsuarioAtual({ ...usuarioAtual, mostrarCartaBoasVindas: false });
+            if (localStorage.getItem(chaveAviso) !== 'true') setMostrarAviso(true);
           }} 
+        />
+      )}
+
+      {/* AVISO DE PROJETO DE FÃ (depois da carta de boas-vindas) */}
+      {mostrarAviso && !usuarioAtual?.mostrarCartaBoasVindas && (
+        <AvisoFaModal
+          onClose={() => {
+            localStorage.setItem(chaveAviso, 'true');
+            setMostrarAviso(false);
+          }}
         />
       )}
     </div>
