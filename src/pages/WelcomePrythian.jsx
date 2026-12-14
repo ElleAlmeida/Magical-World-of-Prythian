@@ -282,7 +282,7 @@ export function WelcomePrythian({ usuario, onNavigate }) {
               pointerEvents: 'none',
             }}
           >
-            <img src="/assets/suriel.png" alt="Suriel" style={{ width: '100%', height: '100%', objectFit: 'contain', mixBlendMode: 'lighten', filter: 'drop-shadow(-25px 0px 40px rgba(138, 43, 226, 0.65))' }} />
+            <img src="/assets/suriel.png" alt="Suriel" style={{ width: '110%', height: '110%', objectFit: 'contain', mixBlendMode: 'lighten', filter: 'drop-shadow(-25px 0px 40px rgba(138, 43, 226, 0.65))' }} />
           </motion.div>
         </main>
 
@@ -318,7 +318,6 @@ export function WelcomePrythian({ usuario, onNavigate }) {
             onClick={() => setMostrarAviso(true)}
             style={{ fontSize: '11px', letterSpacing: '2px', color: 'rgba(216, 180, 254, 0.6)', cursor: 'pointer', fontFamily: "'Cinzel', serif", textTransform: 'uppercase', textDecoration: 'underline', textUnderlineOffset: '3px' }}
           >
-            Projeto de fã não oficial · Créditos
           </span>
         </footer>
       </div>
