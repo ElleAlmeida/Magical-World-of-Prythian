@@ -1005,7 +1005,8 @@ export function PersonagensPrythian({ onNavigate }) {
   const scrollRef = useRef(null);
   const [hoverId, setHoverId] = useState(null); // painel sob o rato na tela dividida
   const [saberMaisId, setSaberMaisId] = useState(null); // id do personagem cuja página "Saber mais" está aberta
-  const ehTablet = useMediaQuery('(min-width: 600px) and (max-width: 1180px)');
+  const ehTablet = useMediaQuery(
+  '(max-width: 1180px) or ((max-width: 1366px) and (max-height: 900px))');
   const textoSaberMais = personagemAtivo
     ? SABER_MAIS[personagemAtivo.id] || { resumo: personagemAtivo.biografia, destaque: '' }
     : null;
