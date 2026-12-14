@@ -1005,6 +1005,8 @@ export function PersonagensPrythian({ onNavigate }) {
   const scrollRef = useRef(null);
   // celular (em pé ou deitado) e tablet
   const compacto = useMediaQuery('(max-width: 1100px), (max-height: 500px)');
+  // tela larga porém baixa (tablet deitado, notebook pequeno): mantém 3 colunas, tudo menor
+  const telaBaixa = useMediaQuery('(min-width: 1101px) and (min-height: 501px) and (max-height: 850px)');
   const [hoverId, setHoverId] = useState(null); // painel sob o rato na tela dividida
   const [saberMaisId, setSaberMaisId] = useState(null); // id do personagem cuja página "Saber mais" está aberta
   const textoSaberMais = personagemAtivo
@@ -1511,7 +1513,7 @@ export function PersonagensPrythian({ onNavigate }) {
             </div>
 
             {/* CONTEÚDO DO MODAL (3 COLUNAS) */}
-            <div style={{ position: 'relative', zIndex: 30, flex: compacto ? '0 0 auto' : 1, display: 'flex', flexDirection: compacto ? 'column' : 'row', gap: compacto ? '16px' : 0, justifyContent: 'space-between', alignItems: 'center', width: '100%', marginTop: '5px' }}>
+            <div style={{ position: 'relative', zIndex: 30, flex: compacto ? '0 0 auto' : 1, display: 'flex', flexDirection: compacto ? 'column' : 'row', gap: compacto ? '16px' : 0, justifyContent: 'space-between', alignItems: 'center', width: '100%', marginTop: '5px', minHeight: 0 }}>
               
               {/* COLUNA ESQUERDA: HISTÓRIA */}
               <motion.div
@@ -1522,12 +1524,12 @@ export function PersonagensPrythian({ onNavigate }) {
                   order: compacto ? 2 : 0, // no celular: imagem, história, poderes
                   width: compacto ? '100%' : '420px',
                   maxWidth: compacto ? '560px' : '30vw',
-                  maxHeight: compacto ? 'none' : '76vh',
+                  maxHeight: compacto ? 'none' : telaBaixa ? 'calc(100dvh - 110px)' : '76vh',
                   overflowY: 'auto',
                   boxSizing: 'border-box',
                   zIndex: 15, 
                   background: 'rgba(15, 3, 10, 0.75)',
-                  padding: '26px 28px',
+                  padding: telaBaixa ? '18px 22px' : '26px 28px',
                   borderRadius: '14px',
                   backdropFilter: 'blur(12px)',
                   border: `1px solid ${personagemAtivo.corPrimaria}44`,
@@ -1537,10 +1539,10 @@ export function PersonagensPrythian({ onNavigate }) {
                 <div style={{ fontSize: '14px', letterSpacing: '3px', color: personagemAtivo.corPrimaria, fontFamily: "'Cinzel', serif", marginBottom: '10px', fontWeight: '700' }}>
                   CARACTER SELECIONADO
                 </div>
-                <h2 style={{ fontSize: compacto ? '24px' : '34px', fontFamily: "'Cinzel Decorative', 'Cinzel', serif", margin: '0 0 16px 0', color: '#ffffff', letterSpacing: '2px', textShadow: `0 0 25px ${personagemAtivo.corPrimaria}88`, lineHeight: '1.2' }}>
+                <h2 style={{ fontSize: compacto ? '24px' : telaBaixa ? '26px' : '34px', fontFamily: "'Cinzel Decorative', 'Cinzel', serif", margin: '0 0 16px 0', color: '#ffffff', letterSpacing: '2px', textShadow: `0 0 25px ${personagemAtivo.corPrimaria}88`, lineHeight: '1.2' }}>
                   {personagemAtivo.corteLocal}
                 </h2>
-                <p style={{ fontSize: 'clamp(17px, 4.6vw, 20px)', lineHeight: '1.6', fontWeight: 600, color: '#ffffff', textShadow: '0 1px 3px rgba(0, 0, 0, 0.7)', marginBottom: '18px', fontFamily: "'Cormorant Garamond', Georgia, serif" }}>
+                <p style={{ fontSize: telaBaixa ? '18px' : 'clamp(17px, 4.6vw, 20px)', lineHeight: '1.6', fontWeight: 600, color: '#ffffff', textShadow: '0 1px 3px rgba(0, 0, 0, 0.7)', marginBottom: '18px', fontFamily: "'Cormorant Garamond', Georgia, serif" }}>
                   {personagemAtivo.biografia}
                 </p>
                 <div style={{ display: 'inline-block', fontSize: '14px', fontWeight: '700', letterSpacing: '2px', textTransform: 'uppercase', color: personagemAtivo.corPrimaria, borderBottom: `1px solid ${personagemAtivo.corPrimaria}`, paddingBottom: '3px', fontFamily: "'Cinzel', serif" }}>
@@ -1557,7 +1559,7 @@ export function PersonagensPrythian({ onNavigate }) {
                   position: 'relative',
                   order: compacto ? 1 : 0,
                   width: compacto ? '100%' : '460px',
-                  height: compacto ? 'auto' : '82vh', // Altura controlada para fixar o layout
+                  height: compacto ? 'auto' : telaBaixa ? 'calc(100dvh - 100px)' : '82vh', // Altura controlada para fixar o layout
                   display: 'flex',
                   flexDirection: 'column',
                   alignItems: 'center',
@@ -1569,8 +1571,8 @@ export function PersonagensPrythian({ onNavigate }) {
                 {/* NOME E APELIDO NO TOPO */}
                 <div
                   style={{
-                    position: compacto ? 'relative' : 'absolute',
-                    top: compacto ? 0 : personagemAtivo.topTitulo || '5px',
+                    position: compacto || telaBaixa ? 'relative' : 'absolute',
+                    top: compacto || telaBaixa ? 0 : personagemAtivo.topTitulo || '5px',
                     textAlign: 'center',
                     zIndex: 25,
                     width: '100%',
@@ -1579,7 +1581,7 @@ export function PersonagensPrythian({ onNavigate }) {
                   <h1
                     style={{
                       margin: 0,
-                      fontSize: compacto ? 'clamp(24px, 7vw, 34px)' : '34px',
+                      fontSize: compacto ? 'clamp(24px, 7vw, 34px)' : telaBaixa ? '28px' : '34px',
                       fontFamily: "'Cinzel Decorative', 'Cinzel', serif",
                       fontWeight: '700',
                       letterSpacing: '4px',
@@ -1653,9 +1655,9 @@ export function PersonagensPrythian({ onNavigate }) {
                   style={{
                     position: 'relative',
                     width: compacto ? '100%' : 'auto',
-                    height: compacto ? '56dvh' : '72vh', // Força a imagem a respeitar esta altura máxima no ecrã
+                    height: compacto ? '56dvh' : telaBaixa ? 'calc(100dvh - 200px)' : '72vh', // Força a imagem a respeitar esta altura máxima no ecrã
                     minHeight: compacto ? '260px' : 0,
-                    overflow: compacto ? 'hidden' : 'visible',
+                    overflow: compacto || telaBaixa ? 'hidden' : 'visible',
                     display: 'flex',
                     justifyContent: 'center',
                     alignItems: 'flex-end',
@@ -1678,7 +1680,7 @@ export function PersonagensPrythian({ onNavigate }) {
                       bottom: personagemAtivo.posicaoBottom,
                       transform: `translateY(${personagemAtivo.descerImg || 0}%)`, // desce a imagem proporcionalmente ao tamanho dela
                       filter: `drop-shadow(0 25px 45px rgba(0,0,0,0.95)) drop-shadow(0 0 35px ${personagemAtivo.corPrimaria}88)`,
-                      ...(compacto && {
+                      ...((compacto || telaBaixa) && {
                         width: `${100 * (personagemAtivo.escalaPainel || 1)}%`,
                         height: `${100 * (personagemAtivo.escalaPainel || 1)}%`,
                         flexShrink: 0,
@@ -1695,7 +1697,7 @@ export function PersonagensPrythian({ onNavigate }) {
                 initial={{ opacity: 0, x: 30 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.2, duration: 0.5 }}
-                style={{ order: compacto ? 3 : 0, width: compacto ? '100%' : '420px', maxWidth: compacto ? '560px' : '30vw', maxHeight: compacto ? 'none' : '78vh', overflowY: compacto ? 'visible' : 'auto', boxSizing: 'border-box', padding: '4px 6px 4px 10px', display: 'flex', flexDirection: 'column', gap: '14px', zIndex: 15 }}
+                style={{ order: compacto ? 3 : 0, width: compacto ? '100%' : '420px', maxWidth: compacto ? '560px' : '30vw', maxHeight: compacto ? 'none' : telaBaixa ? 'calc(100dvh - 110px)' : '78vh', overflowY: compacto ? 'visible' : 'auto', boxSizing: 'border-box', padding: '4px 6px 4px 10px', display: 'flex', flexDirection: 'column', gap: telaBaixa ? '10px' : '14px', zIndex: 15 }}
               >
                 <motion.button
                   onClick={() => setSaberMaisId(personagemAtivo.id)}
@@ -1747,7 +1749,7 @@ export function PersonagensPrythian({ onNavigate }) {
                         background: 'rgba(15, 3, 10, 0.8)',
                         border: `1.5px solid ${personagemAtivo.corPrimaria}77`,
                         borderRadius: '14px',
-                        padding: '16px 20px',
+                        padding: telaBaixa ? '11px 16px' : '16px 20px',
                         backdropFilter: 'blur(16px)',
                         boxShadow: '0 10px 25px rgba(0, 0, 0, 0.6)',
                       }}
@@ -1755,7 +1757,7 @@ export function PersonagensPrythian({ onNavigate }) {
                       <h4 style={{ margin: '0 0 8px 0', fontSize: '17px', fontFamily: "'Cinzel', serif", color: personagemAtivo.corPrimaria, letterSpacing: '1.5px', fontWeight: '700' }}>
                         {ref.titulo}
                       </h4>
-                      <p style={{ margin: 0, fontSize: '19px', lineHeight: '1.5', fontWeight: 600, color: '#ffffff', textShadow: '0 1px 3px rgba(0, 0, 0, 0.7)', fontFamily: "'Cormorant Garamond', Georgia, serif" }}>
+                      <p style={{ margin: 0, fontSize: telaBaixa ? '17px' : '19px', lineHeight: '1.5', fontWeight: 600, color: '#ffffff', textShadow: '0 1px 3px rgba(0, 0, 0, 0.7)', fontFamily: "'Cormorant Garamond', Georgia, serif" }}>
                         {ref.descricao}
                       </p>
                     </div>
