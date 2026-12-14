@@ -1183,9 +1183,12 @@ export function PersonagensPrythian({ onNavigate }) {
                   style={{
                     position: 'relative',
                     display: 'block',
-                    // TAMANHO SÓ NESTE PAINEL: base 90%/98% da altura x "escalaPainel" do personagem (1 = padrão)
-                    height: `${(hover ? 98 : 90) * (p.escalaPainel || 1)}%`,
-                    maxWidth: 'none',
+                    // No Windows mantém o seu cálculo original; no tablet usa uma escala contida para o nome aparecer bem
+                    height: ehTablet
+                    ? `${(hover ? 84 : 78) * Math.min(p.escalaPainel || 1, 1.15)}%`
+                    : `${(hover ? 98 : 90) * (p.escalaPainel || 1)}%`,
+                    maxHeight: ehTablet ? '82%' : 'none',
+                    maxWidth: ehTablet ? '92%' : 'none',
                     objectFit: 'contain',
                     objectPosition: 'bottom center',
                     transform: `translateY(${p.descerPainel || 0}%)`, // desce a imagem só neste painel (% da altura dela)
@@ -1203,17 +1206,20 @@ export function PersonagensPrythian({ onNavigate }) {
                     left: 0,
                     right: 0,
                     bottom: 0,
-                    padding: '60px 12px 26px',
+                    zIndex: 10,
+                    padding: ehTablet ? '32px 8px 14px' : '60px 12px 26px',
                     textAlign: 'center',
-                    background: 'linear-gradient(to top, rgba(3, 1, 8, 0.92) 0%, rgba(3, 1, 8, 0.55) 50%, transparent 100%)',
+                    background: ehTablet
+                    ? 'linear-gradient(to top, rgba(3, 1, 8, 0.96) 0%, rgba(3, 1, 8, 0.72) 55%, transparent 100%)'
+                    : 'linear-gradient(to top, rgba(3, 1, 8, 0.92) 0%, rgba(3, 1, 8, 0.55) 50%, transparent 100%)',                    
                   }}
                 >
                   <div
                     style={{
                       fontFamily: "'Cinzel', serif",
                       fontWeight: 700,
-                      fontSize: '17px',
-                      letterSpacing: '3px',
+                      fontSize: ehTablet ? '13px' : '17px',
+                      letterSpacing: ehTablet ? '1.5px' : '3px',
                       color: '#ffffff',
                       textShadow: `0 0 20px ${p.corPrimaria}, 0 2px 10px #000`,
                     }}
@@ -1227,7 +1233,7 @@ export function PersonagensPrythian({ onNavigate }) {
                       fontSize: '12px',
                       letterSpacing: '2px',
                       color: p.corSecundaria,
-                      opacity: hover ? 1 : 0,
+                      opacity: ehTablet || hover ? 1 : 0,
                       transition: 'opacity 0.4s ease',
                     }}
                   >
@@ -1648,7 +1654,8 @@ export function PersonagensPrythian({ onNavigate }) {
                 <div
                   style={{
                     position: 'relative',
-                    height: '72vh', // Força a imagem a respeitar esta altura máxima no ecrã
+                    height: ehTablet ? '60vh' : '72vh', // Força a imagem a respeitar esta altura máxima no ecrã
+                    maxHeight: ehTablet ? '470px' : 'none',
                     display: 'flex',
                     justifyContent: 'center',
                     alignItems: 'flex-end',
@@ -1659,17 +1666,18 @@ export function PersonagensPrythian({ onNavigate }) {
                     src={personagemAtivo.imagemPng}
                     alt={personagemAtivo.nome}
                     style={{
-                      height: personagemAtivo.alturaImg,
-                      maxHeight: 
-                        personagemAtivo.id === 'feyre' || personagemAtivo.id === 'rhysand' || personagemAtivo.id === 'miriam' || personagemAtivo.id === 'jurian' || personagemAtivo.id === 'vassa' || personagemAtivo.id === 'reidehybern' || personagemAtivo.id === 'kallias' || personagemAtivo.id === 'suriel' || personagemAtivo.id === 'lucien' || personagemAtivo.id === 'beron' || personagemAtivo.id === 'tarquin' || personagemAtivo.id === 'thesan'|| personagemAtivo.id === 'helion' || personagemAtivo.id === 'eris' || personagemAtivo.id === 'azriel' || personagemAtivo.id === 'gwyn' || personagemAtivo.id === 'emerie' || personagemAtivo.id === 'entalhador' || personagemAtivo.id === 'stryga' || personagemAtivo.id === 'nestha' || personagemAtivo.id === 'cassian' || personagemAtivo.id === 'tamlin' || personagemAtivo.id === 'elain' || personagemAtivo.id === 'amarantha'
+                      height: ehTablet ? '100%' : personagemAtivo.alturaImg,
+                      maxHeight: ehTablet
+                      ? '100%'
+                        : personagemAtivo.id === 'feyre' || personagemAtivo.id === 'rhysand' || personagemAtivo.id === 'miriam' || personagemAtivo.id === 'jurian' || personagemAtivo.id === 'vassa' || personagemAtivo.id === 'reidehybern' || personagemAtivo.id === 'kallias' || personagemAtivo.id === 'suriel' || personagemAtivo.id === 'lucien' || personagemAtivo.id === 'beron' || personagemAtivo.id === 'tarquin' || personagemAtivo.id === 'thesan'|| personagemAtivo.id === 'helion' || personagemAtivo.id === 'eris' || personagemAtivo.id === 'azriel' || personagemAtivo.id === 'gwyn' || personagemAtivo.id === 'emerie' || personagemAtivo.id === 'entalhador' || personagemAtivo.id === 'stryga' || personagemAtivo.id === 'nestha' || personagemAtivo.id === 'cassian' || personagemAtivo.id === 'tamlin' || personagemAtivo.id === 'elain' || personagemAtivo.id === 'amarantha'
                           ? '1350px' // <--- Altura generosa para a Feyre, Nestha, Elain e Azriel ficarem bem grandes
                           : '1350px',
                       width: 'auto',
                       objectFit: 'contain',
                       objectPosition: 'bottom center',
                       position: 'relative', // <--- sem isto o "bottom" abaixo não faz nada
-                      bottom: personagemAtivo.posicaoBottom,
-                      transform: `translateY(${personagemAtivo.descerImg || 0}%)`, // desce a imagem proporcionalmente ao tamanho dela
+                      bottom: ehTablet ? '0px' : personagemAtivo.posicaoBottom,
+                      transform: ehTablet ? 'none' : `translateY(${personagemAtivo.descerImg || 0}%)`,
                       filter: `drop-shadow(0 25px 45px rgba(0,0,0,0.95)) drop-shadow(0 0 35px ${personagemAtivo.corPrimaria}88)`,
                     }}
                   />
