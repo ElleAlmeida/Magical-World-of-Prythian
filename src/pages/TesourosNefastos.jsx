@@ -5,11 +5,7 @@ import mascaraImg from '/assets/Mascara.png';
 import atroadoraImg from '/assets/Atroadora.png';
 import coroaImg from '/assets/Coroa.png';
 import harpaImg from '/assets/Harpa.png';
-// Quando tiver as outras imagens, adicione aqui, por exemplo:
-// import livroImg from '/assets/LivroRespiracoes.png';
-// import mascaraImg from '/assets/Mascara.png';
-// import ouroborosImg from '/assets/Ouroboros.png';
-// import harpaImg from '/assets/Harpa.png';
+import { useIsMobile } from '../hooks/useMediaQuery';
 
 const fonteTitulo = "'Cinzel', serif";
 const fonteTexto = "'Cormorant Garamond', serif";
@@ -123,11 +119,11 @@ const tesourosData = [
   {
     id: 'caldeirao', numero: 'I', nome: 'O CALDEIRÃO', apelido: '✦ A ORIGEM DE TODA A MAGIA ✦',
     cor: '#a78bfa', corSec: '#38bdf8',
-    imagem: caldeiraoImg, escala: 1, escalaPagina: 1.35, 
+    imagem: caldeiraoImg, escala: 1, escalaPagina: 1.35,
     descricao: 'Forjado antes de existir memória, o Caldeirão é a fonte primordial da magia de Prythian.',
     poder: 'Remodelar corpos, dons e destinos.', relacao: 'Reivindicado pelo Rei de Hybern.',
   },
-    {
+  {
     id: 'atroadora', numero: 'II', nome: 'ATROADORA • GWASSEG', apelido: '✦ A ESPADA FORJADA PELA SENHORA DA MORTE ✦',
     cor: '#cbd5e1', corSec: '#7dd3fc',
     imagem: atroadoraImg, escala: 1, escalaPagina: 1.25,
@@ -138,11 +134,11 @@ const tesourosData = [
   {
     id: 'mascara', numero: 'III', nome: 'A MÁSCARA', apelido: '✦ MÁSCARA DA MORTE ✦',
     cor: '#f87171', corSec: '#fbbf24',
-    imagem: mascaraImg, escala: 1,  escalaPagina: 1.35,
+    imagem: mascaraImg, escala: 1, escalaPagina: 1.35,
     descricao: 'Moldada a partir do rosto de um rei há muito tempo esquecido. Quem a veste pode invocar os mortos, comandá-los para que marchem de acordo com a sua vontade',
     poder: 'Invocar os Mortos.', relacao: 'Peça temida por todas as cortes.',
   },
-    {
+  {
     id: 'coroa', numero: 'IV', nome: 'A COROA', apelido: '✦ O PESO DO PODER ✦',
     cor: '#fbbf24', corSec: '#fde68a',
     imagem: coroaImg, escala: 1, escalaPagina: 1.35,
@@ -150,11 +146,10 @@ const tesourosData = [
     poder: 'Pode obrigar os inimigos a fazer sua vontade.',
     relacao: 'Cobiçada por Briallyn.',
   },
- 
   {
     id: 'harpa', numero: 'V', nome: 'A HARPA', apelido: '✦ ABRIDORA DE PORTAS ✦',
     cor: '#7dd3fc', corSec: '#e0f2fe',
-    imagem: harpaImg, escala: 1,  escalaPagina: 1.25,
+    imagem: harpaImg, escala: 1, escalaPagina: 1.25,
     descricao: 'Pode abrir qualquer porta, física ou não.',
     poder: 'Pode abrir portas entre mundos.', relacao: 'Temida por todas as cortes.',
   },
@@ -164,12 +159,13 @@ const tesourosData = [
    PÁGINA
    ========================================================= */
 export function TesourosNefastos({ onNavigate }) {
+  const isMobile = useIsMobile();
   const [ativoId, setAtivoId] = useState(null);
   const [hoverId, setHoverId] = useState(null);
   const ativo = tesourosData.find((t) => t.id === ativoId);
 
   return (
-    <div style={{ position: 'fixed', inset: 0, zIndex: 100, background: '#030108', color: '#f3e8ff', fontFamily: fonteTexto, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
+    <div style={{ position: 'fixed', inset: 0, height: '100dvh', zIndex: 100, background: '#030108', color: '#f3e8ff', fontFamily: fonteTexto, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
 
       {/* FUNDO DA PÁGINA DO TESOURO (cor do tesouro escolhido) */}
       {ativo && (
@@ -184,7 +180,7 @@ export function TesourosNefastos({ onNavigate }) {
 
       {/* TOPO */}
       <div
-        style={{ position: 'relative', padding: '24px 56px', fontFamily: fonteTitulo, letterSpacing: 2, fontSize: 13, cursor: 'pointer', color: 'rgba(216,180,254,0.9)' }}
+        style={{ position: 'relative', padding: isMobile ? '16px 20px' : '24px 56px', fontFamily: fonteTitulo, letterSpacing: 2, fontSize: 13, cursor: 'pointer', color: 'rgba(216,180,254,0.9)', zIndex: 5 }}
         onClick={() => (ativo ? setAtivoId(null) : onNavigate?.('welcome'))}
       >
         {ativo ? '◄ TESOUROS' : '◄ INÍCIO'}
@@ -192,9 +188,16 @@ export function TesourosNefastos({ onNavigate }) {
 
       {/* ============ TELA DIVIDIDA ============ */}
       {!ativo && (
-        <div style={{ position: 'relative', flex: 1, display: 'flex', minHeight: 0 }}>
+        <div
+          style={{
+            position: 'relative', flex: 1, display: 'flex', minHeight: 0,
+            flexDirection: isMobile ? 'column' : 'row',
+            overflowY: isMobile ? 'auto' : 'hidden',
+          }}
+        >
           {tesourosData.map((t) => {
-            const hover = hoverId === t.id;
+            // no celular/tablet de toque não usamos o efeito de hover
+            const hover = !isMobile && hoverId === t.id;
             return (
               <div
                 key={t.id}
@@ -203,14 +206,16 @@ export function TesourosNefastos({ onNavigate }) {
                 onClick={() => setAtivoId(t.id)}
                 style={{
                   position: 'relative', overflow: 'hidden', cursor: 'pointer',
-                  flex: hover ? 1.8 : 1, transition: 'flex 0.5s ease',
+                  flex: isMobile ? '0 0 38dvh' : (hover ? 1.8 : 1),
+                  transition: 'flex 0.5s ease',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  borderRight: '1px solid rgba(196,181,253,0.18)',
+                  borderRight: isMobile ? 'none' : '1px solid rgba(196,181,253,0.18)',
+                  borderBottom: isMobile ? '1px solid rgba(196,181,253,0.18)' : 'none',
                 }}
               >
-                <FundoBrilhante cor={t.cor} corSec={t.corSec} intensidade={hover ? 1 : 0.55} qtd={14} />
+                <FundoBrilhante cor={t.cor} corSec={t.corSec} intensidade={hover || isMobile ? 1 : 0.55} qtd={14} />
 
-                <ImagemTesouro t={t} altura={hover ? '68vh' : '60vh'} />
+                <ImagemTesouro t={t} altura={isMobile ? '24dvh' : (hover ? '68vh' : '60vh')} />
 
                 {/* NOME POR CIMA DA IMAGEM */}
                 <div
@@ -221,10 +226,10 @@ export function TesourosNefastos({ onNavigate }) {
                   }}
                 >
                   <div style={{ fontFamily: fonteTitulo, fontSize: 12, letterSpacing: 4, color: t.corSec }}>{t.numero}</div>
-                  <div style={{ fontFamily: fonteTitulo, fontWeight: 700, fontSize: 18, letterSpacing: 3, color: '#fff', textShadow: `0 0 20px ${t.cor}, 0 2px 10px #000` }}>
+                  <div style={{ fontFamily: fonteTitulo, fontWeight: 700, fontSize: isMobile ? 16 : 18, letterSpacing: 3, color: '#fff', textShadow: `0 0 20px ${t.cor}, 0 2px 10px #000` }}>
                     {t.nome}
                   </div>
-                  <div style={{ marginTop: 6, fontFamily: fonteTitulo, fontSize: 12, letterSpacing: 2, color: t.corSec, opacity: hover ? 1 : 0, transition: 'opacity 0.4s ease' }}>
+                  <div style={{ marginTop: 6, fontFamily: fonteTitulo, fontSize: 12, letterSpacing: 2, color: t.corSec, opacity: (hover || isMobile) ? 1 : 0, transition: 'opacity 0.4s ease' }}>
                     REVELAR ▸
                   </div>
                 </div>
@@ -236,21 +241,32 @@ export function TesourosNefastos({ onNavigate }) {
 
       {/* ============ PÁGINA DO TESOURO ============ */}
       {ativo && (
-        <div style={{ position: 'relative', flex: 1, display: 'flex', alignItems: 'center', padding: '0 56px', gap: 40, minHeight: 0 }}>
+        <div
+          style={{
+            position: 'relative', flex: 1, display: 'flex', minHeight: 0,
+            flexDirection: isMobile ? 'column-reverse' : 'row',
+            alignItems: isMobile ? 'stretch' : 'center',
+            padding: isMobile ? '0 20px 24px' : '0 56px',
+            gap: isMobile ? 20 : 40,
+            overflowY: isMobile ? 'auto' : 'visible',
+          }}
+        >
 
-          {/* TEXTO À ESQUERDA */}
+          {/* TEXTO À ESQUERDA (embaixo no celular) */}
           <motion.div
             key={ativo.id + '-texto'}
-            initial={{ opacity: 0, x: -40 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6 }}
+            initial={{ opacity: 0, x: isMobile ? 0 : -40, y: isMobile ? 30 : 0 }}
+            animate={{ opacity: 1, x: 0, y: 0 }}
+            transition={{ duration: 0.6 }}
             style={{
-              width: 420, flexShrink: 0, padding: '28px 30px', boxSizing: 'border-box',
+              width: isMobile ? '100%' : 420, flexShrink: 0, padding: '28px 30px', boxSizing: 'border-box',
               background: 'rgba(8, 3, 18, 0.72)', backdropFilter: 'blur(14px)',
               border: `1.5px solid ${ativo.cor}99`, borderRadius: 16,
               boxShadow: `0 10px 40px rgba(0,0,0,0.6), 0 0 35px ${ativo.cor}44`,
             }}
           >
             <div style={{ fontFamily: fonteTitulo, fontSize: 12, letterSpacing: 4, color: ativo.corSec }}>TESOURO {ativo.numero}</div>
-            <h1 style={{ fontFamily: fonteTitulo, fontSize: 30, letterSpacing: 4, color: '#fff', margin: '10px 0 8px', textShadow: `0 0 25px ${ativo.cor}` }}>{ativo.nome}</h1>
+            <h1 style={{ fontFamily: fonteTitulo, fontSize: 'clamp(22px, 5vw, 30px)', letterSpacing: 4, color: '#fff', margin: '10px 0 8px', textShadow: `0 0 25px ${ativo.cor}` }}>{ativo.nome}</h1>
             <div style={{ fontFamily: fonteTitulo, fontSize: 12, color: ativo.cor, marginBottom: 18 }}>{ativo.apelido}</div>
             <p style={{ fontSize: 19, lineHeight: 1.65 }}>{ativo.descricao}</p>
             <div style={{ color: ativo.cor, fontFamily: fonteTitulo, fontSize: 12, marginTop: 14 }}>PODER</div>
@@ -259,9 +275,15 @@ export function TesourosNefastos({ onNavigate }) {
             <div style={{ fontSize: 17 }}>{ativo.relacao}</div>
           </motion.div>
 
-          {/* TESOURO NO CENTRO */}
-          <div style={{ flex: 1, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
-            <ImagemTesouro t={ativo} altura="78vh" pagina />
+          {/* TESOURO NO CENTRO (em cima no celular) */}
+          <div
+            style={{
+              flex: isMobile ? '0 0 auto' : 1,
+              display: 'flex', justifyContent: 'center', alignItems: 'center',
+              paddingTop: isMobile ? 8 : 0,
+            }}
+          >
+            <ImagemTesouro t={ativo} altura={isMobile ? '36dvh' : '78vh'} pagina />
           </div>
         </div>
       )}

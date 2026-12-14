@@ -1,16 +1,20 @@
-import React from 'react';
-import { motion} from 'framer-motion';
+import React, { useMemo } from 'react';
+import { motion } from 'framer-motion';
 
 export function TelaParceriaLobby({ onNavigate }) {
-  
-  const estrelas = Array.from({ length: 110 }).map((_, i) => ({
-    id: i,
-    top: `${Math.random() * 100}%`,
-    left: `${Math.random() * 100}%`,
-    size: Math.random() * 3.5 + 1,
-    duration: Math.random() * 2 + 1,
-    delay: Math.random() * 2,
-  }));
+  // useMemo evita recriar as estrelas (e mudar a posição delas) a cada re-render
+  const estrelas = useMemo(
+    () =>
+      Array.from({ length: 110 }).map((_, i) => ({
+        id: i,
+        top: `${Math.random() * 100}%`,
+        left: `${Math.random() * 100}%`,
+        size: Math.random() * 3.5 + 1,
+        duration: Math.random() * 2 + 1,
+        delay: Math.random() * 2,
+      })),
+    []
+  );
 
   return (
     <div
@@ -18,8 +22,8 @@ export function TelaParceriaLobby({ onNavigate }) {
         position: 'absolute',
         top: 0,
         left: 0,
-        width: '100vw',
-        height: '100vh',
+        width: '100%',
+        height: '100dvh',
         backgroundColor: '#030107',
         backgroundImage: `linear-gradient(rgba(3, 1, 7, 0.75), rgba(5, 2, 15, 0.95)), url('/Noturna.jpg')`,
         backgroundSize: 'cover',
@@ -58,16 +62,16 @@ export function TelaParceriaLobby({ onNavigate }) {
 
       {/* Cabeçalho do Lobby */}
       <header style={{ textAlign: 'center', zIndex: 10, marginTop: '5px' }}>
-        <span style={{ fontSize: '11px', letterSpacing: '3px', fontFamily: "'Cinzel', serif", color: '#d8b4fe', fontWeight: '700', textTransform: 'uppercase' }}>
+        <span style={{ fontSize: 'clamp(9px, 1.8vw, 11px)', letterSpacing: '3px', fontFamily: "'Cinzel', serif", color: '#d8b4fe', fontWeight: '700', textTransform: 'uppercase' }}>
           ✦ Cartas Ancestrais de Prythian ✦
         </span>
-        <h1 style={{ fontSize: '30px', fontFamily: "'Cinzel Decorative', 'Cinzel', serif", color: '#ffffff', margin: '4px 0 0 0', textShadow: '0 0 25px rgba(168, 85, 247, 0.9)', letterSpacing: '2px' }}>
+        <h1 style={{ fontSize: 'clamp(22px, 5vw, 30px)', fontFamily: "'Cinzel Decorative', 'Cinzel', serif", color: '#ffffff', margin: '4px 0 0 0', textShadow: '0 0 25px rgba(168, 85, 247, 0.9)', letterSpacing: '2px' }}>
           O Teste de Parceria
         </h1>
       </header>
 
       {/* IMAGEM DOS BATBOYS TOCANDO O FUNDO */}
-      <div 
+      <div
         style={{
           position: 'absolute',
           bottom: 0,
@@ -81,17 +85,17 @@ export function TelaParceriaLobby({ onNavigate }) {
           pointerEvents: 'none',
         }}
       >
-        <motion.img 
+        <motion.img
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9 }}
-          src="/assets/BatBoys.png" 
-          alt="Guerreiros Illyrianos de Prythian" 
-          style={{ 
-            maxHeight: '120vh', 
+          src="/assets/BatBoys.png"
+          alt="Guerreiros Illyrianos de Prythian"
+          style={{
+            maxHeight: '85dvh',
             width: 'auto',
-            maxWidth: '900px',
-            objectFit: 'contain', 
+            maxWidth: 'min(900px, 100vw)',
+            objectFit: 'contain',
             display: 'block',
             filter: 'drop-shadow(0 0 45px rgba(168, 85, 247, 0.55)) drop-shadow(0 -20px 30px rgba(3,1,7,0.9))',
           }}
@@ -99,23 +103,24 @@ export function TelaParceriaLobby({ onNavigate }) {
       </div>
 
       {/* PAINEL INFERIOR COM TEXTO E BOTÕES SOBREPOSTOS */}
-      <footer 
-        style={{ 
-          width: '100%', 
+      <footer
+        style={{
+          width: '100%',
           maxWidth: '650px',
-          display: 'flex', 
-          flexDirection: 'column', 
-          alignItems: 'center', 
-          zIndex: 10, 
-          marginBottom: '15px', 
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          zIndex: 10,
+          marginBottom: '15px',
           gap: '10px',
           background: 'radial-gradient(circle, rgba(3, 1, 7, 0.88) 0%, rgba(3, 1, 7, 0.6) 70%, transparent 100%)',
           padding: '15px 20px',
+          boxSizing: 'border-box',
           borderRadius: '20px',
           backdropFilter: 'blur(3px)',
         }}
       >
-        <p style={{ fontSize: '14px', lineHeight: '1.4', color: 'rgba(233, 213, 255, 0.95)', margin: 0, textAlign: 'center', fontFamily: "'Cormorant Garamond', serif", textShadow: '0 2px 8px rgba(0,0,0,0.9)' }}>
+        <p style={{ fontSize: 'clamp(13px, 2.2vw, 14px)', lineHeight: '1.4', color: 'rgba(233, 213, 255, 0.95)', margin: 0, textAlign: 'center', fontFamily: "'Cormorant Garamond', serif", textShadow: '0 2px 8px rgba(0,0,0,0.9)' }}>
           As sombras sussurram e as estrelas alinharam-se. Responda às provações do Caldeirão e descubra qual alma em Prythian está eternamente ligada à sua.
         </p>
 
@@ -142,7 +147,7 @@ export function TelaParceriaLobby({ onNavigate }) {
           Iniciar Teste de Parceria
         </button>
 
-        <span 
+        <span
           onClick={() => onNavigate?.('welcome')}
           style={{ fontSize: '10px', letterSpacing: '2px', color: 'rgba(255, 255, 255, 0.65)', fontFamily: "'Cinzel', serif", cursor: 'pointer', textShadow: '0 2px 5px rgba(0,0,0,0.9)' }}
         >

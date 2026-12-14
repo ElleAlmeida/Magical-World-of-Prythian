@@ -2,8 +2,10 @@ import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import irmasArcheron from '/assets/IrmãsArcheron.png';
 import fundoQuiz from '/assets/FundoparaasirmãsArcheron.jpg';
+import { useIsMobile } from '../hooks/useMediaQuery';
 
 export function QuizPrythian({ onNavigate }) {
+  const isMobile = useIsMobile();
   const [bloqueado, setBloqueado] = useState(false);
   const [corteAnterior, setCorteAnterior] = useState('');
 
@@ -12,7 +14,6 @@ export function QuizPrythian({ onNavigate }) {
     const emailChave = usuarioSalvo?.email || usuarioSalvo?.nome || usuarioSalvo?.username;
 
     if (emailChave) {
-      // CORREÇÃO: Uso correto de crase (``) para interpolação da chave
       const corteFeita = localStorage.getItem(`corte_${emailChave}`);
       if (corteFeita) {
         try {
@@ -26,7 +27,6 @@ export function QuizPrythian({ onNavigate }) {
     }
   }, []);
 
-  
   // SE JÁ TIVER FEITO O TESTE, EXIBE A CAIXA ELEGANTE DE AVISO (SEM ENTRAR NO QUIZ)
   if (bloqueado) {
     return (
@@ -35,8 +35,8 @@ export function QuizPrythian({ onNavigate }) {
           position: 'absolute',
           top: 0,
           left: 0,
-          width: '100vw',
-          height: '100vh',
+          width: '100%',
+          height: '100dvh',
           background: 'radial-gradient(circle at 50% 15%, #230b45 0%, #0c031c 50%, #020005 100%)',
           display: 'flex',
           flexDirection: 'column',
@@ -45,6 +45,8 @@ export function QuizPrythian({ onNavigate }) {
           color: '#f3e8ff',
           fontFamily: "'Cormorant Garamond', serif",
           padding: '20px',
+          boxSizing: 'border-box',
+          overflowY: 'auto',
           zIndex: 100,
         }}
       >
@@ -56,7 +58,8 @@ export function QuizPrythian({ onNavigate }) {
             backdropFilter: 'blur(20px)',
             border: '2px solid rgba(192, 132, 252, 0.6)',
             borderRadius: '20px',
-            padding: '40px',
+            padding: 'clamp(24px, 5vw, 40px)',
+            boxSizing: 'border-box',
             textAlign: 'center',
             boxShadow: '0 30px 80px rgba(0,0,0,0.9), 0 0 40px rgba(168, 85, 247, 0.4)',
           }}
@@ -64,13 +67,13 @@ export function QuizPrythian({ onNavigate }) {
           <div style={{ fontSize: '12px', letterSpacing: '3px', color: '#c084fc', fontFamily: "'Cinzel', serif", marginBottom: '10px' }}>
             ✦ VEREDICTO JÁ SELADO ✦
           </div>
-          <h2 style={{ fontSize: '26px', color: '#ffffff', fontFamily: "'Cinzel', serif", marginBottom: '16px' }}>
+          <h2 style={{ fontSize: 'clamp(20px, 4.5vw, 26px)', color: '#ffffff', fontFamily: "'Cinzel', serif", marginBottom: '16px' }}>
             O Caldeirão não repete rituais
           </h2>
           <p style={{ fontSize: '17px', color: 'rgba(233, 213, 255, 0.9)', lineHeight: '1.6', marginBottom: '30px' }}>
             A tua alma já foi reivindicada pela <strong style={{ color: '#c084fc' }}>{corteAnterior}</strong>. O destino em Prythian é irrevogável e eterno.
           </p>
-          <div style={{ display: 'flex', gap: '14px', justifyContent: 'center' }}>
+          <div style={{ display: 'flex', gap: '14px', justifyContent: 'center', flexWrap: 'wrap' }}>
             <button
               onClick={() => onNavigate?.('perfil')}
               style={{
@@ -120,17 +123,18 @@ export function QuizPrythian({ onNavigate }) {
         position: 'absolute',
         top: 0,
         left: 0,
-        width: '100vw',
-        height: '100vh',
+        width: '100%',
+        height: '100dvh',
         background: `url(${fundoQuiz}) center/cover no-repeat`,
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
         color: '#f3e8ff',
         fontFamily: "'Cormorant Garamond', serif",
-        overflow: 'hidden',
+        overflowX: 'hidden',
+        overflowY: isMobile ? 'auto' : 'hidden',
         boxSizing: 'border-box',
-        padding: '32px 64px',
+        padding: 'clamp(16px, 4vw, 64px)',
         zIndex: 100,
       }}
     >
@@ -159,23 +163,25 @@ export function QuizPrythian({ onNavigate }) {
           VELARIS
         </div>
 
-        <nav
-          style={{
-            display: 'flex',
-            gap: '36px',
-            fontSize: '12px',
-            letterSpacing: '2.5px',
-            textTransform: 'uppercase',
-            color: '#ffffff',
-            fontFamily: "'Cinzel', serif",
-            fontWeight: '600',
-            textShadow: '0 2px 10px rgba(0,0,0,0.9)',
-          }}
-        >
-          <span style={{ cursor: 'pointer' }} onClick={() => onNavigate?.('cortes')}>Cortes</span>
-          <span style={{ cursor: 'pointer' }} onClick={() => onNavigate?.('personagens')}>Personagens</span>
-          <span style={{ cursor: 'pointer' }} onClick={() => onNavigate?.('universo')}>Universo</span>
-        </nav>
+        {!isMobile && (
+          <nav
+            style={{
+              display: 'flex',
+              gap: '36px',
+              fontSize: '12px',
+              letterSpacing: '2.5px',
+              textTransform: 'uppercase',
+              color: '#ffffff',
+              fontFamily: "'Cinzel', serif",
+              fontWeight: '600',
+              textShadow: '0 2px 10px rgba(0,0,0,0.9)',
+            }}
+          >
+            <span style={{ cursor: 'pointer' }} onClick={() => onNavigate?.('cortes')}>Cortes</span>
+            <span style={{ cursor: 'pointer' }} onClick={() => onNavigate?.('personagens')}>Personagens</span>
+            <span style={{ cursor: 'pointer' }} onClick={() => onNavigate?.('universo')}>Universo</span>
+          </nav>
+        )}
 
         <span
           onClick={() => onNavigate?.('welcome')}
@@ -211,13 +217,15 @@ export function QuizPrythian({ onNavigate }) {
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8 }}
           style={{
-            background: 'rgba(10, 5, 24, 0.78)', 
+            background: 'rgba(10, 5, 24, 0.78)',
             backdropFilter: 'blur(20px)',
             WebkitBackdropFilter: 'blur(20px)',
             border: '1px solid rgba(196, 181, 253, 0.35)',
             borderRadius: '24px',
-            padding: '50px',
+            padding: 'clamp(24px, 5vw, 50px)',
             maxWidth: '520px',
+            width: '100%',
+            boxSizing: 'border-box',
             boxShadow: '0 30px 60px rgba(0, 0, 0, 0.85), inset 0 0 25px rgba(168, 85, 247, 0.2)',
             zIndex: 25,
           }}
@@ -239,9 +247,9 @@ export function QuizPrythian({ onNavigate }) {
 
           <h1
             style={{
-              fontSize: '48px',
+              fontSize: 'clamp(28px, 6vw, 48px)',
               fontWeight: '700',
-              letterSpacing: '4px',
+              letterSpacing: 'clamp(2px, 0.8vw, 4px)',
               margin: '0 0 20px 0',
               color: '#ffffff',
               fontFamily: "'Cinzel Decorative', 'Cinzel', serif",
@@ -253,7 +261,7 @@ export function QuizPrythian({ onNavigate }) {
 
           <p
             style={{
-              fontSize: '17px',
+              fontSize: 'clamp(15px, 2.2vw, 17px)',
               lineHeight: '1.7',
               color: '#f3e8ff',
               marginBottom: '35px',
@@ -295,23 +303,25 @@ export function QuizPrythian({ onNavigate }) {
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{duration: 0.9 }}
+          transition={{ duration: 0.9 }}
           style={{
             position: 'absolute',
-            right: '-20px',
-            bottom: '-70px',
-            height: '110vh',
+            right: isMobile ? '-15%' : '-20px',
+            bottom: isMobile ? 0 : '-70px',
+            height: isMobile ? '70dvh' : '110dvh',
             display: 'flex',
             alignItems: 'flex-end',
+            opacity: isMobile ? 0.5 : 1,
             pointerEvents: 'none',
             zIndex: 15,
           }}
         >
           <img
-            src={irmasArcheron} 
+            src={irmasArcheron}
             alt="As Irmãs Archeron"
             style={{
               height: '100%',
+              maxWidth: '100vw',
               objectFit: 'contain',
               mixBlendMode: 'lighten',
               filter: 'drop-shadow(-20px 10px 30px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 35px rgba(168, 85, 247, 0.4))',
@@ -320,23 +330,25 @@ export function QuizPrythian({ onNavigate }) {
         </motion.div>
       </main>
 
-      <footer
-        style={{
-          position: 'relative',
-          zIndex: 20,
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          fontSize: '11px',
-          letterSpacing: '2px',
-          color: 'rgba(255, 255, 255, 0.75)',
-          fontFamily: "'Cinzel', serif",
-          textShadow: '0 2px 8px rgba(0,0,0,0.9)',
-        }}
-      >
-        <span>• PRYTHIAN INTERACTIVE EXPERIENCE •</span>
-        <span>SELECIONE COM SABEDORIA</span>
-      </footer>
+      {!isMobile && (
+        <footer
+          style={{
+            position: 'relative',
+            zIndex: 20,
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            fontSize: '11px',
+            letterSpacing: '2px',
+            color: 'rgba(255, 255, 255, 0.75)',
+            fontFamily: "'Cinzel', serif",
+            textShadow: '0 2px 8px rgba(0,0,0,0.9)',
+          }}
+        >
+          <span>• PRYTHIAN INTERACTIVE EXPERIENCE •</span>
+          <span>SELECIONE COM SABEDORIA</span>
+        </footer>
+      )}
     </div>
   );
 }
