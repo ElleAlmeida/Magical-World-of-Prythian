@@ -54,7 +54,7 @@ export const SABER_MAIS = {
     
     atosmarcantes: [
       'O Golpe Mortal no Rei de Hybern: No momento mais crítico da guerra final, quando o Rei de Hybern estava prestes a matar Nestha e Cassian, Elain surgiu das sombras em completo silêncio e cravou a adaga Reveladora da Verdade diretamente na garganta do tirano — permitindo que Nestha o decapitasse logo em seguida.',
-      '• A Descoberta de Vassa e o Despertar como Vidente: Ao superar o torpor pós-Caldeirão com a ajuda de Azriel, usou suas visões para revelar o paradeiro da rainha mortal amaldiçoada Vassa — uma descoberta decisiva que permitiu a Lucien encontrá-la e trazer reforços cruciais para a guerra.',
+      'A Descoberta de Vassa e o Despertar como Vidente: Ao superar o torpor pós-Caldeirão com a ajuda de Azriel, usou suas visões para revelar o paradeiro da rainha mortal amaldiçoada Vassa — uma descoberta decisiva que permitiu a Lucien encontrá-la e trazer reforços cruciais para a guerra.',
       '',
 
     ],
@@ -232,7 +232,7 @@ export const SABER_MAIS = {
     ],
     atosmarcantes: [
       'O Fim de Ianthe. Consumiu Ianthe e dois guardas de Hybern depois que Feyre os levou até a casa no Meio.',
-      '• Batalha Final. Caiu em combate aberto durante a guerra contra Hybern, abatida pelo Rei de Hybern e seus cães-naga.',
+      'Batalha Final. Caiu em combate aberto durante a guerra contra Hybern, abatida pelo Rei de Hybern e seus cães-naga.',
     ],
     vulnerabilidades: [
       'Fora da aparência que rouba de suas presas, Stryga perde o vigor com o tempo e assume feições secas, enrugadas, de tom acinzentado e olhos fundos. Também ficou restrita por eras ao espaço delimitado no Meio, tem ponto cego diante de tudo o que toca o Caldeirão e perdeu a vantagem defensiva da cabana ao encarar o Rei de Hybern e seus cães-naga em campo aberto.',

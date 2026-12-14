@@ -116,7 +116,7 @@ const detalhesCortes = {
   },
   Noturna: {
     titulo: 'CORTE NOTURNA',
-    bloco1: 'A sua alma pertence à grandiosidade da noite profunda e à luz cintilante das estrelas de Velaris - A Cidade de Luz Estrelas.',
+    bloco1: 'A sua alma pertence à grandiosidade da noite profunda e à luz cintilante das estrelas de Velaris - A Cidade de Luz Estelar.',
     bloco2: 'As suas escolhas demonstram uma mente estratégica, lealdade profunda à família e uma força inabalável protegida por camadas de mistério.',
     bloco3: 'Guarda os segredos mais profundos e move-se nas sombras para garantir a liberdade de quem ama.'
   },
@@ -431,7 +431,9 @@ if (jaFez) return null;
             <div style={{ display: 'flex', gap: '16px', marginTop: '15px', flexWrap: 'wrap', justifyContent: 'center' }}>
               <button
                 onClick={() => {
-                  const nome = prompt("Digite o seu nome completo para o certificado:", "Elle Ignacio");
+                 const usuarioSalvo = JSON.parse(localStorage.getItem('usuarioPrythian') || '{}');
+                 const nome = prompt("Digite o seu nome completo para o certificado:", usuarioSalvo?.nome || "");
+
                   if (nome) gerarCertificadoNovaAba(nome, dadosCorte.titulo);
                 }}
                 style={{

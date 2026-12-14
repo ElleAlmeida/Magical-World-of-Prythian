@@ -116,7 +116,7 @@ const personagensData = [
     id: 'elain',
     nome: 'ELAIN ARCHERON',
     apelidoMarcante: '✦ A VISONÁRIA ✦',
-    corteLocal: 'Corte Notruna • Cidade de Luz Estrelar - Velaris',
+    corteLocal: 'Corte Noturna • Cidade de Luz Estrelar - Velaris',
     biografia: 'Dotada de uma beleza etérea e de um dom místico para a vidência, Elain vê os fios do destino e sussurra verdades ocultas. Com um coração sensível e uma profunda ligação à terra, ela cultiva jardins de luz e flores mágicas.',
     corPrimaria: '#f472b6', 
     corSecundaria: '#fb7185', 
@@ -298,7 +298,7 @@ const personagensData = [
   },
    {
     id: 'lucien',
-    nome: 'LUCIEN VANSAYRE',
+    nome: 'LUCIEN VANSERRA',
     apelidoMarcante: '✦ O Embaixador • Olho de Fogo e Outono ✦',
     corteLocal: 'Corte Outonal • A Mansão e Bosques Dourados',
     biografia: 'Embaixador da Corte Outonal e mestre em diplomacia, Lucien carrega o poder do fogo, folhas outonais e um olho mecânico encantado. Entre lealdades divididas e um passado complexo, ele destaca-se pela sua astúcia, elegância e um coração resiliente.',
@@ -358,7 +358,7 @@ const personagensData = [
   },
    {
     id: 'eris',
-    nome: 'ERIS VANSAYRE',
+    nome: 'ERIS VANSERRA',
     apelidoMarcante: '✦ O Herdeiro de Fogo • Astúcia nas Sombras ✦',
     corteLocal: 'Corte Outonal • Salões de Poder e Intriga',
     biografia: 'O astuto e enigmático herdeiro da Corte Outonal. Por trás de uma fachada de frieza e cálculo político, Eris esconde uma mente brilhante, uma força letal com o fogo e segredos profundos que podem mudar o destino de Prythian.',
@@ -423,7 +423,7 @@ const personagensData = [
     nome: 'MIRYAM',
     apelidoMarcante: '✦ A CURANDEIRA REBELDE • ESPOSA DE DRAKON ✦',
     corteLocal: 'Terras Mortais • Legiões de Drakon',
-    biografia: 'Nascida escrava, meio-humana e meio-feérica, Miryam fez da cura a sua arma na guerra de há quinhentos anos. Curandeira dos rebeldes mortais e esposa de Drakon, voltou para lutar contra Hybern ao lado das legiões de Serafins.',
+    biografia: 'Nascida escrava, meio-humana e meio-feérica, Miryam fez da cura a sua arma na guerra de há quinhentos anos. Curandeira dos rebeldes mortais e parceira de Drakon, voltou para lutar contra Hybern ao lado das legiões de Serafins.',
     corPrimaria: '#fcd34d', // Dourado de trigo
     corSecundaria: '#f9a8d4', // Rosa dos lírios do corpete
     fundoImagem: '/assets/FundoMiriam.jpg', // <--- O vale dourado com cristais
@@ -484,7 +484,7 @@ const personagensData = [
   },
   {
     id: 'gwyn',
-    nome: 'GWYN BERTHIA',
+    nome: 'GWYN BERDARA',
     apelidoMarcante: '✦ A Sacerdotisa Valquíria • Luz nas Trevas ✦',
     corteLocal: 'Corte Noturna • A Biblioteca da Casa do Vento',
     biografia: 'Uma sacerdotisa da Biblioteca de Windhaven que encontrou na amizade com Nestha e Emerie a força para sarar as suas feridas e despertar o seu potencial como Valquíria. Doce, resiliente e dotada de uma agilidade impressionante.',
@@ -548,8 +548,8 @@ const personagensData = [
   {
     id: 'tarquin',
     nome: 'TARQUIN',
-    apelidoMarcante: '✦ Grão-Senhor da Corte Veranesca • Senhor das Marés ✦',
-    corteLocal: 'Corte Veranesca • O Palácio de Água e Sol',
+    apelidoMarcante: '✦ Grão-Senhor da Corte Estival • Senhor das Marés ✦',
+    corteLocal: 'Corte Estival • O Palácio de Água e Sol',
     biografia: 'O carismático e progressista Grão-Senhor da Corte Veranesca. Com um encanto natural, olhos magnéticos e total domínio sobre a água e as marés, Tarquin valoriza a liberdade, a justiça e a beleza vibrante do seu reino costeiro.',
     corPrimaria: '#0ea5e9', // Azul oceano profundo e cristalino
     corSecundaria: '#38bdf8', // Azul celeste brilhante
@@ -638,9 +638,9 @@ const personagensData = [
   {
     id: 'thesan',
     nome: 'THESAN',
-    apelidoMarcante: '✦ Grão-Senhor da Corte Diurna • O Curandeiro de Luz ✦',
-    corteLocal: 'Corte Diurna • O Templo de Dawn',
-    biografia: 'O bondoso e brilhante Grão-Senhor da Corte Diurna. Conhecido por sua sabedoria, empatia e pelo poder incomparável da luz solar curativa, Thesan governa com compaixão e uma graça magnética que inspira todo o seu povo.',
+    apelidoMarcante: '✦ Grão-Senhor da Corte Crepuscular • O Curandeiro de Luz ✦',
+    corteLocal: 'Corte Crepuscular • O Templo de Dawn',
+    biografia: 'O bondoso e brilhante Grão-Senhor da Corte Crepuscular. Conhecido por sua sabedoria, empatia e pelo poder incomparável da luz solar curativa, Thesan governa com compaixão e uma graça magnética que inspira todo o seu povo.',
     corPrimaria: '#f59e0b', // Dourado solar suave e acolhedor
     corSecundaria: '#fde047', // Brilho de sol radiante
     fundoImagem: fundoThesan,
@@ -666,7 +666,7 @@ const personagensData = [
     ],
   },{
     id: 'beron',
-    nome: 'BERON VANSAYRE',
+    nome: 'BERON VANSERRA',
     apelidoMarcante: '✦ Grão-Senhor da Corte Outonal • O Senhor das Chamas ✦',
     corteLocal: 'Corte Outonal • O Trono de Fogo e Folhas',
     biografia: 'O implacável e severo Grão-Senhor da Corte Outonal. Pai de Eris, Lucien e dos demais herdeiros, Beron comanda o seu reino com punho de ferro, astúcia política implacável e um poder ancestral ligado às chamas e ao outono.',
@@ -689,7 +689,7 @@ const personagensData = [
         descricao: 'Um governante durão e calculista que prioriza a sobrevivência e o poder da sua corte a todo o custo.',
       },
       {
-        titulo: 'Dinastia Vansayre',
+        titulo: 'Dinastia Vanserra',
         descricao: 'Cabeça de uma das famílias mais influentes e complexas de todo o continente de Prythian.',
       },
     ],
@@ -727,9 +727,9 @@ const personagensData = [
  {
     id: 'amarantha',
     nome: 'AMARANTHA',
-    apelidoMarcante: '✦ A Rainha Tirana • Grã Rainha de Under-the-Mountain ✦',
-    corteLocal: 'Under-the-Mountain • Trono Escarlate',
-    biografia: 'Uma criatura de crueldade requintada e poder implacável que subjugou as Sete Cortes e manteve Prythian sob um julgo de terror. Com eu reinado sádico com jogos pertubadores e terror psicológico, Amarantha personifica a tirania e a astúcia mais sombria.',
+    apelidoMarcante: '✦ A Rainha Tirana • Grã-Rainha de Sob a Montanha ✦',
+    corteLocal: 'Sob a Montanha• Trono Escarlate',
+    biografia: 'Uma criatura de crueldade requintada e poder implacável que subjugou as Sete Cortes e manteve Prythian sob um julgo de terror. Com seu reinado sádico com jogos pertubadores e terror psicológico, Amarantha personifica a tirania e a astúcia mais sombria.',
     corPrimaria: '#ef4444', 
     corSecundaria: '#b91c1c', 
     fundoImagem: fundoAmarantha,
@@ -758,7 +758,7 @@ const personagensData = [
     id: 'stryga',
     nome: 'STRYGA',
     apelidoMarcante: '✦ A Tecelã • A Anciã da Morte e do Sangue ✦',
-    corteLocal: 'As Ilhas Prisioneiras • Terras Ancestrais',
+    corteLocal: 'Meio • Terras Ancestrais',
     biografia: 'Uma das irmãs de sangue e morte mais antigas e temidas de todo o mundo. A Stryga possui uma força primordial insaciável e manipula magias ancestrais ligadas ao ciclo da vida, do sangue e ao destino dos mundos.',
     corPrimaria: '#eab308', // Dourado solar intenso
     corSecundaria: '#facc15', // Tom dourado brilhante
@@ -780,7 +780,7 @@ const personagensData = [
         descricao: 'Uma das entidades mais antigas do cosmos, possuindo uma resistência e poder físico devastadores.',
       },
       {
-        titulo: 'Surgida das Ilhas Prisioneiras',
+        titulo: 'Confinada no Meio',
         descricao: 'Guardadora de segredos esquecidos pelo tempo e de uma sabedoria letal que antecede a própria história das cortes.',
       },
     ],
@@ -819,7 +819,7 @@ const personagensData = [
  
   {
     id: 'dagdanebraghannag',
-    nome: 'DAGDAN & BRAGHANNAG',
+    nome: 'DAGDAN & BRANNAGH',
     apelidoMarcante: '✦ Os Gémeos de Hybern • Guerreiros Ancestrais ✦',
     corteLocal: 'Hybern • Terras do Norte e Domínio Sombrio',
     biografia: 'Os temidos irmãos gémeos de Hybern, conhecidos pela sua força brutal, astúcia letal e lealdade cega ao Rei de Hybern. Mestres em combate implacável e portadores de magias ancestrais escuras, representam uma das ameaças mais formidáveis nas guerras de Prythian.',
@@ -853,7 +853,7 @@ const personagensData = [
     nome: 'ENTALHADOR',
     apelidoMarcante: '✦ O Deus Esquecido • Guardião dos Segredos ✦',
     corteLocal: 'A Prisão • As Profundezas Ancestrais',
-    biografia: 'Entidade milenar aprisionada nas entranhas da Prisão, assumindo a aparência enganosa de um garoto de olhos violeta hipnotizantes.',
+    biografia: 'Entidade milenar aprisionada nas entranhas da Prisão, assumindo uma aparência para quem o vê.',
     corPrimaria: '#a855f7',
     corSecundaria: '#d8b4fe',
     fundoImagem: '/assets/FundoEntalhador.png',
@@ -874,7 +874,7 @@ const personagensData = [
     nome: 'SURIEL',
     apelidoMarcante: '✦ O Sábio das Sombras • Guardião de Verdades ✦',
     corteLocal: 'Prythian • Os Caminhos Ocultos e Pântanos',
-    biografia: 'Uma entidade ancestral envolta em mantos escuros que conhece todos os segredos, passados e futuros de Prythian. Embora a sua aparência aterrorize, o Suriel partilha verdades inestimáveis com aqueles que o tratam com respeito — e com quem lhe levam um bom chá.',
+    biografia: 'Uma entidade ancestral envolta em mantos escuros que conhece todos os segredos, passados e futuros de Prythian. Embora a sua aparência aterrorize, o Suriel partilha verdades inestimáveis com aqueles que o tratam com respeito — e com quem lhe oferece capas novas ou uma isca certa.',
     corPrimaria: '#94a3b8', // Prateado lunar / Cinza místico
     corSecundaria: '#e2e8f0', // Branco luar brilhante
     fundoImagem: fundoSuriel,
@@ -890,8 +890,8 @@ const personagensData = [
         descricao: 'Detém o conhecimento absoluto de segredos que ninguém mais consegue descobrir em todo o continente.',
       },
       {
-        titulo: 'Afeição por Chá',
-        descricao: 'Surpreendentemente, aprecia uma boa chávena de chá quente em troca de conselhos vitais.',
+        titulo: 'Afeição',
+        descricao: 'Surpreendentemente, aprecia capas novas e segredos antigos.',
       },
       {
         titulo: 'Protetor de Enigmas',

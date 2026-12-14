@@ -1016,7 +1016,7 @@ export function PerfilUsuario({ usuario, onNavigate }) {
 
       const loreCortes = {
         'Corte Noturna': {
-          descricao: 'A Corte Noturna divide-se entre as montanhas escarpadas de Hewbane e a deslumbrante Velaris, a Cidade de Luz Estrelas. É guiada pela lealdade inabalável, proteção secreta e magia estelar.',
+          descricao: 'A Corte Noturna divide-se entre as montanhas escarpadas da Cidade Escavada e a deslumbrante Velaris, a Cidade de Luz Estelas. É guiada pela lealdade inabalável, proteção secreta e magia estelar.',
           poder: 'Magia mental avançada, furtividade nas sombras e conexão com a luz das estrelas.',
         },
         'Corte Primaveril': {
@@ -1301,7 +1301,7 @@ export function PerfilUsuario({ usuario, onNavigate }) {
         >
           {dadosPerfil?.temCorte && dadosPerfil?.temParceria
             ? '“O destino selou a sua ligação. A sua corte e o seu parceiro estão eternizados sob as estrelas de Velaris.”'
-            : '“O esu destino ainda está a ser tecido pelas estrelas. Completa os rituais do Caldeirão para selar a sua identidade.”'}
+            : '“O seu destino ainda está a ser tecido pelas estrelas. Completa os rituais do Caldeirão para selar a sua identidade.”'}
         </p>
       </div>
 
