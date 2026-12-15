@@ -117,6 +117,7 @@ export function WelcomePrythian({ usuario, onNavigate }) {
 
       {/* DIV DE FUNDO QUE ABRAÇA TODO O CONTEÚDO E APLICA O BLUR NO PRIMEIRO LOGIN */}
       <div
+        className="wp-raiz"
         style={{
           position: 'absolute',
           inset: 0,
@@ -182,10 +183,53 @@ export function WelcomePrythian({ usuario, onNavigate }) {
             0%, 100% { transform: scale(0.95); opacity: 0.7; }
             50% { transform: scale(1.08); opacity: 1; }
           }
+
+          /* Telas médias e grandes (tablet, notebook, Windows): menos espaço em cima,
+             para o menu não ficar "descido" */
+          @media (min-width: 768px) {
+            .wp-raiz { padding-top: clamp(10px, 1.6vh, 20px) !important; }
+          }
+
+          /* Desktop / Windows: menu centralizado exatamente na altura do cabeçalho */
+          @media (min-width: 1281px) {
+            .wp-nav {
+              top: 50% !important;
+              transform: translate(-50%, -50%) !important;
+            }
+          }
+
+          /* Tablet: menu sai do "absolute", ocupa o espaço entre o logo e o Início/Sair */
+          @media (min-width: 768px) and (max-width: 1280px) {
+            .wp-header {
+              flex-direction: row !important;
+              justify-content: space-between !important;
+              align-items: center !important;
+              gap: 20px !important;
+            }
+            .wp-nav {
+              position: static !important;
+              left: auto !important;
+              top: auto !important;
+              transform: none !important;
+              flex: 1 1 auto;
+              justify-content: center;
+              flex-wrap: wrap !important;
+              overflow-x: visible !important;
+              column-gap: 18px !important;
+              row-gap: 8px !important;
+              letter-spacing: 1.5px !important;
+              font-size: 11px !important;
+            }
+            .wp-acoes {
+              flex: 0 0 auto;
+              gap: 18px !important;
+            }
+          }
         `}</style>
 
         {/* MENU SUPERIOR */}
         <header
+          className="wp-header"
           style={{
             position: 'relative',
             zIndex: 30,
@@ -199,6 +243,7 @@ export function WelcomePrythian({ usuario, onNavigate }) {
           }}
         >
           <nav
+            className="wp-nav"
             style={{
               position: isMobile ? 'static' : 'absolute',
               left: isMobile ? 'auto' : '50%',
@@ -224,20 +269,13 @@ export function WelcomePrythian({ usuario, onNavigate }) {
             <span style={{ cursor: 'pointer' }} onClick={() => onNavigate?.('leitura')}>Leitura</span>
             <span style={{ cursor: 'pointer' }} onClick={() => onNavigate?.('perfil')}>Perfil</span>
           </nav>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '28px' }}>
+          <div className="wp-acoes" style={{ display: 'flex', alignItems: 'center', gap: '28px' }}>
             <span
               onClick={() => onNavigate?.('welcome')}
               style={{ fontSize: '13px', letterSpacing: '2px', color: 'rgba(216, 180, 254, 0.85)', cursor: 'pointer', fontFamily: "'Cinzel', serif", textTransform: 'uppercase', fontWeight: '600' }}
             >
               Início
             </span>
-
-            <div
-              onClick={() => onNavigate?.('login')}
-              style={{ fontSize: '13px', letterSpacing: '2px', color: '#e9d5ff', borderBottom: '1px solid rgba(196, 181, 253, 0.45)', paddingBottom: '3px', cursor: 'pointer', fontFamily: "'Cinzel', serif" }}
-            >
-              Sair
-            </div>
           </div>
         </header>
 
@@ -275,8 +313,8 @@ export function WelcomePrythian({ usuario, onNavigate }) {
               position: 'absolute',
               right: isMobile ? '-25%' : '-110px',
               bottom: isMobile ? '-40px' : '-140px',
-              width: isMobile ? '85vw' : 'min(640px, 45vw)',
-              height: isMobile ? '55dvh' : 'min(670px, 80dvh)',
+              width: isMobile ? '85vw' : 'min(800px, 55vw)',
+              height: isMobile ? '55dvh' : 'min(840px, 92dvh)',
               opacity: isMobile ? 0.45 : 1,
               zIndex: isMobile ? 5 : 15,
               pointerEvents: 'none',

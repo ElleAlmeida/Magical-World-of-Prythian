@@ -119,6 +119,7 @@ export function QuizPrythian({ onNavigate }) {
 
   return (
     <div
+      className="qz-raiz"
       style={{
         position: 'absolute',
         top: 0,
@@ -138,6 +139,26 @@ export function QuizPrythian({ onNavigate }) {
         zIndex: 100,
       }}
     >
+      <style>{`
+        /* Tablet, notebook e Windows: menos espaço em cima */
+        @media (min-width: 768px) {
+          .qz-raiz { padding-top: clamp(10px, 1.6vh, 20px) !important; }
+        }
+        /* Tablet */
+        @media (min-width: 768px) and (max-width: 1280px) {
+          .qz-raiz { overflow-y: auto !important; }
+          .qz-nav { gap: 22px !important; letter-spacing: 1.5px !important; }
+          .qz-card { max-width: 480px !important; padding: 32px 30px !important; }
+          .qz-imagem { height: 80dvh !important; right: -30px !important; bottom: 0 !important; opacity: 0.85 !important; }
+        }
+        /* Telas baixas (Windows com zoom/escala de 125% ou 150%) */
+        @media (min-width: 768px) and (max-height: 780px) {
+          .qz-card { padding: 28px 36px !important; }
+          .qz-titulo { font-size: clamp(26px, 3.4vw, 38px) !important; margin-bottom: 12px !important; }
+          .qz-texto { margin-bottom: 22px !important; line-height: 1.55 !important; }
+        }
+      `}</style>
+
       <header
         style={{
           position: 'relative',
@@ -165,6 +186,7 @@ export function QuizPrythian({ onNavigate }) {
 
         {!isMobile && (
           <nav
+            className="qz-nav"
             style={{
               display: 'flex',
               gap: '36px',
@@ -213,6 +235,7 @@ export function QuizPrythian({ onNavigate }) {
         }}
       >
         <motion.div
+          className="qz-card"
           initial={{ opacity: 0, x: -40 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8 }}
@@ -246,6 +269,7 @@ export function QuizPrythian({ onNavigate }) {
           </div>
 
           <h1
+            className="qz-titulo"
             style={{
               fontSize: 'clamp(28px, 6vw, 48px)',
               fontWeight: '700',
@@ -260,6 +284,7 @@ export function QuizPrythian({ onNavigate }) {
           </h1>
 
           <p
+            className="qz-texto"
             style={{
               fontSize: 'clamp(15px, 2.2vw, 17px)',
               lineHeight: '1.7',
@@ -301,6 +326,7 @@ export function QuizPrythian({ onNavigate }) {
         </motion.div>
 
         <motion.div
+          className="qz-imagem"
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.9 }}

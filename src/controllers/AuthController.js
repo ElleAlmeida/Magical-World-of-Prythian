@@ -1,132 +1,98 @@
-import { UsuarioDAO } from '../dao/UsuarioDAO';
-import { UsuarioModel } from '../models/UsuarioModel';
+import { supabase } from '../lib/supabase';
 
-// Perguntas que a pessoa pode escolher no cadastro
-export const PERGUNTAS_SECRETAS = [
-    'Qual o nome do seu primeiro animal de estimação?',
-    'Em que cidade você nasceu?',
-    'Qual o nome da sua melhor amiga ou do seu melhor amigo de infância?',
-    'Qual o seu livro favorito?',
-    'Qual era o nome da sua escola primária?',
-];
+// Mantido por enquanto para o Login.jsx não quebrar; pode ser removido depois
+export const PERGUNTAS_SECRETAS = [];
 
-// Ignora maiúsculas, acentos e espaços extras: "  São Paulo " == "sao paulo"
-const normalizar = (texto) =>
-    (texto || '')
-        .toString()
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .toLowerCase()
-        .trim()
-        .replace(/\s+/g, ' ');
-
-const MSG_SEM_RECUPERACAO =
-    'Esta conta foi criada antes da recuperação existir e não tem pergunta secreta. Crie uma nova conta ou peça ajuda ao administrador.';
+// Converte o usuário do Supabase para o formato que o site já usava
+const paraUsuario = (u) =>
+    u && {
+        id: u.id,
+        nome: u.user_metadata?.nome || '',
+        email: u.email,
+        corte: u.user_metadata?.corte || null,
+    };
 
 export class AuthController {
-    constructor() {
-        this.usuarioDAO = new UsuarioDAO();
+    async registrar({ nome, email, senha }) {
+    const emailLimpo = email?.trim();
+    const nomeLimpo = nome?.trim();
+
+    if (!nomeLimpo || !emailLimpo || !senha) {
+        throw new Error('Preencha todos os campos para atravessar a Muralha.');
+    }
+    if (senha.length < 6) {
+        throw new Error('Sua palavra-passe mágica precisa ter pelo menos 6 caracteres.');
     }
 
-    async registrar({ nome, email, senha, perguntaSecreta, respostaSecreta }) {
-        if (!nome || !email || !senha) {
-            throw new Error('Preencha todos os campos para atravessar a Muralha.');
-        }
+    const { data, error } = await supabase.auth.signUp({
+        email: emailLimpo,
+        password: senha,
+        options: { data: { nome: nomeLimpo, corte: null } },
+    });
 
-        if (senha.length < 6) {
-            throw new Error('Sua palavra-passe mágica precisa ter pelo menos 6 caracteres.');
-        }
-
-        if (!perguntaSecreta || normalizar(respostaSecreta).length < 2) {
-            throw new Error('Escolha uma pergunta secreta e responda: ela serve para recuperar o seu acesso.');
-        }
-
-        const usuarioExistente = await this.usuarioDAO.buscarPorEmail(email);
-        if (usuarioExistente) {
+    if (error) {
+        if (/already|registered/i.test(error.message)) {
             throw new Error('Este e-mail já está cadastrado nos arquivos de Velaris.');
         }
+        throw new Error(error.message);
+    }
+    return paraUsuario(data.user);
+}
 
-        const novoUsuario = new UsuarioModel({
-            nome,
-            email,
-            senha,
-            perguntaSecreta,
-            respostaSecreta: normalizar(respostaSecreta),
-        });
-        return await this.usuarioDAO.inserir(novoUsuario);
+async autenticar({ email, senha }) {
+    const emailLimpo = email?.trim();
+
+    if (!emailLimpo || !senha) {
+        throw new Error('Preencha o e-mail e a palavra-passe.');
     }
 
-    async autenticar({ email, senha }) {
-        if (!email || !senha) {
-            throw new Error('Preencha o e-mail e a palavra-passe.');
-        }
+    const { data, error } = await supabase.auth.signInWithPassword({
+        email: emailLimpo,
+        password: senha,
+    });
 
-        const usuario = await this.usuarioDAO.buscarPorEmail(email);
-        if (!usuario || usuario.senha !== senha) {
-            throw new Error('Credenciais inválidas. Os guardas da Corte negaram o acesso.');
-        }
+    if (error) {
+        console.error('Erro login Supabase:', error.message);
+        throw new Error('Credenciais inválidas. Os guardas da Corte negaram o acesso.');
+    }
+    return paraUsuario(data.user);
+}
+   
 
-        return usuario;
+    // Usuário que já está logado (a sessão fica guardada pelo próprio Supabase)
+    async obterUsuarioAtual() {
+        const { data } = await supabase.auth.getUser();
+        return paraUsuario(data?.user);
     }
 
-    // ---------- RECUPERAÇÃO ----------
+    async sair() {
+        await supabase.auth.signOut();
+    }
 
-    // Esqueci a senha, passo 1: descobre a pergunta secreta pelo e-mail
-    async buscarPerguntaPorEmail(email) {
+    // Salva a corte escolhida no perfil da conta (vale em qualquer dispositivo)
+    async atualizarCorte(corte) {
+        const { data, error } = await supabase.auth.updateUser({ data: { corte } });
+        if (error) throw new Error(error.message);
+        return paraUsuario(data.user);
+    }
+
+    // Esqueci a senha: o Supabase envia um link para o e-mail
+    async enviarLinkRecuperacao(email) {
         if (!email) throw new Error('Informe o e-mail da sua conta.');
-
-        const usuario = await this.usuarioDAO.buscarPorEmail(email);
-        if (!usuario) throw new Error('Nenhuma conta foi encontrada com este e-mail.');
-        if (!usuario.perguntaSecreta) throw new Error(MSG_SEM_RECUPERACAO);
-
-        return usuario.perguntaSecreta;
-    }
-
-    // Esqueci a senha, passo 2: confere a resposta e grava a senha nova
-    async redefinirSenha({ email, resposta, novaSenha }) {
-        const usuario = await this.usuarioDAO.buscarPorEmail(email || '');
-        if (!usuario || !usuario.perguntaSecreta) {
-            throw new Error('Não foi possível redefinir a senha desta conta.');
-        }
-
-        if (normalizar(resposta) !== usuario.respostaSecreta) {
-            throw new Error('A resposta secreta não confere. Tente novamente.');
-        }
-
-        if (!novaSenha || novaSenha.length < 6) {
-            throw new Error('A nova palavra-passe precisa ter pelo menos 6 caracteres.');
-        }
-
-        await this.usuarioDAO.atualizar(usuario.id, { senha: novaSenha });
+        const { error } = await supabase.auth.resetPasswordForEmail(email, {
+            redirectTo: `${window.location.origin}/redefinir-senha`,
+        });
+        if (error) throw new Error(error.message);
         return true;
     }
 
-    // Esqueci o e-mail, passo 1: descobre a pergunta pelo nome
-    async buscarPerguntaPorNome(nome) {
-        if (!normalizar(nome)) throw new Error('Informe o nome que usou no cadastro.');
-
-        const todos = await this.usuarioDAO.listarTodos();
-        const encontrados = todos.filter((u) => normalizar(u.nome) === normalizar(nome));
-
-        if (encontrados.length === 0) throw new Error('Nenhuma conta foi encontrada com este nome.');
-
-        const comPergunta = encontrados.find((u) => u.perguntaSecreta);
-        if (!comPergunta) throw new Error(MSG_SEM_RECUPERACAO);
-
-        return comPergunta.perguntaSecreta;
-    }
-
-    // Esqueci o e-mail, passo 2: confere a resposta e devolve o e-mail da conta
-    async recuperarEmail({ nome, resposta }) {
-        const todos = await this.usuarioDAO.listarTodos();
-        const dono = todos.find(
-            (u) =>
-                normalizar(u.nome) === normalizar(nome) &&
-                u.perguntaSecreta &&
-                u.respostaSecreta === normalizar(resposta)
-        );
-
-        if (!dono) throw new Error('A resposta secreta não confere. Tente novamente.');
-        return dono.email;
+    // Tela que abre pelo link do e-mail, para gravar a senha nova
+    async redefinirSenha(novaSenha) {
+        if (!novaSenha || novaSenha.length < 6) {
+            throw new Error('A nova palavra-passe precisa ter pelo menos 6 caracteres.');
+        }
+        const { error } = await supabase.auth.updateUser({ password: novaSenha });
+        if (error) throw new Error(error.message);
+        return true;
     }
 }

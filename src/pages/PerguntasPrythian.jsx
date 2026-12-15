@@ -294,8 +294,8 @@ if (jaFez) return null;
           position: 'absolute',
           top: 0,
           left: 0,
-          width: '100vw',
-          height: '100vh',
+          width: '100%',
+          height: '100dvh',
           backgroundImage: `linear-gradient(rgba(5, 2, 15, 0.82), rgba(5, 2, 15, 0.95)), url(${fundoRevelacao})`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
@@ -333,8 +333,8 @@ if (jaFez) return null;
         <section
           style={{
             width: '100%',
-            height: '100vh',
-            minHeight: '100vh',
+            height: '100dvh',
+            minHeight: '100dvh',
             display: 'flex',
             flexDirection: 'column',
             justifyContent: 'center',
@@ -356,6 +356,7 @@ if (jaFez) return null;
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.8, delay: 0.2 }}
+              className="pp-pill"
               style={{
                 position: 'relative',
                 border: '2px solid rgba(192, 132, 252, 0.95)',
@@ -367,7 +368,7 @@ if (jaFez) return null;
                 zIndex: 2,
               }}
             >
-              <h1 style={{ fontSize: '48px', fontFamily: "'Cinzel Decorative', 'Cinzel', serif", color: '#ffffff', margin: 0, textShadow: '0 0 35px rgba(216, 180, 254, 1), 0 0 15px #a855f7', letterSpacing: '4px', textAlign: 'center', fontWeight: '700' }}>
+              <h1 className="pp-corte-h1" style={{ fontSize: '48px', fontFamily: "'Cinzel Decorative', 'Cinzel', serif", color: '#ffffff', margin: 0, textShadow: '0 0 35px rgba(216, 180, 254, 1), 0 0 15px #a855f7', letterSpacing: '4px', textAlign: 'center', fontWeight: '700' }}>
                 {dadosCorte.titulo}
               </h1>
             </motion.div>
@@ -382,7 +383,7 @@ if (jaFez) return null;
         <section
           style={{
             width: '100%',
-            minHeight: '100vh',
+            minHeight: '100dvh',
             display: 'flex',
             flexDirection: 'column',
             justifyContent: 'center',
@@ -482,12 +483,13 @@ if (jaFez) return null;
 
   return (
     <div
+      className="pp-raiz"
       style={{
         position: 'absolute',
         top: 0,
         left: 0,
-        width: '100vw',
-        height: '100vh',
+        width: '100%',
+        height: '100dvh',
         backgroundImage: `linear-gradient(rgba(5, 2, 15, 0.85), rgba(5, 2, 15, 0.95)), url(${fundoQuiz})`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
@@ -521,6 +523,28 @@ if (jaFez) return null;
         />
       ))}
 
+      <style>{`
+        /* Tablet, notebook e Windows: menos espaço em cima */
+        @media (min-width: 768px) {
+          .pp-raiz { padding-top: clamp(12px, 2vh, 24px) !important; }
+        }
+        /* Tablet */
+        @media (min-width: 768px) and (max-width: 1280px) {
+          .pp-raiz { overflow-y: auto !important; }
+          .pp-card { padding: 32px 36px !important; max-width: 820px !important; }
+          .pp-pergunta { font-size: 22px !important; }
+          .pp-opcao { font-size: 16px !important; }
+          .pp-grid { gap: 14px !important; }
+          .pp-pill { padding: 22px 44px !important; max-width: 92vw; box-sizing: border-box; }
+          .pp-corte-h1 { font-size: clamp(26px, 4.4vw, 40px) !important; letter-spacing: 3px !important; }
+        }
+        /* Telas baixas (Windows com escala de 125% ou 150%) */
+        @media (min-width: 768px) and (max-height: 760px) {
+          .pp-raiz { overflow-y: auto !important; }
+          .pp-card { padding: 28px 36px !important; gap: 20px !important; }
+        }
+      `}</style>
+
       <header style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: '10px', zIndex: 2 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <span style={{ fontSize: '12px', letterSpacing: '2.5px', fontFamily: "'Cinzel', serif", color: '#d8b4fe', fontWeight: '700' }}>
@@ -543,6 +567,7 @@ if (jaFez) return null;
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.98, y: -15 }}
             transition={{ duration: 0.35 }}
+            className="pp-card"
             style={{
               background: 'rgba(18, 10, 42, 0.92)',
               backdropFilter: 'blur(25px)',
@@ -557,11 +582,11 @@ if (jaFez) return null;
               gap: '28px',
             }}
           >
-            <h2 style={{ textAlign: 'center', fontSize: '20px', fontFamily: "'Cinzel', serif", color: '#ffffff', lineHeight: '1.4', margin: 0 }}>
+            <h2 className="pp-pergunta" style={{ textAlign: 'center', fontSize: '20px', fontFamily: "'Cinzel', serif", color: '#ffffff', lineHeight: '1.4', margin: 0 }}>
               {questao.pergunta}
             </h2>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
+            <div className="pp-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
               {questao.opcoes.map((opcao) => {
                 const selecionado = opcaoSelecionada?.letra === opcao.letra;
                 return (
@@ -582,7 +607,7 @@ if (jaFez) return null;
                     <span style={{ width: '28px', height: '28px', minWidth: '28px', borderRadius: '50%', background: selecionado ? '#a855f7' : 'rgba(255,255,255,0.12)', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: "'Cinzel', serif", fontWeight: '700', fontSize: '12px' }}>
                       {opcao.letra}
                     </span>
-                    <span style={{ fontSize: '14px', color: '#f3e8ff', fontFamily: "system-ui, sans-serif" }}>
+                    <span className="pp-opcao" style={{ fontSize: '14px', color: '#f3e8ff', fontFamily: "system-ui, sans-serif" }}>
                       {opcao.texto}
                     </span>
                   </div>

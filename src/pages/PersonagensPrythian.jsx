@@ -19,6 +19,19 @@ import fundoKallias from '/assets/FundoKallias.png';
 import fundoBeron from '/assets/FundoBeron.png';
 import fundoReideHybern from '/assets/FundoReideHybern.png';
 
+// ============================================================================
+// COMO AJUSTAR A IMAGEM DE UM PERSONAGEM (cada um tem o seu próprio bloco abaixo)
+// Mexa só nos números do personagem que quer ajustar: os outros não mudam.
+//
+// PÁGINA DO PERSONAGEM (computador):    alturaImg · posicaoBottom · descerImg · topTitulo · moverXImg
+// PÁGINA DO PERSONAGEM (tablet/celular): alturaImgTablet · posicaoBottomTablet · descerImgTablet · topTituloTablet · moverXImgTablet
+// CARD DA SELEÇÃO (computador):          escalaPainel · descerPainel
+// CARD DA SELEÇÃO (tablet/celular):      escalaPainelTablet · descerPainelTablet
+// OPCIONAIS (se não existirem, usa o padrão):
+//   moverXImg / moverXImgTablet   → desloca a imagem na horizontal em px (negativo = esquerda)
+//   alturaCaixa / alturaCaixaTablet → altura da área da imagem (padrão 72vh / 74vh)
+//   alturaMaxImg                  → limite de altura da imagem (padrão 1350px)
+// ============================================================================
 const personagensData = [
   {
     id: 'rhysand',
@@ -33,8 +46,13 @@ const personagensData = [
     brilhoAura: 'radial-gradient(circle, rgba(192, 132, 252, 0.85) 0%, rgba(56, 189, 248, 0.4) 45%, transparent 75%)',
     imagemPng: '/assets/HighLordRhysand.png', // <--- Retrato do Rhysand
     alturaImg: '140%',
+    alturaImgTablet: '123%',
     posicaoBottom: '-60px',
+    posicaoBottomTablet: '-20px',
+    escalaPainelTablet: 0.74,
+    descerPainelTablet: 0,
     topTitulo: '-80px',
+    topTituloTablet: '-50px',
     tipoEfeito: 'estrelas_rhys', // <--- Ativa as estrelas brilhantes
     referencias: [
       {
@@ -50,6 +68,8 @@ const personagensData = [
         descricao: 'Liderança estratégica brilhante que garantiu a união de Prythian contra as trevas de Hybern.',
       },
     ],
+    // --- ajustes de tablet que faltavam (valores iguais aos que já eram usados) ---
+    descerImgTablet: 0,
   },
   {
     id: 'feyre',
@@ -63,9 +83,12 @@ const personagensData = [
     // AURA DE LUZ DE LUAR PRATEADA E RADIANTE
     brilhoAura: 'radial-gradient(circle, rgba(226, 232, 240, 0.9) 0%, rgba(147, 197, 253, 0.45) 45%, transparent 75%)',
     imagemPng: '/assets/Feyre.png', // <--- O retrato deslumbrante da Feyre
-    alturaImg: '130%',       // Altura generosa para destacar o vestido e os detalhes
+    alturaImg: '130%',
+    alturaImgTablet: '130%',       // Altura generosa para destacar o vestido e os detalhes
     posicaoBottom: '-60px',  // Alinhado perfeitamente ao fundo
     topTitulo: '-80px',
+    escalaPainelTablet: 0.74,
+    descerPainelTablet: 0,
     tipoEfeito: 'estrelas_rhys', // <--- Estrelas mágicas a cintilar pela tela
     referencias: [
       {
@@ -81,6 +104,10 @@ const personagensData = [
         descricao: 'Liderança justa, feroz e compassiva que protege a cidade estelar e une as cortes contra as maiores ameaças.',
       },
     ],
+    // --- ajustes de tablet que faltavam (valores iguais aos que já eram usados) ---
+    posicaoBottomTablet: '-60px',
+    descerImgTablet: 0,
+    topTituloTablet: '-50px',
   },
   {
     id: 'nestha',
@@ -95,9 +122,12 @@ const personagensData = [
     imagemPng: '/assets/PersonagemLadyofDeath.png',
     // PROPORÇÕES INDIVIDUAIS DA NESTHA
     alturaImg: '150%',       // <--- Podes aumentar livremente aqui
-    posicaoBottom: '-120px', 
+    posicaoBottom: '-120px',
+    alturaImgTablet: '140%', 
     escalaPainel: 1, // <--- Toca o fundo
-    topTitulo: '-80px',        // <--- Posição individual do nome no topo
+    topTitulo: '-80px',
+    escalaPainelTablet: 0.74,
+    descerPainelTablet: 0,        // <--- Posição individual do nome no topo
     referencias: [
       {
         titulo: 'CHAMAS PRATEADAS',
@@ -112,6 +142,10 @@ const personagensData = [
         descricao: 'Possui uma conexão instintiva e profunda com os objetos antigos do Tesouro Dread, manipulando o espaço, o tempo e os mortos.',
       },
     ],
+    // --- ajustes de tablet que faltavam (valores iguais aos que já eram usados) ---
+    posicaoBottomTablet: '-120px',
+    descerImgTablet: 0,
+    topTituloTablet: '-50px',
   },
   {
     id: 'elain',
@@ -127,7 +161,9 @@ const personagensData = [
     // PROPORÇÕES INDIVIDUAIS DA ELAIN
     alturaImg: '145%',       // <--- Podes aumentar livremente aqui
     posicaoBottom: '-80px',  // <--- Toca o fundo
-    topTitulo: '-80px',        // <--- Posição individual do nome no topo
+    topTitulo: '-80px',
+    escalaPainelTablet: 0.74,
+    descerPainelTablet: 0,        // <--- Posição individual do nome no topo
     referencias: [
       {
         titulo: 'Dom da Vidência',
@@ -138,6 +174,11 @@ const personagensData = [
         descricao: 'Sob a sua aparente delicadeza reside a coragem silenciosa de uma vidente que surpreende até os Grão-Senhores.',
       },
     ],
+    // --- ajustes de tablet que faltavam (valores iguais aos que já eram usados) ---
+    alturaImgTablet: '123%',
+    posicaoBottomTablet: '0px',
+    descerImgTablet: 0,
+    topTituloTablet: '-50px',
   },
   {
     id: 'azriel',
@@ -151,11 +192,15 @@ const personagensData = [
     // AURA DE LUZ AZULADA E CRISTALINA QUE COMBINA COM O FUNDO E A ARMADURA
    brilhoAura: 'radial-gradient(circle, rgba(56, 189, 248, 0.85) 0%, rgba(14, 165, 233, 0.45) 50%, rgba(2, 132, 199, 0.15) 75%, transparent 90%)',
     imagemPng: '/assets/PersonagemAzriel.png', // <--- O retrato incrível do Azriel
-    alturaImg: '200%',       // <--- tamanho na página dele (pode aumentar: 170%, 190%...)
+    alturaImg: '200%',
+    alturaImgTablet: '190%',      // <--- tamanho na página dele (pode aumentar: 170%, 190%...)
     posicaoBottom: '0px',
+    posicaoBottomTablet: '-0px',
     descerImg: 25,           // <--- desce a imagem até tocar o fundo da tela (% da altura dela)
-    escalaPainel: 1.5,       // <--- tamanho só no painel da seleção
-    descerPainel: 19,        // <--- desce a imagem até tocar a base do painel (%)
+    escalaPainel:  1.5,       // <--- tamanho só no painel da seleção
+    escalaPainelTablet: 1.1,
+    descerPainel: 19,
+    descerPainelTablet: 20,        // <--- desce a imagem até tocar a base do painel (%)
     topTitulo: '-50px',
     tipoEfeito: 'estrelas_rhys', // Reutilizamos as estrelas/partículas brilhantes para combinar com a noite
     referencias: [
@@ -172,6 +217,9 @@ const personagensData = [
         descricao: 'Sob o seu exterior frio e implacável, carrega uma devoção feroz aos seus irmãos de armas e à paz de Velaris.',
       },
     ],
+    // --- ajustes de tablet que faltavam (valores iguais aos que já eram usados) ---
+    descerImgTablet: 25,
+    topTituloTablet: '-50px',
   },
    {
     id: 'cassian',
@@ -188,6 +236,12 @@ const personagensData = [
     alturaImg: '138%',       // Altura generosa para destacar o porte físico e as asas
     posicaoBottom: '-70px',  // Alinhado perfeitamente ao fundo
     topTitulo: '-50px',
+    topTituloTablet: '-50px',
+    alturaImgTablet: '120%',
+    moverXImgTablet: '10px',
+    posicaoBottomTablet: '-15px',
+    escalaPainelTablet: 0.74,
+    descerPainelTablet: 0,
     tipoEfeito: 'fagulhas_cassian', // <--- Ativa partículas de brasas/fagulhas quentes
     referencias: [
       {
@@ -219,6 +273,8 @@ const personagensData = [
     alturaImg: '130%',       // Altura generosa para destacar o retrato
     posicaoBottom: '-70px',  // Alinhado perfeitamente ao fundo
     topTitulo: '-70px',
+    escalaPainelTablet: 0.71,
+    descerPainelTablet: 0,
     tipoEfeito: 'estrelas_rhys', // <--- Estrelas mágicas a cintilar pela tela
     referencias: [
       {
@@ -234,6 +290,12 @@ const personagensData = [
         descricao: 'A alegria e a lealdade feroz que sustentam o núcleo mais íntimo da Corte Noturna de Velaris.',
       },
     ],
+    // --- ajustes de tablet que faltavam (valores iguais aos que já eram usados) ---
+    alturaImgTablet: '118%',
+    posicaoBottomTablet: '-15px',
+    descerImgTablet: 0,
+    topTituloTablet: '-50px',
+    moverXImgTablet: '20px',
   },
    {
     id: 'amren',
@@ -250,6 +312,8 @@ const personagensData = [
     alturaImg: '135%',       // Altura generosa para destacar o retrato
     posicaoBottom: '-70px',  // Alinhado perfeitamente ao fundo
     topTitulo: '-30px',
+    escalaPainelTablet: 0.74,
+    descerPainelTablet: 0,
     tipoEfeito: 'estrelas_rhys', // <--- Estrelas mágicas a cintilar pela tela
     referencias: [
       {
@@ -265,6 +329,10 @@ const personagensData = [
         descricao: 'A força implacável e o intelecto frio que protegem o núcleo da Corte Noturna com punho de ferro.',
       },
     ],
+    alturaImgTablet: '120%',
+    moverXImgTablet: '',
+    posicaoBottomTablet: '-15px',
+    topTituloTablet: '-50px',
   },
    {
     id: 'nualaecreweedin',
@@ -281,6 +349,8 @@ const personagensData = [
     alturaImg: '130%',       // Altura generosa para destacar o retrato duplo
     posicaoBottom: '-70px',  // Alinhado perfeitamente ao fundo
     topTitulo: '-50px',
+    escalaPainelTablet: 0.71,
+    descerPainelTablet: 0,
     tipoEfeito: 'estrelas_rhys', // <--- Reutiliza as estrelas brilhantes do Rhysand
     referencias: [
       {
@@ -296,6 +366,10 @@ const personagensData = [
         descricao: 'Apesar de serem espiãs letais nas sombras, possuem um lado caloroso e protetor — sendo essenciais para ajudar Elain Archeron a se adaptar à vida feérica por meio da amizade e da rotina tranquila na cozinha.',
       },
     ],
+    alturaImgTablet: '115%',
+    moverXImgTablet: '',
+    posicaoBottomTablet: '-15px',
+    topTituloTablet: '-50px',
   },
    {
     id: 'lucien',
@@ -311,6 +385,8 @@ const personagensData = [
     alturaImg: '135%',
     posicaoBottom: '-70px',
     topTitulo: '-80px',
+    escalaPainelTablet: 0.74,
+    descerPainelTablet: 0,
     tipoEfeito: 'fagulhas_cassian', // Reutiliza as fagulhas/partículas quentes que combinam perfeitamente com o outono
     referencias: [
       {
@@ -326,6 +402,10 @@ const personagensData = [
         descricao: 'Uma astúcia política incomparável para navegar entre as intrigas das Cortes de Prythian.',
       },
     ],
+    alturaImgTablet: '125%',
+    moverXImgTablet: '',
+    posicaoBottomTablet: '-15px',
+    topTituloTablet: '-50px',
   },
     {
     id: 'vassa',
@@ -341,6 +421,8 @@ const personagensData = [
     alturaImg: '135%',
     posicaoBottom: '-80px',
     topTitulo: '-50px',
+    escalaPainelTablet: 0.71,
+    descerPainelTablet: 0,
     tipoEfeito: 'fagulhas_cassian',
     referencias: [
       {
@@ -356,6 +438,10 @@ const personagensData = [
         descricao: 'Koschei lhe concedeu uma trégua temporária, que a deixa viver nas Terras Mortais, até o dia de voltar ao lago.',
       },
     ],
+    alturaImgTablet: '115%',
+    moverXImgTablet: '',
+    posicaoBottomTablet: '-15px',
+    topTituloTablet: '-50px',
   },
    {
     id: 'eris',
@@ -371,6 +457,8 @@ const personagensData = [
     alturaImg: '135%',
     posicaoBottom: '-70px',
     topTitulo: '-75px',
+    escalaPainelTablet: 0.70,
+    descerPainelTablet: 0,
     tipoEfeito: 'fagulhas_cassian', // Partículas de brasas e fagulhas de outono a envolvê-lo
     referencias: [
       {
@@ -386,6 +474,10 @@ const personagensData = [
         descricao: 'Um intelecto afiado que joga em vários tabuleiros para proteger os seus próprios desígnios.',
       },
     ],
+    alturaImgTablet: '115%',
+    moverXImgTablet: '',
+    posicaoBottomTablet: '-15px',
+    topTituloTablet: '-50px',
   },
     {
     id: 'jurian',
@@ -403,6 +495,8 @@ const personagensData = [
     // descerImg: 0,         // <--- se sobrar espaço embaixo
     // escalaPainel: 1,      // <--- tamanho só no painel da seleção
     topTitulo: '-75px',
+    escalaPainelTablet: 0.74,
+    descerPainelTablet: 0,
     tipoEfeito: 'polen',     // <--- partículas douradas, como os vaga-lumes da floresta
     referencias: [
       {
@@ -418,6 +512,10 @@ const personagensData = [
         descricao: 'Na batalha final, trouxe um exército humano para apoiar Rhysand contra Hybern.',
       },
     ],
+    alturaImgTablet: '120%',
+    moverXImgTablet: '',
+    posicaoBottomTablet: '-15px',
+    topTituloTablet: '-50px',
   },
     {
     id: 'miryam',
@@ -435,6 +533,8 @@ const personagensData = [
     // descerImg: 0,         // <--- se sobrar espaço embaixo
     // escalaPainel: 1,      // <--- tamanho só no painel da seleção
     topTitulo: '-80px',
+    escalaPainelTablet: 0.71,
+    descerPainelTablet: 0,
     tipoEfeito: 'polen',     // <--- partículas douradas, como as do fundo
     referencias: [
       {
@@ -450,6 +550,10 @@ const personagensData = [
         descricao: 'Ao lado do marido e das legiões de Serafins, voltou para lutar contra Hybern.',
       },
     ],
+    alturaImgTablet: '115%',
+    moverXImgTablet: '',
+    posicaoBottomTablet: '-15px',
+    topTituloTablet: '-50px',
   },
     {
     id: 'drakon',
@@ -467,6 +571,8 @@ const personagensData = [
     // descerImg: 0,         // <--- se sobrar espaço embaixo
     escalaPainel: 1.1,      // <--- tamanho só no painel da seleção (as asas são largas)
     topTitulo: '-80px',
+    escalaPainelTablet: 0.75,
+    descerPainelTablet: 0,
     tipoEfeito: 'estrelas_rhys', // <--- brilhos dourados, como a poeira do portal
     referencias: [
       {
@@ -482,6 +588,10 @@ const personagensData = [
         descricao: 'Governa, ao lado de Miryam, um refúgio escondido onde mortais e feéricos vivem juntos.',
       },
     ],
+    alturaImgTablet: '125%',
+    moverXImgTablet: '',
+    posicaoBottomTablet: '-15px',
+    topTituloTablet: '-50px',
   },
   {
     id: 'gwyn',
@@ -497,6 +607,8 @@ const personagensData = [
     alturaImg: '135%',
     posicaoBottom: '-70px',
     topTitulo: '-75px',
+    escalaPainelTablet: 0.72,
+    descerPainelTablet: 0,
     tipoEfeito: 'polen', // Luz de entardecer / partículas quentes
     referencias: [
       {
@@ -511,8 +623,14 @@ const personagensData = [
         titulo: 'Espírito Luminoso',
         descricao: 'Uma força interior inabalável que brilha mesmo após enfrentar os seus maiores medos e sombras.',
       },
+      
     ],
   
+    // --- ajustes de tablet que faltavam (valores iguais aos que já eram usados) ---
+    alturaImgTablet: '115%',
+    posicaoBottomTablet: '-15px',
+    descerImgTablet: 0,
+    topTituloTablet: '-50px',
   },
   {
     id: 'emerie',
@@ -529,7 +647,9 @@ const personagensData = [
     posicaoBottom: '-120px',
     topTitulo: '-60px',
     escalaPainel: 1.5,       // <--- tamanho só no painel da seleção
-    descerPainel: 19,        // <--- desce a imagem até tocar a base do painel (%)
+    descerPainel: 19,
+    escalaPainelTablet: 0.95,
+    descerPainelTablet: 10,        // <--- desce a imagem até tocar a base do painel (%)
     tipoEfeito: 'polen', // Partículas de luz de sol / pólen a lembrar a floresta dourada
     referencias: [
       {
@@ -545,6 +665,11 @@ const personagensData = [
         descricao: 'O laço profundo com Nestha e Gwyn que transformou sua dor em uma força imparável.',
       },
     ],
+    // --- ajustes de tablet que faltavam (valores iguais aos que já eram usados) ---
+    alturaImgTablet: '155%',
+    posicaoBottomTablet: '-120px',
+    descerImgTablet: 0,
+    topTituloTablet: '-50px',
   },
   {
     id: 'tarquin',
@@ -560,6 +685,8 @@ const personagensData = [
     alturaImg: '140%',
     posicaoBottom: '-80px',
     topTitulo: '-75px',
+    escalaPainelTablet: 0.74,
+    descerPainelTablet: 0,
     tipoEfeito: 'estrelas_rhys', // Partículas brilhantes e fluidas que combinam com a água e o clima sereno
     referencias: [
       {
@@ -575,6 +702,11 @@ const personagensData = [
         descricao: 'Uma presença contagiante e calorosa que inspira lealdade em aliados e admiradores.',
       },
     ],
+    // --- ajustes de tablet que faltavam (valores iguais aos que já eram usados) ---
+    alturaImgTablet: '130%',
+    posicaoBottomTablet: '-80px',
+    descerImgTablet: 0,
+    topTituloTablet: '-50px',
   },
   {
     id: 'tamlin',
@@ -590,6 +722,8 @@ const personagensData = [
     alturaImg: '145%',
     posicaoBottom: '-60px',
     topTitulo: '-50px',
+    escalaPainelTablet: 0.75,
+    descerPainelTablet: 0,
     tipoEfeito: 'polen',
     referencias: [
       {
@@ -605,6 +739,11 @@ const personagensData = [
         descricao: 'Rajadas de energia e força física descomunal capazes de destruir barreiras e subjugar oponentes.',
       },
     ],
+    // --- ajustes de tablet que faltavam (valores iguais aos que já eram usados) ---
+    alturaImgTablet: '135%',
+    posicaoBottomTablet: '-60px',
+    descerImgTablet: 0,
+    topTituloTablet: '-50px',
   },
   {
     id: 'helion',
@@ -620,6 +759,8 @@ const personagensData = [
     alturaImg: '140%',
     posicaoBottom: '-70px',
     topTitulo: '-60px',
+    escalaPainelTablet: 0.77,
+    descerPainelTablet: 0,
     tipoEfeito: 'polen', // Partículas de luz de sol brilhantes
     referencias: [
       {
@@ -635,6 +776,11 @@ const personagensData = [
         descricao: 'Detentor de bibliotecas e pergaminhos milenares com feitiços que moldaram o mundo.',
       },
     ],
+    // --- ajustes de tablet que faltavam (valores iguais aos que já eram usados) ---
+    alturaImgTablet: '140%',
+    posicaoBottomTablet: '-70px',
+    descerImgTablet: 0,
+    topTituloTablet: '-50px',
   },
   {
     id: 'thesan',
@@ -650,6 +796,8 @@ const personagensData = [
     alturaImg: '135%',
     posicaoBottom: '-70px',
     topTitulo: '-60px',
+    escalaPainelTablet: 0.74,
+    descerPainelTablet: 0,
     tipoEfeito: 'polen', // Partículas de luz de sol dourada
     referencias: [
       {
@@ -665,6 +813,11 @@ const personagensData = [
         descricao: 'Conexão profunda com os primeiros raios de sol e a renovação de todas as manhãs.',
       },
     ],
+    // --- ajustes de tablet que faltavam (valores iguais aos que já eram usados) ---
+    alturaImgTablet: '135%',
+    posicaoBottomTablet: '-70px',
+    descerImgTablet: 0,
+    topTituloTablet: '-50px',
   },{
     id: 'beron',
     nome: 'BERON VANSERRA',
@@ -679,6 +832,8 @@ const personagensData = [
     alturaImg: '135%',
     posicaoBottom: '-70px',
     topTitulo: '-60px',
+    escalaPainelTablet: 0.74,
+    descerPainelTablet: 0,
     tipoEfeito: 'fagulhas_cassian', // Fagulhas e partículas quentes de entardecer
     referencias: [
       {
@@ -694,6 +849,10 @@ const personagensData = [
         descricao: 'Cabeça de uma das famílias mais influentes e complexas de todo o continente de Prythian.',
       },
     ],
+    alturaImgTablet: '120%',
+    moverXImgTablet: '',
+    posicaoBottomTablet: '-15px',
+    topTituloTablet: '-50px',
   },
    {
     id: 'kallias',
@@ -709,6 +868,8 @@ const personagensData = [
     alturaImg: '132%',
     posicaoBottom: '-70px',
     topTitulo: '-70px',
+    escalaPainelTablet: 0.71,
+    descerPainelTablet: 0,
     tipoEfeito: 'neve_kallias', // Efeito exclusivo de flocos de neve caindo!
     referencias: [
       {
@@ -724,6 +885,10 @@ const personagensData = [
         descricao: 'Um líder justo, resiliente e profundamente devoto à proteção das terras invernais.',
       },
     ],
+    alturaImgTablet: '115%',
+    moverXImgTablet: '',
+    posicaoBottomTablet: '-15px',
+    topTituloTablet: '-50px',
   },
  {
     id: 'amarantha',
@@ -739,7 +904,9 @@ const personagensData = [
     // TAMANHO IDEAL PARA A AMARANTHA (NÃO FICA GIGANTE NEM CORTADA)
     alturaImg: '130%',       // <--- Reduzimos para ela ficar com o tamanho perfeito
     posicaoBottom: '-60px',   // <--- Alinhada ao fundo
-    topTitulo: '-75px',       // <--- Posição do nome no topo
+    topTitulo: '-75px',
+    escalaPainelTablet: 0.75,
+    descerPainelTablet: 0,       // <--- Posição do nome no topo
     referencias: [
       {
         titulo: 'Coroa de Rubis & Sádica Magia',
@@ -754,6 +921,10 @@ const personagensData = [
         descricao: 'Uma mente brilhante e manipuladora que transformou a política de Prythian num jogo mortal de show de horror e de sobrevivência.',
       },
     ],
+    alturaImgTablet: '117%',
+    moverXImgTablet: '',
+    posicaoBottomTablet: '-15px',
+    topTituloTablet: '-50px',
   },  
   {
     id: 'stryga',
@@ -770,7 +941,9 @@ const personagensData = [
     alturaImg: '135%',       // Altura generosa para destacar o retrato imponente
     posicaoBottom: '-70px',  // Alinhado perfeitamente ao fundo
     topTitulo: '-60px',
-    tipoEfeito: 'polen',     // <--- Reutiliza as partículas mágicas (que combinam com os pontos de luz da floresta)
+    tipoEfeito: 'polen',
+    escalaPainelTablet: 0.74,
+    descerPainelTablet: 0,     // <--- Reutiliza as partículas mágicas (que combinam com os pontos de luz da floresta)
     referencias: [
       {
         titulo: 'Magia de Fios e Sangue',
@@ -785,6 +958,11 @@ const personagensData = [
         descricao: 'Guardadora de segredos esquecidos pelo tempo e de uma sabedoria letal que antecede a própria história das cortes.',
       },
     ],
+    // --- ajustes de tablet que faltavam (valores iguais aos que já eram usados) ---
+    alturaImgTablet: '125%',
+    posicaoBottomTablet: '-15px',
+    descerImgTablet: 0,
+    topTituloTablet: '-50px',
   },
   {
     id: 'ianthe',
@@ -801,7 +979,9 @@ const personagensData = [
     alturaImg: '135%',       // Altura generosa para destacar o retrato
     posicaoBottom: '-70px',  // Alinhado perfeitamente ao fundo
     topTitulo: '-30px',
-    tipoEfeito: 'estrelas_rhys', // <--- Estrelas mágicas a cintilar pela tela
+    tipoEfeito: 'estrelas_rhys',
+    escalaPainelTablet: 0.74,
+    descerPainelTablet: 0, // <--- Estrelas mágicas a cintilar pela tela
     referencias: [
       {
         titulo: 'Alta Sacerdotisa Arcana',
@@ -816,6 +996,11 @@ const personagensData = [
         descricao: 'Guardiã dos santuários e dos segredos litúrgicos que moldam a fé e a estrutura da Corte Primaveril.',
       },
     ],
+    // --- ajustes de tablet que faltavam (valores iguais aos que já eram usados) ---
+    alturaImgTablet: '115%',
+    posicaoBottomTablet: '-15px',
+    descerImgTablet: 0,
+    topTituloTablet: '-50px',
   },
  
   {
@@ -833,6 +1018,8 @@ const personagensData = [
     alturaImg: '135%',       // Altura generosa para destacar o retrato imponente
     posicaoBottom: '-70px',  // Alinhado perfeitamente ao fundo
     topTitulo: '-30px',
+    escalaPainelTablet: 0.68,
+    descerPainelTablet: 0,
     tipoEfeito: 'estrelas_rhys', // <--- Estrelas e partículas mágicas a cintilar pela tela
     referencias: [
       {
@@ -848,6 +1035,11 @@ const personagensData = [
         descricao: 'Comandantes ferozes que lideram as tropas inimigas com crueldade e precisão tática.',
       },
     ],
+    // --- ajustes de tablet que faltavam (valores iguais aos que já eram usados) ---
+    alturaImgTablet: '110%',
+    posicaoBottomTablet: '-15px',
+    descerImgTablet: 0,
+    topTituloTablet: '-50px',
   },
  {
     id: 'entalhador',
@@ -863,12 +1055,18 @@ const personagensData = [
     alturaImg: '135%',
     posicaoBottom: '-70px',
     topTitulo: '-50px',
+    escalaPainelTablet: 0.74,
+    descerPainelTablet: 0,
     tipoEfeito: 'estrelas_rhys',
     referencias: [
       { titulo: 'Olhar da Verdade Oculta', descricao: 'Seus olhos violeta enxergam através de qualquer ilusão.' },
       { titulo: 'Escultor de Ossos', descricao: 'Entalha ossos antigos tecendo profecias e maldições.' },
       { titulo: 'Presença Enigmática', descricao: 'Ser mais antigo que as próprias Cortes de Prythian.' },
     ],
+     alturaImgTablet: '118%',
+    posicaoBottomTablet: '-15px',
+    descerImgTablet: 0,
+    topTituloTablet: '-50px',
   },
   {
     id: 'suriel',
@@ -884,6 +1082,8 @@ const personagensData = [
     alturaImg: '135%',
     posicaoBottom: '-70px',
     topTitulo: '-70px',
+    escalaPainelTablet: 0.73,
+    descerPainelTablet: 0,
     tipoEfeito: 'estrelas_rhys', // Partículas e estrelas prateadas que combinam com a noite e o luar
     referencias: [
       {
@@ -899,6 +1099,11 @@ const personagensData = [
         descricao: 'Aparece nas sombras para guiar aqueles que o procuram com coragem e astúcia.',
       },
     ],
+    // --- ajustes de tablet que faltavam (valores iguais aos que já eram usados) ---
+    alturaImgTablet: '115%',
+    posicaoBottomTablet: '-15px',
+    descerImgTablet: 0,
+    topTituloTablet: '-50px',
   },
   {
     id: 'reidehybern',
@@ -914,6 +1119,8 @@ const personagensData = [
     alturaImg: '135%',
     posicaoBottom: '-70px',
     topTitulo: '-60px',
+    escalaPainelTablet: 0.74,
+    descerPainelTablet: 0,
     tipoEfeito: 'polen', // Reutilizamos partículas mágicas a lembrar a energia e fumaça do Caldeirão
     referencias: [
       {
@@ -929,6 +1136,11 @@ const personagensData = [
         descricao: 'Poderes arcanos devastadores capazes de subjugar mentes e destruir reinos inteiros.',
       },
     ],
+    // --- ajustes de tablet que faltavam (valores iguais aos que já eram usados) ---
+    alturaImgTablet: '115%',
+    posicaoBottomTablet: '-15px',
+    descerImgTablet: 0,
+    topTituloTablet: '-50px',
   },
 ];
 
@@ -1186,13 +1398,13 @@ export function PersonagensPrythian({ onNavigate }) {
                     display: 'block',
                     // No Windows mantém o seu cálculo original; no tablet usa uma escala contida para o nome aparecer bem
                     height: ehTablet
-                    ? `${(hover ? 84 : 78) * Math.min(p.escalaPainel || 1, 1.15)}%`
+                    ? `${(hover ? 150 : 130) * (p.escalaPainelTablet ?? 1)}%`
                     : `${(hover ? 98 : 90) * (p.escalaPainel || 1)}%`,
-                    maxHeight: ehTablet ? '82%' : 'none',
-                    maxWidth: ehTablet ? '92%' : 'none',
+                    maxHeight: ehTablet ? 'none' : 'none',
+                    maxWidth: ehTablet ? 'none' : 'none',
                     objectFit: 'contain',
                     objectPosition: 'bottom center',
-                    transform: `translateY(${p.descerPainel || 0}%)`, // desce a imagem só neste painel (% da altura dela)
+                    transform: `translateY(${ehTablet ? (p.descerPainelTablet ?? p.descerPainel ?? 0) : (p.descerPainel || 0)}%)`,
                     filter: `drop-shadow(0 0 ${hover ? 28 : 16}px ${p.corPrimaria}aa)`,
                     transition: 'height 0.5s ease, filter 0.5s ease',
                     userSelect: 'none',
@@ -1573,7 +1785,9 @@ export function PersonagensPrythian({ onNavigate }) {
                 <div
                   style={{
                     position: 'absolute',
-                    top: personagemAtivo.topTitulo || '5px',
+                    top: ehTablet
+                    ? personagemAtivo.topTituloTablet
+                    : (personagemAtivo.topTitulo || '5px'),
                     textAlign: 'center',
                     zIndex: 25,
                     width: '100%',
@@ -1655,8 +1869,10 @@ export function PersonagensPrythian({ onNavigate }) {
                 <div
                   style={{
                     position: 'relative',
-                    height: ehTablet ? '60vh' : '72vh', // Força a imagem a respeitar esta altura máxima no ecrã
-                    maxHeight: ehTablet ? '470px' : 'none',
+                    height: ehTablet
+                      ? (personagemAtivo.alturaCaixaTablet ?? '74vh')
+                      : (personagemAtivo.alturaCaixa ?? '72vh'), // área da imagem (ajustável por personagem)
+                    maxWidth: ehTablet ? '100%' : 'none',
                     display: 'flex',
                     justifyContent: 'center',
                     alignItems: 'flex-end',
@@ -1664,25 +1880,26 @@ export function PersonagensPrythian({ onNavigate }) {
                   }}
                 >
                   <img
-                    src={personagemAtivo.imagemPng}
-                    alt={personagemAtivo.nome}
-                    style={{
-                      height: ehTablet ? '100%' : personagemAtivo.alturaImg,
-                      maxHeight: ehTablet
-                      ? '100%'
-                        : personagemAtivo.id === 'feyre' || personagemAtivo.id === 'rhysand' || personagemAtivo.id === 'miriam' || personagemAtivo.id === 'jurian' || personagemAtivo.id === 'vassa' || personagemAtivo.id === 'reidehybern' || personagemAtivo.id === 'kallias' || personagemAtivo.id === 'suriel' || personagemAtivo.id === 'lucien' || personagemAtivo.id === 'beron' || personagemAtivo.id === 'tarquin' || personagemAtivo.id === 'thesan'|| personagemAtivo.id === 'helion' || personagemAtivo.id === 'eris' || personagemAtivo.id === 'azriel' || personagemAtivo.id === 'gwyn' || personagemAtivo.id === 'emerie' || personagemAtivo.id === 'entalhador' || personagemAtivo.id === 'stryga' || personagemAtivo.id === 'nestha' || personagemAtivo.id === 'cassian' || personagemAtivo.id === 'tamlin' || personagemAtivo.id === 'elain' || personagemAtivo.id === 'amarantha'
-                          ? '1350px' // <--- Altura generosa para a Feyre, Nestha, Elain e Azriel ficarem bem grandes
-                          : '1350px',
-                      width: 'auto',
-                      objectFit: 'contain',
-                      objectPosition: 'bottom center',
-                      position: 'relative', // <--- sem isto o "bottom" abaixo não faz nada
-                      bottom: ehTablet ? '0px' : personagemAtivo.posicaoBottom,
-                      transform: ehTablet ? 'none' : `translateY(${personagemAtivo.descerImg || 0}%)`,
-                      filter: `drop-shadow(0 25px 45px rgba(0,0,0,0.95)) drop-shadow(0 0 35px ${personagemAtivo.corPrimaria}88)`,
-                    }}
-                  />
-                </div>
+    src={personagemAtivo.imagemPng}
+    alt={personagemAtivo.nome}
+    style={{
+      height: ehTablet
+        ? personagemAtivo.alturaImgTablet
+        : personagemAtivo.alturaImg,
+      maxHeight: personagemAtivo.alturaMaxImg ?? '1350px',
+      width: 'auto',
+      objectFit: 'contain',
+      objectPosition: 'bottom center',
+      position: 'relative',
+      bottom: ehTablet
+        ? personagemAtivo.posicaoBottomTablet
+        : personagemAtivo.posicaoBottom,
+      transform: `translate(${ehTablet ? (personagemAtivo.moverXImgTablet ?? 0) : (personagemAtivo.moverXImg ?? 0)}px, ${ehTablet ? (personagemAtivo.descerImgTablet ?? 0) : (personagemAtivo.descerImg ?? 0)}%)`,
+      filter: `drop-shadow(0 25px 45px rgba(0,0,0,0.95)) drop-shadow(0 0 35px ${personagemAtivo.corPrimaria}88)`,
+    }}
+  />
+</div>
+                  
               </motion.div>
 
               {/* COLUNA DIREITA: REFERÊNCIAS */}

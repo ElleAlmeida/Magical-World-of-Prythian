@@ -1,9 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import Tilt from 'react-parallax-tilt';
 import { motion } from 'framer-motion';
-import { AuthController, PERGUNTAS_SECRETAS } from '../controllers/AuthController';
+import { AuthController } from '../controllers/AuthController';
 import { RecuperarAcesso } from '../components/RecuperarAcesso';
-import { CartaBoasVindasModal } from '../components/CartaBoasVindasModal';
 
 // Gradientes de rosas, folhas e flores (declarados uma vez só)
 function DefsMoldura() {
@@ -250,9 +249,6 @@ export function Login({ onLoginSuccess}) {
   const [erro, setErro] = useState('');
   const [sucesso, setSucesso] = useState('');
   const [estrelas, setEstrelas] = useState([]);
-  const [mostrarCarta, setMostrarCarta] = useState(false);
-  const [perguntaSecreta, setPerguntaSecreta] = useState(PERGUNTAS_SECRETAS[0]);
-  const [respostaSecreta, setRespostaSecreta] = useState('');
   const [recuperando, setRecuperando] = useState(false);
 
   useEffect(() => {
@@ -298,19 +294,18 @@ export function Login({ onLoginSuccess}) {
             onLoginSuccess?.(usuario);
           }
         }, 1000);
-      } else {
+       } else {
         // REGISTO DA CONTA NOVA
-        await authController.registrar({ nome, email, senha, perguntaSecreta, respostaSecreta });
-        
-        // GRAVA A CHAVE DE PRIMEIRO LOGIN IMEDIATAMENTE AO CRIAR A CONTA:
+        await authController.registrar({ nome, email, senha });
+        await authController.sair(); // o cadastro já loga sozinho; saímos para o usuário entrar pelo login
+
         localStorage.setItem(`primeiro_login_${email}`, 'true');
-        // Garante que o histórico de carta vista é limpo para esta nova conta
         localStorage.removeItem(`carta_vista_${email}`);
 
         setSucesso('Guardião(ã), aliança assinada! Volte ao login e atravesse a Muralha.');
-        setRespostaSecreta('');
         setIsLogin(true);
       }
+      
     } catch (err) {
       setErro(err.message);
     }
@@ -318,11 +313,12 @@ export function Login({ onLoginSuccess}) {
     
   return (
     <div
+      className="login-raiz"
       style={{
         position: 'fixed',
         inset: 0,
-        width: '100vw',
-        height: '100vh',
+        width: '100%',
+        height: '100dvh',
         background: 'radial-gradient(circle at 50% 48%, #26114a 0%, #100524 52%, #030108 100%)',
         display: 'flex',
         alignItems: 'center',
@@ -425,10 +421,25 @@ export function Login({ onLoginSuccess}) {
           0%, 100% { transform: rotate(0deg) scale(1); }
           50% { transform: rotate(-1.3deg) scale(1.015); }
         }
+
+        /* ===== AJUSTES SÓ PARA TABLET (768px a 1280px de largura) ===== */
+        @media (min-width: 768px) and (max-width: 1280px) {
+          .login-raiz { overflow-y: auto !important; }
+          .login-container {
+            max-width: 640px !important;
+            padding: 0 40px !important;
+            margin: auto !important;
+          }
+          .login-caixa {
+            padding-left: 56px !important;
+            padding-right: 56px !important;
+          }
+        }
       `}</style>
 
       {/* CONTAINER CENTRAL COM AS CAMADAS DE ESPINHOS + CAIXA DE LOGIN */}
       <div
+        className="login-container"
         style={{
           position: 'relative',
           zIndex: 10,
@@ -453,6 +464,7 @@ export function Login({ onLoginSuccess}) {
 
           {/* CAIXA PRINCIPAL DE LOGIN (zIndex: 12) */}
           <motion.div
+            className="login-caixa"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: 'easeOut' }}
@@ -634,41 +646,7 @@ export function Login({ onLoginSuccess}) {
                   }}
                 />
               </div>
-
-              {!isLogin && (
-                <>
-                  <div>
-                    <label style={rotuloStyle}>Pergunta secreta</label>
-                    <select
-                      className="campo-prythian"
-                      value={perguntaSecreta}
-                      onChange={(e) => setPerguntaSecreta(e.target.value)}
-                      style={{ ...campoStyle, fontSize: isLogin ? '17px' : '15px' }}
-                    >
-                      {PERGUNTAS_SECRETAS.map((p) => (
-                        <option key={p} value={p} style={{ backgroundColor: '#13072e', color: '#faf5ff' }}>
-                          {p}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                  <div>
-                    <label style={rotuloStyle}>Resposta secreta</label>
-                    <input
-                      type="text"
-                      className="campo-prythian"
-                      value={respostaSecreta}
-                      onChange={(e) => setRespostaSecreta(e.target.value)}
-                      placeholder="Só você deve saber"
-                      style={campoStyle}
-                    />
-                    <p style={{ margin: '6px 0 0', fontSize: '13px', lineHeight: 1.4, color: 'rgba(233, 213, 255, 0.9)', fontFamily: "'Segoe UI', system-ui, sans-serif" }}>
-                      Guarde bem: ela recupera o seu e-mail ou a sua senha.
-                    </p>
-                  </div>
-                </>
-              )}
-
+              
               <button
                 type="submit"
                 style={{
@@ -758,17 +736,6 @@ export function Login({ onLoginSuccess}) {
             setSucesso('E-mail encontrado! Agora digite a sua senha.');
             setRecuperando(false);
           }}
-        />
-      )}
-
-      {/* MODAL DA CARTA DE BOAS-VINDAS (AGORA DENTRO DA DIV PRINCIPAL) */}
-      {mostrarCarta && (
-        <CartaBoasVindasModal 
-          nomeUtilizador={nome} 
-          onClose={() => {
-            setMostrarCarta(false);
-           onLoginSuccess?.({ nome, email });
-          }} 
         />
       )}
     </div>

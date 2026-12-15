@@ -172,8 +172,8 @@ export function QuizParceriaPrythian({ onNavigate }) {
                     position: 'absolute',
                     top: 0,
                     left: 0,
-                    width: '100vw',
-                    height: '100vh',
+                    width: '100%',
+                    height: '100dvh',
                     background: 'radial-gradient(circle at 50% 15%, #230b45 0%, #0c031c 50%, #020005 100%)',
                     display: 'flex',
                     flexDirection: 'column',
@@ -365,8 +365,9 @@ export function QuizParceriaPrythian({ onNavigate }) {
 
     return (
         <div
+            className="pq-raiz"
             style={{
-                position: 'absolute', top: 0, left: 0, width: '100vw', height: '100vh',
+                position: 'absolute', top: 0, left: 0, width: '100%', height: '100dvh',
                 backgroundColor: '#030107',
                 backgroundImage: `linear-gradient(rgba(3, 1, 7, 0.8), rgba(5, 2, 15, 0.95)), url('/Noturna.jpg')`,
                 backgroundSize: 'cover', backgroundPosition: 'center',
@@ -375,6 +376,27 @@ export function QuizParceriaPrythian({ onNavigate }) {
                 padding: '20px', zIndex: 100, overflowY: 'auto',
             }}
         >
+            <style>{`
+                /* Tablet, notebook e Windows: menos espaço em cima */
+                @media (min-width: 768px) {
+                    .pq-raiz { padding-top: clamp(12px, 2vh, 24px) !important; }
+                }
+                /* Tablet largo / notebook: 4 cartas na linha, um pouco mais baixas */
+                @media (min-width: 1101px) and (max-width: 1280px) {
+                    .pq-carta { height: 320px !important; }
+                    .pq-carta p { font-size: 15px !important; }
+                }
+                /* Telas baixas (Windows com escala de 125% ou 150%) */
+                @media (min-width: 768px) and (max-height: 780px) {
+                    .pq-carta { height: 290px !important; }
+                }
+                /* Tablet em pé ou menor: cartas em grade 2x2 (4 em linha ficavam apertadas) */
+                @media (min-width: 768px) and (max-width: 1100px) {
+                    .pq-cartas { flex-wrap: wrap !important; justify-content: center !important; gap: 18px !important; }
+                    .pq-carta { width: calc(50% - 10px) !important; height: 230px !important; max-width: 360px; }
+                }
+            `}</style>
+
             {/* Estrelas */}
             {estrelas.map((estrela) => (
                 <motion.div key={estrela.id} animate={{ opacity: [0.1, 1, 0.1], scale: [0.6, 1.4, 0.6] }} transition={{ duration: estrela.duration, repeat: Infinity, delay: estrela.delay }} style={{ position: 'fixed', top: estrela.top, left: estrela.left, width: `${estrela.size}px`, height: `${estrela.size}px`, backgroundColor: '#fff', borderRadius: '50%', boxShadow: '0 0 10px rgba(216, 180, 254, 0.95), 0 0 4px #fff', pointerEvents: 'none', zIndex: 1 }} />
@@ -463,10 +485,11 @@ export function QuizParceriaPrythian({ onNavigate }) {
                             </h2>
                         </div>
 
-                        <div style={{ display: 'flex', justifyContent: 'space-around', width: '100%', gap: '15px' }}>
+                        <div className="pq-cartas" style={{ display: 'flex', justifyContent: 'space-around', width: '100%', gap: '15px' }}>
                             {perguntasQuiz[indicePergunta].cartas.map((carta) => (
                                 <motion.div
                                     key={carta.id}
+                                    className="pq-carta"
                                     whileHover={!cartaSelecionada ? { y: -12, scale: 1.02 } : {}}
                                     onClick={() => !cartaSelecionada && handleEscolherCarta(carta)}
                                     style={{
