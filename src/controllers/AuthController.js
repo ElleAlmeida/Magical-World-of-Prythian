@@ -65,9 +65,13 @@ async autenticar({ email, senha }) {
         return paraUsuario(data?.user);
     }
 
-    async sair() {
-        await supabase.auth.signOut();
-    }
+   async sair() {
+  const { error } = await supabase.auth.signOut();
+  if (error) {
+    console.error('Erro ao sair do Supabase:', error.message);
+    throw new Error('Não foi possível encerrar a sessão.');
+  }
+}
 
     // Salva a corte escolhida no perfil da conta (vale em qualquer dispositivo)
     async atualizarCorte(corte) {

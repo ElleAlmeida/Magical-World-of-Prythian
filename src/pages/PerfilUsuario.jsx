@@ -1273,6 +1273,34 @@ export function PerfilUsuario({ usuario, onNavigate }) {
         >
           ✦ CÂMARA PESSOAL DA(O) GUARDIÃ(O) ✦
         </div>
+        <button
+          onClick={() => onNavigate?.('sair')}
+          style={{
+            background: 'rgba(65, 14, 48, 0.85)',
+            border: '1px solid rgba(244, 114, 182, 0.6)',
+            color: '#fbcfe8',
+            padding: '10px 24px',
+            borderRadius: '8px',
+            fontSize: '11px',
+            letterSpacing: '2.5px',
+            textTransform: 'uppercase',
+            cursor: 'pointer',
+            fontFamily: "'Cinzel', serif",
+            fontWeight: '600',
+            boxShadow: '0 0 20px rgba(244, 114, 182, 0.3)',
+            transition: 'all 0.3s ease',
+          }}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.background = 'rgba(131, 24, 67, 0.95)';
+            e.currentTarget.style.borderColor = '#f472b6';
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.background = 'rgba(65, 14, 48, 0.85)';
+            e.currentTarget.style.borderColor = 'rgba(244, 114, 182, 0.6)';
+          }}
+        >
+          Sair ✕
+        </button>
       </header>
 
       {/* TÍTULO PRINCIPAL */}

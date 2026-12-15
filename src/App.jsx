@@ -13,6 +13,9 @@ import { PerfilUsuario } from './pages/PerfilUsuario';
 import { motion, AnimatePresence } from 'framer-motion';
 import { TesourosNefastos } from './pages/TesourosNefastos';
 import { LeituraTarot } from './pages/LeituraTarot';
+import { AuthController } from './controllers/AuthController';
+
+const authController = new AuthController();
 
 const obterChave = (u) => u?.email || u?.nome || u?.username || null;
 
@@ -67,7 +70,9 @@ export function App() {
   // quando o estado ainda não atualizou
   const handleNavigate = (destino, usuario = usuarioLogado) => {
     // Sair: limpa a sessão e volta para o Welcome
+    // Sair: encerra a sessão no Supabase, limpa o estado e volta para o Welcome
     if (destino === 'sair') {
+      authController.sair().catch((err) => console.error('Erro ao sair:', err));
       localStorage.removeItem('usuarioPrythian');
       setUsuarioLogado(null);
       setDestinoPendente(null);
