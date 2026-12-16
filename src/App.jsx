@@ -81,43 +81,45 @@ export function App() {
     }
 
     // Entrar: abre o login sem destino pendente
-    if (destino === 'entrar') {
+    if (destino === 'entrar' || destino === 'login') {
       setDestinoPendente(null);
       setPaginaAtual('login');
       return;
     }
+    const chaveUsuario = obterChave(usuario);
+    const precisaLogin =
+    ROTAS_PROTEGIDAS.includes(destino) ||
+    ROTAS_CORTE.includes(destino) ||
+    ROTAS_PARCERIA.includes(destino);
 
     // Precisa de login e não está logado → vai para o login e lembra o destino
-    if (ROTAS_PROTEGIDAS.includes(destino) && !obterChave(usuario)) {
-      setDestinoPendente(destino);
-      setPaginaAtual('login');
+    if (precisaLogin && !chaveUsuario) {
+    setDestinoPendente(destino);
+    setPaginaAtual('login');
+    return;
+  }
+  // BLOQUEIO: Teste das Cortes já feito (permanece ativo para contas logadas)
+  if (ROTAS_CORTE.includes(destino) && chaveUsuario) {
+    if (localStorage.getItem(`corte_${chaveUsuario}`)) {
+      const nome = lerDado(`corte_${chaveUsuario}`, 'corte');
+      setAviso({ tipo: 'corte', nome: nome.startsWith('Corte') ? nome : `Corte ${nome}` });
+      setPaginaAtual('welcome');
       return;
     }
+  }
 
-    const emailChave = obterChave(usuario) || 'padrao';
-
-    // BLOQUEIO: Teste das Cortes já feito
-    if (ROTAS_CORTE.includes(destino)) {
-      if (localStorage.getItem(`corte_${emailChave}`)) {
-        const nome = lerDado(`corte_${emailChave}`, 'corte');
-        setAviso({ tipo: 'corte', nome: nome.startsWith('Corte') ? nome : `Corte ${nome}` });
-        setPaginaAtual('welcome');
-        return;
-      }
+  // BLOQUEIO: Teste de Parceria já feito (permanece ativo para contas logadas)
+  if (ROTAS_PARCERIA.includes(destino) && chaveUsuario) {
+    if (localStorage.getItem(`parceria_${chaveUsuario}`)) {
+      setAviso({ tipo: 'parceria', nome: lerDado(`parceria_${chaveUsuario}`, 'parceiro') });
+      setPaginaAtual('welcome');
+      return;
     }
+  }
 
-    // BLOQUEIO: Teste de Parceria já feito
-    if (ROTAS_PARCERIA.includes(destino)) {
-      if (localStorage.getItem(`parceria_${emailChave}`)) {
-        setAviso({ tipo: 'parceria', nome: lerDado(`parceria_${emailChave}`, 'parceiro') });
-        setPaginaAtual('welcome');
-        return;
-      }
-    }
-
-    setPaginaAtual(destino);
-  };
-
+  setPaginaAtual(destino);
+};
+ 
   return (
     <div style={{ width: '100vw', height: '100vh', position: 'relative', overflow: 'hidden' }}>
       {paginaAtual === 'welcome' && (

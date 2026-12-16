@@ -986,33 +986,30 @@ export function PerfilUsuario({ usuario, onNavigate }) {
   const [dadosPerfil, setDadosPerfil] = useState(null)
   const [fundo] = useState(gerarFundoBrilhos);
   useEffect(() => {
-    try {
-      const usuarioSalvo = JSON.parse(localStorage.getItem('usuarioPrythian') || '{}');
-      const usuarioAtivo = usuario || usuarioSalvo;
-      const emailChave = usuarioAtivo?.email || usuarioAtivo?.nome || usuarioAtivo?.username;
+  try {
+    const usuarioSalvo = JSON.parse(localStorage.getItem('usuarioPrythian') || '{}');
+    const usuarioAtivo = usuario || usuarioSalvo;
+    const emailChave = usuarioAtivo?.email || usuarioAtivo?.nome || usuarioAtivo?.username;
 
-      if (!emailChave) return;
+    // 1. TIRE o "if (!emailChave) return;" daqui!
+    // 2. Só busque corte/parceria no localStorage se existir emailChave:
+    const rawParceria = emailChave ? localStorage.getItem(`parceria_${emailChave}`) : null;
+    const parceriaSalva = rawParceria ? JSON.parse(rawParceria) : null;
 
-      const rawParceria = localStorage.getItem(`parceria_${emailChave}`);
-      const parceriaSalva = rawParceria ? JSON.parse(rawParceria) : null;
-      
-      const rawCorte = localStorage.getItem(`corte_${emailChave}`);
-      const corteSalva = rawCorte ? JSON.parse(rawCorte) : null;
-      
-      const temCorte = Boolean(corteSalva && (corteSalva.corte || corteSalva.nome));
-      const temParceria = Boolean(parceriaSalva && (parceriaSalva.parceiro || parceriaSalva.nome));
-      
-     
-      const nomeParceiro = temParceria ? (parceriaSalva.parceiro || parceriaSalva.nome) : 'Vínculo não selado';
-      const corteNomePura = temCorte ? (corteSalva.corte || corteSalva.nome) : '';
-      const nomeCorteCompleta = temCorte
+    const rawCorte = emailChave ? localStorage.getItem(`corte_${emailChave}`) : null;
+    const corteSalva = rawCorte ? JSON.parse(rawCorte) : null;
 
-      
-        ? corteNomePura.startsWith('Corte')
-          ? corteNomePura
-          : `Corte ${corteNomePura}`
-        : 'Ainda não revelada';
-      
+    const temCorte = Boolean(corteSalva && (corteSalva.corte || corteSalva.nome));
+    const temParceria = Boolean(parceriaSalva && (parceriaSalva.parceiro || parceriaSalva.nome));
+
+    const nomeParceiro = temParceria ? (parceriaSalva.parceiro || parceriaSalva.nome) : 'Vínculo não selado';
+    const corteNomePura = temCorte ? (corteSalva.corte || corteSalva.nome) : '';
+    const nomeCorteCompleta = temCorte
+      ? corteNomePura.startsWith('Corte')
+        ? corteNomePura
+        : `Corte ${corteNomePura}`
+      : 'Ainda não revelada';
+  
 
       const loreCortes = {
         'Corte Noturna': {
@@ -1155,6 +1152,17 @@ export function PerfilUsuario({ usuario, onNavigate }) {
       </div>
     );
   }
+
+  const usuarioSalvoAtual = JSON.parse(localStorage.getItem('usuarioPrythian') || '{}');
+  const estaLogado = Boolean(usuario?.email || usuarioSalvoAtual?.email);
+
+  const handleIrParaTeste = (destino) => {
+  if (!estaLogado) {
+    onNavigate?.('login');
+    return;
+  }
+  onNavigate?.(destino);
+};
 
  
 
@@ -1382,7 +1390,7 @@ export function PerfilUsuario({ usuario, onNavigate }) {
                 </span>
               ) : (
                 <button
-                  onClick={() => onNavigate?.('quiz')}
+                  onClick={() => handleIrParaTeste?.('quiz')}
                   style={{
                     background: 'linear-gradient(135deg, #a855f7 0%, #6366f1 100%)',
                     color: '#ffffff',
@@ -1420,7 +1428,7 @@ export function PerfilUsuario({ usuario, onNavigate }) {
                 </span>
               ) : (
                 <button
-                  onClick={() => onNavigate?.('parceria-lobby')}
+                  onClick={() => handleIrParaTeste?.('parceria-lobby')}
                   style={{
                     background: 'linear-gradient(135deg, #a855f7 0%, #6366f1 100%)',
                     color: '#ffffff',

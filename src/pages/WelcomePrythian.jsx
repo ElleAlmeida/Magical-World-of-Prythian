@@ -81,7 +81,7 @@ export function WelcomePrythian({ usuario, onNavigate }) {
 
   // Aviso de projeto de fã: aparece uma vez por conta (depois da carta de boas-vindas, se houver).
   // Para mostrar de novo a todos após mudar o texto, troque v1 por v2.
-  const chaveAviso = `aviso_fa_visto_v1_${usuario?.email || 'visitante'}`;
+  const chaveAviso = `aviso_fa_visto_v2_${usuario?.email || 'visitante'}`;
   const [mostrarAviso, setMostrarAviso] = useState(false);
 
   useEffect(() => {
@@ -106,7 +106,7 @@ export function WelcomePrythian({ usuario, onNavigate }) {
     });
 
     // Sem carta para mostrar e aviso ainda não visto -> abre o aviso direto
-    const chave = `aviso_fa_visto_v1_${emailAtual || 'visitante'}`;
+    const chave = `aviso_fa_visto_v2_${emailAtual || 'visitante'}`;
     if (!deveAbrir && localStorage.getItem(chave) !== 'true') {
       setMostrarAviso(true);
     }
@@ -356,6 +356,7 @@ export function WelcomePrythian({ usuario, onNavigate }) {
             onClick={() => setMostrarAviso(true)}
             style={{ fontSize: '11px', letterSpacing: '2px', color: 'rgba(216, 180, 254, 0.6)', cursor: 'pointer', fontFamily: "'Cinzel', serif", textTransform: 'uppercase', textDecoration: 'underline', textUnderlineOffset: '3px' }}
           >
+            
           </span>
         </footer>
       </div>
