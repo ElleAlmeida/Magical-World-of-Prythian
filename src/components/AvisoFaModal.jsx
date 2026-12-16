@@ -71,7 +71,7 @@ export function AvisoFaModal({ onClose }) {
         <div style={{ width: '70px', height: '1px', margin: '0 auto 22px', background: 'linear-gradient(90deg, transparent, #c4b5fd, transparent)' }} />
 
         <p style={{ margin: '0 0 16px 0', fontSize: '19px', lineHeight: 1.65, fontWeight: 600, fontFamily: "'Cormorant Garamond', serif", color: 'rgba(243, 232, 255, 0.95)' }}>
-          Este é um projeto de fã, sem fins lucrativos e não oficial, criado por admiração ao universo de <em>A Court of Thorns and Roses</em>. Prythian, seus personagens e todo o seu mundo pertencem a <strong style={{ color: '#d8b4fe' }}>Sarah J. Maas</strong> e à sua editora. Este site não possui qualquer vínculo com eles.
+          Este é um projeto de fã, sem fins lucrativos e não oficial, criado por admiração ao universo de <em>A Court of Thorns and Roses</em>. Prythian, seus personagens e todo o seu mundo pertencem a <strong style={{ color: '#d8b4fe' }}>Sarah J. Maas</strong> e à sua editora. Este site não possui qualquer vínculo com eles. Cuidado com <strong style={{ color: '#d8b4fe' }}>SPOILERS</strong>! A página contém histórias do Universo e dos personagens.
         </p>
 
         <p style={{ margin: '0 0 24px 0', fontSize: '19px', lineHeight: 1.65, fontWeight: 600, fontFamily: "'Cormorant Garamond', serif", color: 'rgba(243, 232, 255, 0.95)' }}>
