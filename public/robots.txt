@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://magical-world-of-prythian.vercel.app/sitemap.xml
